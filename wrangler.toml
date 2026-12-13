@@ -1,0 +1,14 @@
+# Solo si prefieres publicar el Worker por línea de comandos (npx wrangler deploy).
+# Si usas el panel web de Cloudflare, este archivo no hace falta.
+name = "n81-nube"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ORIGEN = "https://TU-USUARIO.github.io"
+
+[[kv_namespaces]]
+binding = "N81"
+id = "PEGA_AQUI_EL_ID_DEL_KV"
+
+# El token NO va aquí. Créalo con:  npx wrangler secret put TOKEN
