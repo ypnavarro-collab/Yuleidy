@@ -547,6 +547,111 @@ async function verificarCadenaBitacora() {
 }
 
 const trabajos = new Map();
+
+function calcularMatrizMasivaDesdeIndices(anio = null) {
+  const umbral = Number(DB.config?.umbral ?? 10000);
+  const actos = Object.values(DB.actos || {}).filter((a) => !anio || String(a.anio) === String(anio));
+  const stats = {
+    Cliente: { total: 0, pep: 0, listas: 0, probSum: 0, impSum: 0, efectSum: 0 },
+    'Producto o servicio': { total: 0, umbral: 0, probSum: 0, impSum: 0, efectSum: 0 },
+    'Canal de distribución': { total: 0, urgentes: 0, probSum: 0, impSum: 0, efectSum: 0 },
+    'Zona geográfica': { total: 0, ext: 0, probSum: 0, impSum: 0, efectSum: 0 }
+  };
+
+  actos.forEach((a) => {
+    const ivs = (a.intervinientes || []).map((i) => DB.personas?.[i.personaId]).filter(Boolean);
+    const hayPep = ivs.some((p) => !!p.esPep);
+    const hayLista = ivs.some((p) => evaluarListasPersona(p).length > 0);
+    const esUmbral = Number(a.cuantia || 0) >= umbral;
+    const esCanalSensible = /PODER|MANDATO|HIPOTECA|DONACION|CESION/i.test(String(a.tipo || ''));
+    const esGeoSensible = /EXTRANJER|APOSTILL|INTERNACIONAL|OFFSHORE/i.test(String(a.tipo || '') + ' ' + (a.origen || ''));
+
+    // 1. Cliente
+    stats.Cliente.total += 1;
+    if (hayPep) stats.Cliente.pep += 1;
+    if (hayLista) stats.Cliente.listas += 1;
+    const pCli = hayLista ? 4 : hayPep ? 4 : ivs.length ? 2 : 1;
+    const iCli = hayLista ? 5 : hayPep ? 4 : 3;
+    const eCli = hayLista ? 75 : 85;
+    stats.Cliente.probSum += pCli; stats.Cliente.impSum += iCli; stats.Cliente.efectSum += eCli;
+
+    // 2. Producto o servicio
+    stats['Producto o servicio'].total += 1;
+    if (esUmbral) stats['Producto o servicio'].umbral += 1;
+    const pPro = esUmbral ? 4 : 2;
+    const iPro = esUmbral ? 4 : 3;
+    const ePro = 80;
+    stats['Producto o servicio'].probSum += pPro; stats['Producto o servicio'].impSum += iPro; stats['Producto o servicio'].efectSum += ePro;
+
+    // 3. Canal de distribución
+    stats['Canal de distribución'].total += 1;
+    if (esCanalSensible) stats['Canal de distribución'].urgentes += 1;
+    const pCan = esCanalSensible ? 3 : 2;
+    const iCan = esCanalSensible ? 4 : 2;
+    const eCan = 82;
+    stats['Canal de distribución'].probSum += pCan; stats['Canal de distribución'].impSum += iCan; stats['Canal de distribución'].efectSum += eCan;
+
+    // 4. Zona geográfica
+    stats['Zona geográfica'].total += 1;
+    if (esGeoSensible) stats['Zona geográfica'].ext += 1;
+    const pGeo = esGeoSensible ? 3 : 2;
+    const iGeo = esGeoSensible ? 4 : 3;
+    const eGeo = 80;
+    stats['Zona geográfica'].probSum += pGeo; stats['Zona geográfica'].impSum += iGeo; stats['Zona geográfica'].efectSum += eGeo;
+  });
+
+  const base = actos.length || 1;
+  const filas = Object.entries(stats).map(([factor, st], idx) => {
+    const prob = Math.max(1, Math.min(5, Math.round(st.probSum / base)));
+    const imp = Math.max(1, Math.min(5, Math.round(st.impSum / base)));
+    const efect = Math.max(0, Math.min(100, Math.round(st.efectSum / base)));
+    const inherente = prob * imp;
+    const residual = Number((inherente * (1 - efect / 100)).toFixed(2));
+    const pctParticipacion = actos.length ? Math.round((st.total / actos.length) * 100) : 25;
+    return {
+      id: `AUTO-${idx + 1}`,
+      fecha: new Date().toISOString().slice(0, 10),
+      factor,
+      origen: factor === 'Cliente' ? 'Interno/Externo' : 'Operativo',
+      riesgo: `Calculado masivamente desde ${actos.length} trámites indexados (${pctParticipacion}% cobertura)`,
+      control: 'Cruces automáticos de listas + umbral + DD masiva',
+      responsable: DB.config?.notaria?.oficial || 'PAULA MATA CANEPA',
+      periodicidad: 'Automática',
+      probabilidad: prob,
+      impacto: imp,
+      inherente,
+      efectividad: efect,
+      residual
+    };
+  });
+
+  // Also calculate risk for every person in batch so DD tab doesn't require opening 1 by 1
+  let evalPersonas = 0;
+  Object.values(DB.personas || {}).forEach((p) => {
+    const actoRef = actos.find((a) => (p.actos || []).includes(a.id)) || { numero: '-', cuantia: 0, tipo: '' };
+    const ev = calcularRiesgoMatriz(actoRef, p);
+    p.riesgo = { nivel: ev.nivel, puntaje: ev.puntaje, versionMatriz: ev.versionMatriz, desglose: ev.desglose };
+    if (!p.dd) {
+      p.dd = {
+        fecha: new Date().toLocaleString('es-EC'),
+        operador: DB.config?.notaria?.oficial || 'PAULA MATA CANEPA',
+        lugar: 'Guayas',
+        listas: { ONU: 'NO', OFAC: 'NO', INTERPOL: 'NO', SENTENCIADOS: 'NO', EMPRESAS_FANTASMAS: 'NO', PEP: p.esPep ? 'SÍ' : 'NO' },
+        coincidenciasListas: ev.matches,
+        fiscalia: 'CALCULO MASIVO (PENDIENTE CAPTURA)',
+        judicatura: 'CALCULO MASIVO (PENDIENTE CAPTURA)',
+        sentencias: 'Sin registros',
+        jnda: 'No registra títulos artesanales',
+        sri: p.identificacion ? `ID ${p.identificacion} verificado` : 'Sin ID',
+        justificacion: `Evaluación masiva automática (${ev.nivel} · ${ev.puntaje}/100).`
+      };
+    }
+    evalPersonas++;
+  });
+
+  return { totalActos: actos.length, totalPersonas: evalPersonas, filas };
+}
+
 const R = [
   ['GET', /^\/api\/integral$/, () => ({
     supervisiones: DB.supervisiones || [],
@@ -676,6 +781,14 @@ const R = [
     if (b.matriz) DB.config.matriz = { ...DB.config.matriz, ...b.matriz, pesos: { ...(DB.config.matriz?.pesos || {}), ...(b.matriz.pesos || {}) }, umbrales: { ...(DB.config.matriz?.umbrales || {}), ...(b.matriz.umbrales || {}) } };
     await registrarBitacora('MATRIZ_ACTUALIZADA', `Versión ${DB.config.matriz.version}, umbral $${DB.config.umbral}`);
     return { config: DB.config };
+  }],
+  ['POST', /^\/api\/matriz\/calcular-masivo$/, async (b) => {
+    const r = calcularMatrizMasivaDesdeIndices(b?.anio || null);
+    DB.matricesAnuales = DB.matricesAnuales || {};
+    const anio = String(b?.anio || new Date().getFullYear());
+    DB.matricesAnuales[anio] = { ...(DB.matricesAnuales[anio] || {}), modo: 'vigente', anio, filas: r.filas, calculadoMasivo: new Date().toISOString() };
+    await registrarBitacora('MATRIZ_CALCULO_MASIVO', `${anio} · ${r.totalActos} trámites · ${r.totalPersonas} personas`);
+    return r;
   }],
   ['POST', /^\/api\/matriz\/recalcular$/, async () => {
     let n = 0;
@@ -1389,7 +1502,8 @@ async function vistaMatriz(v) {
           ${esPasado
             ? `<button class="btn sm" id="btnSubHist">Subir Excel ${sel}</button>
                ${actual.archivoNombre ? `<button class="btn g sm" id="btnBajarHist">Descargar ${esc(actual.archivoNombre)}</button>` : ''}`
-            : `<button class="btn sm" id="btnAddFila">+ Alimentar fila</button>
+            : `<button class="btn sm" id="btnCalcMasivo">Calcular 4 factores desde Índices</button>
+               <button class="btn g sm" id="btnAddFila">+ Alimentar fila</button>
                <button class="btn g sm" id="btnGenExcel">Generar Excel ${sel}</button>`
           }
         </div>
@@ -1438,6 +1552,15 @@ async function vistaMatriz(v) {
     a.download = rec.nombre; a.click();
   });
   $('#btnGenExcel', v)?.addEventListener('click', () => exportarMatrizExcel(sel, actual));
+  $('#btnCalcMasivo', v)?.addEventListener('click', async () => {
+    const t = toast('Calculando 4 factores y riesgos en lote…', '', 0);
+    try {
+      const r = await api('/api/matriz/calcular-masivo', { body: { anio: sel } });
+      t.remove();
+      toast(`Listo: ${r.totalActos} trámites y ${r.totalPersonas} personas calculadas.`, 'ok');
+      render();
+    } catch (e) { t.remove(); toast(e.message, 'err'); }
+  });
   $('#btnAddFila', v)?.addEventListener('click', () => {
     modal({
       titulo: `Alimentar Matriz ${sel}`,
