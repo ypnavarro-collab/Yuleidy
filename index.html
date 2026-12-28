@@ -408,7 +408,16 @@ const R = [
 async function manejar(metodo, url, body) {
   if (!DB) await iniciar();
   const camino = url.split('?')[0];
-  for (const [m, rx, fn] of R) { const k = camino.match(rx); if (m === metodo && k) return { ok: true, ...(await fn(body || {}, url, k.slice(1).map(decodeURIComponent))) }; <script>
+  for (const [m, rx, fn] of R) {
+    const k = camino.match(rx);
+    if (m === metodo && k) return { ok: true, ...(await fn(body || {}, url, k.slice(1).map(decodeURIComponent))) };
+  }
+  error('Ruta no encontrada: ' + metodo + ' ' + camino);
+}
+return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarExcelDDAmpliada };
+})();
+
+<script>
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
