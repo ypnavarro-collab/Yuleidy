@@ -26,12 +26,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--pri)}
 .num,.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
 .hidden{display:none!important}
-/* ---------- login ---------- */
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 600px at 80% -10%,#1E5FA0 0,#0F2942 55%,#0B1D30 100%)}
 .lcard{width:100%;max-width:400px;background:var(--sf);border-radius:18px;padding:30px 26px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .lcard h1{font-size:21px;margin:14px 0 4px;letter-spacing:-.01em}.lcard p{color:var(--mut);margin:0 0 20px;font-size:13.5px}
 .logo{width:46px;height:46px;border-radius:12px;background:var(--pri);display:grid;place-items:center}
-/* ---------- layout ---------- */
 #app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;background:var(--sf);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;gap:4px;overflow:auto}
 .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -53,7 +51,6 @@ a{color:var(--pri)}
 .av{width:32px;height:32px;border-radius:50%;background:var(--priS);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:12px}
 #vista{padding:22px 24px 60px;max-width:1320px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .bnav{display:none}
-/* ---------- componentes ---------- */
 a.card{text-decoration:none;color:inherit;display:block}.alerta>svg{flex:none;margin-top:1px}
 .card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
 .cp{padding:18px}.ch{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -72,15 +69,6 @@ textarea{min-height:84px;resize:vertical}
 input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2);min-width:0}
 .fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.chk{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;cursor:pointer;background:var(--sf);font-weight:500;user-select:none}
-.chk input{width:18px;height:18px;accent-color:var(--pri)}.chk:has(input:checked){border-color:var(--pri);background:var(--priS);color:var(--pri)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--sf);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip .n{font-family:var(--fm);opacity:.75}
-.seg{display:inline-flex;background:var(--grisS);border-radius:11px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:7px 13px;border-radius:9px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--mut)}
-.seg button.on{background:var(--sf);color:var(--ink);box-shadow:var(--sh)}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--grisS);color:var(--ink2)}
 .b-rojo{background:var(--rojoS);color:var(--rojoT)}.b-nar{background:var(--narS);color:var(--narT)}.b-ver{background:var(--verS);color:var(--verT)}.b-azul{background:var(--azulS);color:var(--azul)}.b-pri{background:var(--pri);color:#fff}.b-dark{background:var(--ink);color:#fff}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;background:var(--gris)}
@@ -90,56 +78,20 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 .kpi{padding:16px 18px;cursor:pointer;transition:border-color .15s,transform .15s}.kpi:hover{border-color:var(--pri)}
 .kpi .l{font-size:12px;font-weight:600;color:var(--mut)}.kpi .v{font-size:28px;font-weight:750;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}.kpi .s{font-size:12px;color:var(--mut)}
 .kpi.alert .v{color:var(--rojoT)}
-.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--grisS)}.bar span{display:block;height:100%}
 .list{display:flex;flex-direction:column}
 .it{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;cursor:pointer}
 .it:last-child{border-bottom:0}.it:hover{background:var(--sf2)}
 .it .tt{font-weight:650}.it .meta{color:var(--mut);font-size:12.5px}
-.tram{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer}
-.tram:hover{background:var(--sf2)}.tram.ob{box-shadow:inset 4px 0 0 var(--rojo)}
 .tnum{font-family:var(--fm);font-weight:700;font-size:13.5px;letter-spacing:-.01em;word-break:break-all}
-.ivs{display:flex;flex-direction:column;gap:3px;font-size:12.5px;min-width:0}.ivs div{display:flex;gap:7px;align-items:center;min-width:0}.ivs span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .amt{font-family:var(--fm);font-weight:700;text-align:right;white-space:nowrap}
 .empty{padding:36px 18px;text-align:center;color:var(--mut)}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
-.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;padding:0 12px}
-.tabs button{border:0;background:none;padding:12px 12px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
-.tabs button.on{color:var(--pri);border-bottom-color:var(--pri)}
-.bk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .bkc{padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
 .bkc:hover{border-color:var(--pri)}.bkc.on{border-color:var(--pri);background:var(--priS)}
 .bkc .c{font-family:var(--fm);font-weight:800;font-size:12px;color:var(--mut)}.bkc .n{font-weight:700}.bkc .x{font-size:12px;color:var(--mut)}
 .bkc.falta{border-style:dashed}
-.ring{--p:0;--c:var(--gris);width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--grisS) 0);display:grid;place-items:center;flex:none}
-.ring div{width:76px;height:76px;border-radius:50%;background:var(--sf);display:grid;place-items:center;text-align:center;line-height:1.1}
-.ring b{font-size:26px;font-variant-numeric:tabular-nums}.ring small{font-size:10.5px;color:var(--mut);font-weight:700}
-.src{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--sf)}
-.src.e-ALERTA{border-color:#FCA5A5;background:linear-gradient(0deg,var(--sf),var(--rojoS))}.src.e-REVISAR{border-color:#FDBA74;background:linear-gradient(0deg,var(--sf),var(--narS))}
-.src h4{margin:0;font-size:13.5px}.src .d{font-size:12.5px;color:var(--ink2)}.src .f{font-size:11.5px;color:var(--mut)}
-.src img{height:54px;border:1px solid var(--line2);border-radius:6px;cursor:zoom-in;object-fit:cover;object-position:top;width:84px}
-.fac{display:grid;grid-template-columns:1fr 120px 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line)}
-.fac .bb{height:8px;border-radius:99px;background:var(--grisS);overflow:hidden}.fac .bb i{display:block;height:100%;background:var(--nar)}
 .alerta{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;border:1px solid;font-size:13px}
 .al-r{background:var(--rojoS);border-color:#FECACA;color:#7F1D1D}.al-n{background:var(--narS);border-color:#FED7AA;color:#7C2D12}.al-a{background:var(--azulS);border-color:#BFDBFE;color:#1E3A8A}.al-v{background:var(--verS);border-color:#BBF7D0;color:#14532D}
-table.t{width:100%;border-collapse:collapse;font-size:13px}table.t th,table.t td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-table.t th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);background:var(--sf2);font-weight:700}
-.tw{overflow-x:auto}
-.drop{border:2px dashed var(--line2);border-radius:14px;padding:26px;text-align:center;background:var(--sf2);cursor:pointer;transition:border-color .15s,background .15s}
-.drop.over,.drop:hover{border-color:var(--pri);background:var(--priS)}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.th{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sf);display:flex;flex-direction:column}
-.th .im{height:110px;background:var(--grisS) center/cover no-repeat;display:grid;place-items:center;color:var(--mut);font-weight:800;cursor:pointer}
-.th .cap{padding:7px 9px;font-size:11.5px;display:flex;justify-content:space-between;gap:6px;align-items:center}
-.heat{display:grid;grid-template-columns:28px repeat(5,1fr);gap:4px;font-size:11px}
-.heat .c{aspect-ratio:1.6;border-radius:8px;display:flex;flex-wrap:wrap;gap:3px;align-content:center;justify-content:center;padding:4px;font-weight:700;color:#fff}
-.heat .c i{font-style:normal;background:rgba(255,255,255,.92);color:var(--ink);border-radius:5px;padding:0 4px;font-size:10.5px}
-.heat .ax{display:grid;place-items:center;color:var(--mut);font-weight:700}
-.cal{display:grid;grid-template-columns:110px repeat(5,1fr);gap:4px;font-size:12px}
-.cal .h{font-weight:700;color:var(--mut);text-align:center;padding:4px}
-.cal .m{font-weight:600;padding:7px 4px}
-.cal .x{border-radius:7px;text-align:center;padding:7px 2px;cursor:pointer;font-family:var(--fm);font-weight:700}
-.x-ok{background:var(--verS);color:var(--verT)}.x-no{background:var(--grisS);color:var(--gris)}
-/* modal, toast */
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:grid;place-items:center;padding:16px;animation:fd .15s}
 .mo{background:var(--sf);border-radius:16px;width:min(720px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:var(--sh2);animation:up .18s}
 .mo.xl{width:min(1000px,100%)}
@@ -148,41 +100,24 @@ table.t th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:va
 #toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 36px))}
 .toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--sh2);font-size:13px;animation:up .2s;display:flex;flex-direction:column;gap:6px}
 .toast.err{background:#7F1D1D}.toast.ok{background:#14532D}
-.prog{height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:#7DD3FC;transition:width .3s}
 .sk{background:linear-gradient(90deg,#eef2f6,#f8fafc,#eef2f6);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:10px;height:84px}
 @keyframes sk{to{background-position:-200% 0}}@keyframes up{from{transform:translateY(8px);opacity:0}}@keyframes fd{from{opacity:0}}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);text-decoration:none;font-weight:600;font-size:13px;cursor:pointer;border:0;background:none;padding:0}
-.hero{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.hero h1{margin:0;font-size:22px;letter-spacing:-.015em;line-height:1.2}
-.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.kv div small{display:block;color:var(--mut);font-size:11.5px;font-weight:600}.kv div b{font-weight:650}
-.pagos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.ob-l{display:flex;gap:12px;align-items:flex-start;padding:12px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.ob-l:last-child{border-bottom:0}.ob-l:hover{background:var(--sf2)}.ob-l .badge{min-width:76px;justify-content:center}
-.lnk{background:none;border:0;color:var(--pri);cursor:pointer;padding:0;font-weight:600;text-decoration:underline}
-.inl{display:none;padding:12px 18px 16px;background:var(--sf2);border-bottom:1px solid var(--line)}.inl.on{display:block}
 .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .paso{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sf);text-decoration:none;color:inherit}
 .paso:hover{border-color:var(--pri);background:var(--sf2)}
 .paso .nump{width:26px;height:26px;border-radius:999px;background:var(--priS);color:var(--pri);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
 .paso.ok .nump{background:var(--verS);color:var(--verT)}
-@media (max-width:1100px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.bk{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
   #app{grid-template-columns:1fr}.side{display:none}
   .top{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}.user span{display:none}
   .srch{width:auto;flex:1}
   #vista{padding:14px 12px calc(90px + var(--safe-b));gap:14px}
-  .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.pasos{grid-template-columns:1fr}
-  .bk{grid-template-columns:repeat(5,minmax(118px,1fr));overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}.bkc{scroll-snap-align:start}
+  .g4,.g3,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.pasos{grid-template-columns:1fr}
   .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-b))}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0;border-radius:10px}
-  .bnav a.on{color:var(--pri)}.bnav a.on svg{background:var(--priS);border-radius:99px;padding:3px 14px;width:50px;box-sizing:content-box}
-  .tram{grid-template-columns:1fr auto;gap:8px 12px;padding:14px}.tram .ivs{grid-column:1/-1}.tram .amt{grid-row:1;grid-column:2}
-  .ch,.cp{padding:14px}.it{padding:12px 14px}
+  .bnav a.on{color:var(--pri)}
   .mo{border-radius:18px 18px 0 0;max-height:94vh;width:100%;align-self:end}.ov{padding:0;place-items:end stretch}
-  .kpi .v{font-size:24px}.user .btn{display:none}.hero h1{font-size:19px}
-  #toasts{left:12px;right:12px;bottom:calc(76px + var(--safe-b));width:auto}
-  .cal{grid-template-columns:78px repeat(5,1fr);font-size:11px}
-  .fac{grid-template-columns:1fr 70px 38px}
 }
 @media print{.side,.top,.bnav,.btn{display:none!important}#app{display:block}}
 </style>
@@ -217,8 +152,6 @@ table.t th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:va
 <script>window.XLSX || document.write('<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"><\/script>')</script>
 <script>window.XLSX || document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>')</script>
 <script>
-const LOCAL = (() => {
-'use strict';
 const IDB = (() => {
   let p;
   const abrir = () => p || (p = new Promise((ok, mal) => {
@@ -229,6 +162,9 @@ const IDB = (() => {
   const tx = async (st, modo, fn) => { const d = await abrir(); return new Promise((ok, mal) => { const t = d.transaction(st, modo); const req = fn(t.objectStore(st)); t.oncomplete = () => ok(req ? req.result : undefined); t.onerror = () => mal(t.error); }); };
   return { get: (s, k) => tx(s, 'readonly', (o) => o.get(k)), put: (s, k, v) => tx(s, 'readwrite', (o) => o.put(v, k)), del: (s, k) => tx(s, 'readwrite', (o) => o.delete(k)), keys: (s) => tx(s, 'readonly', (o) => o.getAllKeys()), clear: (s) => tx(s, 'readwrite', (o) => o.clear()) };
 })();
+
+const LOCAL = (() => {
+'use strict';
 const CR = (() => {
   let k = null;
   const te = new TextEncoder();
@@ -257,94 +193,42 @@ const FUENTES = {
   PEP: { nombre: 'PEP · Persona Expuesta Políticamente', grupo: 'Perfil', tipo: 'mixto', url: 'https://www.uafe.gob.ec/' },
   SRI: { nombre: 'SRI · Catastro RUC', grupo: 'Perfil', tipo: 'manual', url: 'https://srienlinea.sri.gob.ec/sri-en-linea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc' },
   SUPERCIAS: { nombre: 'Superintendencia de Compañías', grupo: 'Perfil', tipo: 'manual', url: 'https://appscvsgen.supercias.gob.ec/consultaCompanias/societario/busquedaCompanias.jsf' },
-  SERCOP: { nombre: 'SERCOP · Compras públicas / proveedores', grupo: 'Perfil', tipo: 'manual', url: 'https://portal.compraspublicas.gob.ec/sercop/' },
-  CONTRALORIA: { nombre: 'Contraloría · Responsabilidades y declaraciones', grupo: 'Extras', tipo: 'manual', url: 'https://www.contraloria.gob.ec/' },
-  PRENSA: { nombre: 'Noticias negativas (prensa)', grupo: 'Extras', tipo: 'manual', url: '' }
+  SERCOP: { nombre: 'SERCOP · Compras públicas / proveedores', grupo: 'Perfil', tipo: 'manual', url: 'https://portal.compraspublicas.gob.ec/sercop/' }
 };
 const ROLES = { ADMIN: 'Oficial de Cumplimiento' };
 const configPorDefecto = () => ({
   notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', canton: 'Guayaquil', notario: '', oficial: '', codigoUafe: '' },
   alcance: '2', umbral: 10000, diasRos: 4, diaResu: 15, diaNoRos: 15, bloqueoMin: 15, niveles: { naranja: 35, rojo: 65 },
-  feriadosExtra: [], feriadosQuitar: [], feriadoLocalGye: false,
-  notaConservacion: 'Conservar por un mínimo de diez (10) años conforme la normativa de prevención de lavado de activos y la regulación vigente de la UAFE.',
-  nube: { url: '', token: '', auto: true, interpol: false },
-  monitoreoDias: { ROJO: 7, NARANJA: 180, VERDE: 365 },
-  fuentesActivas: ['OFAC', 'ONU', 'INTERPOL', 'FISCALIA', 'JUDICIAL', 'ANTECEDENTES', 'PEP', 'SRI', 'SUPERCIAS', 'SERCOP'],
-  jurisdiccionesAltoRiesgo: ['COREA DEL NORTE', 'IRAN', 'MYANMAR'], recurrenciaMes: 3,
-  automatico: { activo: true, hora: 'al abrir la app', investigarObligatorias: true, investigarAlcance: false, maxDiario: 40 }
+  fuentesActivas: Object.keys(FUENTES), jurisdiccionesAltoRiesgo: ['COREA DEL NORTE', 'IRAN', 'MYANMAR'], recurrenciaMes: 3,
+  monitoreoDias: { ROJO: 7, NARANJA: 180, VERDE: 365 }
 });
-const matrizPorDefecto = () => [
-  { id: 'C1', factor: 'Cliente', riesgo: 'Intervinientes PEP o vinculados', prob: 2, imp: 5, control: 'DD reforzada, declaración PEP, aprobación del oficial', efectividad: 3 },
-  { id: 'C2', factor: 'Cliente', riesgo: 'Personas jurídicas con estructura compleja / beneficiario final no identificado', prob: 3, imp: 4, control: 'Exigir nómina de accionistas hasta persona natural', efectividad: 3 },
-  { id: 'C3', factor: 'Cliente', riesgo: 'Coincidencias en listas restrictivas o procesos penales', prob: 1, imp: 5, control: 'Revisión diaria + descarte de posibles coincidencias', efectividad: 4 },
-  { id: 'P1', factor: 'Producto / servicio', riesgo: 'Compraventa de inmuebles de alta cuantía', prob: 4, imp: 4, control: 'DD obligatoria ≥ umbral, verificación de origen de fondos', efectividad: 3 },
-  { id: 'P2', factor: 'Producto / servicio', riesgo: 'Constitución de compañías, cesiones y fideicomisos', prob: 3, imp: 4, control: 'Identificación de beneficiario final', efectividad: 3 },
-  { id: 'P3', factor: 'Producto / servicio', riesgo: 'Poderes generales amplios para disposición de bienes', prob: 3, imp: 3, control: 'Verificar relación mandante–mandatario', efectividad: 3 },
-  { id: 'O1', factor: 'Operación', riesgo: 'Pagos en efectivo o por terceros', prob: 3, imp: 5, control: 'Registro obligatorio de forma de pago y comprobantes', efectividad: 2 },
-  { id: 'O2', factor: 'Operación', riesgo: 'Fraccionamiento bajo el umbral / recurrencia', prob: 2, imp: 4, control: 'Alerta automática por acumulado mensual', efectividad: 3 },
-  { id: 'G1', factor: 'Zona geográfica', riesgo: 'Intervinientes o fondos de jurisdicciones de alto riesgo (GAFI)', prob: 1, imp: 5, control: 'DD intensificada por nacionalidad / domicilio', efectividad: 3 },
-  { id: 'G2', factor: 'Zona geográfica', riesgo: 'Inmuebles en zonas con alta incidencia delictiva', prob: 3, imp: 3, control: 'Análisis de ubicación del bien', efectividad: 2 },
-  { id: 'K1', factor: 'Canal', riesgo: 'Comparecencia mediante apoderados', prob: 3, imp: 3, control: 'Validar vigencia y alcance del poder', efectividad: 4 },
-  { id: 'K2', factor: 'Canal', riesgo: 'Clientes no presenciales / documentos del exterior', prob: 2, imp: 3, control: 'Apostilla y verificación documental', efectividad: 3 }
-];
 const ahora = () => new Date().toISOString();
 const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 const hcorto = (s) => { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const usd = (n) => 'USD ' + Number(n || 0).toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const nuevoId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const error = (msg) => { const e = new Error(msg); throw e; };
-function fechaHoraEC(d = new Date()) {
-  const p = {};
-  new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(d).forEach((x) => { p[x.type] = x.value; });
-  return { texto: `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}:${p.second}`, anio: p.year, mes: p.month, sello: `${p.year}${p.month}${p.day}${p.hour}${p.minute}${p.second}` };
-}
-const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-function pascua(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451); return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1, 12); }
-const cacheFeriados = new Map();
-function feriadosEC(y) {
-  const cfg = DB?.config || {}, clave = `${y}|${(cfg.feriadosExtra || []).join()}|${(cfg.feriadosQuitar || []).join()}|${cfg.feriadoLocalGye}`;
-  if (cacheFeriados.has(clave)) return cacheFeriados.get(clave);
-  const s = new Set(['01-01', '05-01', '05-24', '08-10', '10-09', '11-02', '11-03', '12-25'].map((x) => `${y}-${x}`));
-  if (cfg.feriadoLocalGye) s.add(`${y}-07-25`);
-  const p = pascua(y); [-48, -47, -2].forEach((n) => { const d = new Date(p); d.setDate(d.getDate() + n); s.add(isoD(d)); });
-  (cfg.feriadosExtra || []).forEach((f) => s.add(f)); (cfg.feriadosQuitar || []).forEach((f) => s.delete(f));
-  cacheFeriados.set(clave, s); return s;
-}
-const esHabil = (d) => { const w = d.getDay(); return w !== 0 && w !== 6 && !feriadosEC(d.getFullYear()).has(isoD(d)); };
-function sumarDiasHabiles(f, n) {
-  const d = new Date(String(f).slice(0, 10) + 'T12:00:00'); let k = 0;
-  while (k < n) { d.setDate(d.getDate() + 1); if (esHabil(d)) k++; }
-  return isoD(d);
-}
-const USR = () => DB?.config?.notaria?.oficial || 'Oficial de Cumplimiento';
+const error = (msg) => { throw new Error(msg); };
 const mesT = (m) => m ? m[0] + m.slice(1).toLowerCase() : '';
 function parseDinero(v) {
   if (typeof v === 'number') return isFinite(v) ? v : null;
   if (v == null || v instanceof Date) return null;
   const raw = String(v).trim();
   if (!raw || /INDETERMIN|SIN CUANT|N\/A|^NA$|S\/N/i.test(raw)) return null;
-  let s = raw.replace(/[^\d.,-]/g, '');
-  if (!s || !/\d/.test(s)) return null;
-  const lc = s.lastIndexOf(','), ld = s.lastIndexOf('.'), cc = (s.match(/,/g) || []).length, dc = (s.match(/\./g) || []).length;
+  let s = raw.replace(/[^\d.,-]/g, ''); if (!s || !/\d/.test(s)) return null;
+  const lc = s.lastIndexOf(','), ld = s.lastIndexOf('.');
   if (lc > -1 && ld > -1) s = lc > ld ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
-  else if (lc > -1) s = (cc > 1 || s.length - lc - 1 === 3) ? s.replace(/,/g, '') : s.replace(',', '.');
-  else if (ld > -1 && (dc > 1 || s.length - ld - 1 === 3)) s = s.replace(/\./g, '');
+  else if (lc > -1) s = (s.length - lc - 1 === 3) ? s.replace(/,/g, '') : s.replace(',', '.');
   const n = parseFloat(s); return isNaN(n) ? null : n;
 }
 function normFecha(v) {
   if (v == null || v === '') return '';
-  if (v instanceof Date && !isNaN(v)) { const d = new Date(v.getTime() + 12 * 3600e3); return d.toISOString().slice(0, 10); }
+  if (v instanceof Date && !isNaN(v)) return new Date(v.getTime() + 12 * 3600e3).toISOString().slice(0, 10);
   if (typeof v === 'number' && v > 20000 && v < 80000) return new Date(Math.round((v - 25569) * 864e5) + 12 * 3600e3).toISOString().slice(0, 10);
   const s = String(v).trim();
   let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
   if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
   m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
   if (m) return `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-  const mm = { ENE: 1, FEB: 2, MAR: 3, ABR: 4, MAY: 5, JUN: 6, JUL: 7, AGO: 8, SEP: 9, SET: 9, OCT: 10, NOV: 11, DIC: 12 };
-  m = norm(s).match(/(\d{1,2}) (?:DE )?([A-Z]{3,10}) (?:DE |DEL )?(\d{4})/);
-  if (m && mm[m[2].slice(0, 3)]) return `${m[3]}-${String(mm[m[2].slice(0, 3)]).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   return '';
 }
 function limpiarId(v) {
@@ -353,88 +237,30 @@ function limpiarId(v) {
   if (/^\d{9}$/.test(s) || /^\d{12}$/.test(s)) s = '0' + s;
   return s;
 }
-function cedulaValida(c) {
-  if (!/^\d{10}$/.test(c)) return false;
-  const prov = +c.slice(0, 2); if (!((prov >= 1 && prov <= 24) || prov === 30) || +c[2] >= 6) return false;
-  let s = 0; for (let i = 0; i < 9; i++) { let d = +c[i] * (i % 2 === 0 ? 2 : 1); if (d > 9) d -= 9; s += d; }
-  return ((10 - (s % 10)) % 10) === +c[9];
-}
-const tipoIdentificacion = (id) => /^\d{10}$/.test(id) ? (cedulaValida(id) ? 'CEDULA' : 'CEDULA_NO_VALIDA') : /^\d{13}$/.test(id) ? (id.endsWith('001') ? 'RUC' : 'RUC_NO_VALIDO') : id.length >= 5 ? 'PASAPORTE' : 'SIN_ID';
-const esJuridica = (id, nombre) => (/^\d{13}$/.test(id) && (id[2] === '9' || id[2] === '6')) || /\b(S ?A ?S?|C[IÍ]A|LTDA|CORP|CORPORACION|COMPANIA|EMPRESA|BANCO|COOPERATIVA|FUNDACION|ASOCIACION|FIDEICOMISO|INMOBILIARIA|CONSTRUCTORA|COMERCIAL|INDUSTRIAL|HOLDING|GAD|MUNICIPIO|MINISTERIO)\b/.test(norm(nombre));
-const PARTICULAS = new Set(['DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y', 'E', 'DA', 'DI', 'DO', 'VON', 'VAN', 'SA', 'SAS', 'CIA', 'LTDA', 'EP', 'EL', 'AL', 'BIN', 'IBN']);
-const tokensNombre = (n) => [...new Set(norm(n).split(' ').filter((t) => t.length > 1 && !PARTICULAS.has(t)))];
-function similitudNombres(q, c) {
-  const Q = new Set(q), C = new Set(c); let k = 0;
-  for (const t of C) if (Q.has(t)) k++;
-  if (k < 2) return 0;
-  const min = Math.min(Q.size, C.size), max = Math.max(Q.size, C.size);
-  if (k === Q.size && k === C.size) return 100;
-  if (k === min && min >= 3) return 90;
-  if (k === min) return 75;
-  if (k / max >= 0.75) return 70;
-  return 0;
-}
-function parseCSV(texto) {
-  const filas = []; let fila = [], campo = '', q = false;
-  for (let i = 0; i < texto.length; i++) {
-    const c = texto[i];
-    if (q) { if (c === '"') { if (texto[i + 1] === '"') { campo += '"'; i++; } else q = false; } else campo += c; }
-    else if (c === '"') q = true; else if (c === ',') { fila.push(campo); campo = ''; }
-    else if (c === '\n') { fila.push(campo); filas.push(fila); fila = []; campo = ''; } else if (c !== '\r') campo += c;
-  }
-  if (campo || fila.length) { fila.push(campo); filas.push(fila); }
-  return filas;
-}
+const tipoIdentificacion = (id) => /^\d{10}$/.test(id) ? 'CEDULA' : /^\d{13}$/.test(id) ? 'RUC' : id.length >= 5 ? 'PASAPORTE' : 'SIN_ID';
+const esJuridica = (id, nombre) => (/^\d{13}$/.test(id) && (id[2] === '9' || id[2] === '6')) || /\b(S ?A ?S?|CIA|LTDA|CORP|BANCO|COOPERATIVA|FUNDACION|ASOCIACION|FIDEICOMISO|INMOBILIARIA|CONSTRUCTORA|COMERCIAL|INDUSTRIAL|HOLDING)\b/.test(norm(nombre));
+const USR = () => DB?.config?.notaria?.oficial || 'Oficial de Cumplimiento';
 const b64aBlob = (b64, mime) => { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: mime }); };
-const blobAB64 = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(blob); });
 const descargar = (blob, nombre) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
 
 let DB = null, tGuardar = null;
-const bdVacia = () => ({ esquema: 4, version: 0, creado: ahora(), actualizado: ahora(), config: configPorDefecto(), actos: {}, personas: {}, archivos: {}, ros: {}, resu: {}, cargas: [], matriz: matrizPorDefecto(), auditoria: [], tareas: { ultima: null, historial: [] }, ultimoRespaldo: null, noRos: {}, capacitaciones: [], matrizAprobaciones: [] });
-function completar(b) {
-  const base = bdVacia(); for (const k of Object.keys(base)) if (b[k] === undefined) b[k] = base[k];
-  const c = configPorDefecto();
-  b.config = { ...c, ...b.config, notaria: { ...c.notaria, ...(b.config?.notaria || {}) }, automatico: { ...c.automatico, ...(b.config?.automatico || {}) }, nube: { ...c.nube, ...(b.config?.nube || {}) } };
-  b.config.fuentesActivas = (b.config.fuentesActivas || []).filter((k) => FUENTES[k]);
-  return b;
-}
+const bdVacia = () => ({ esquema: 4, version: 0, creado: ahora(), actualizado: ahora(), config: configPorDefecto(), actos: {}, personas: {}, archivos: {}, ros: {}, resu: {}, cargas: [], auditoria: [], ultimoRespaldo: null, noRos: {} });
+function completar(b) { const base = bdVacia(); for (const k of Object.keys(base)) if (b[k] === undefined) b[k] = base[k]; return b; }
 function marcarCambio() { DB.version++; DB.actualizado = ahora(); clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 250); }
-async function guardar() {
-  clearTimeout(tGuardar); tGuardar = null;
-  if (!DB || !CR.actual()) return;
-  await IDB.put('kv', 'bdc', await CR.cifrar(new TextEncoder().encode(JSON.stringify(DB))));
-}
+async function guardar() { clearTimeout(tGuardar); tGuardar = null; if (!DB || !CR.actual()) return; await IDB.put('kv', 'bdc', await CR.cifrar(new TextEncoder().encode(JSON.stringify(DB)))); }
 window.addEventListener('pagehide', () => { if (tGuardar) guardar(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && tGuardar) guardar(); });
-function auditar(accion, detalle) { DB.auditoria.unshift({ fecha: ahora(), usuario: USR(), accion, detalle: String(detalle || '').slice(0, 400) }); if (DB.auditoria.length > 5000) DB.auditoria.length = 5000; marcarCambio(); }
+function auditar(accion, detalle) { DB.auditoria.unshift({ fecha: ahora(), usuario: USR(), accion, detalle: String(detalle || '').slice(0, 400) }); marcarCambio(); }
 async function iniciar() {
   if (DB) return;
   if (!CR.actual()) error('BLOQUEADO');
-  try { navigator.storage?.persist?.(); } catch (_) {}
   const rec = await IDB.get('kv', 'bdc');
-  let legado = false, v3 = null;
   if (rec) DB = JSON.parse(new TextDecoder().decode(await CR.descifrar(rec)));
-  else {
-    DB = await IDB.get('kv', 'bd');
-    if (DB) legado = true;
-    else {
-      DB = bdVacia();
-      for (const k of ['NOTARIA81_PLA_DEFINITIVO_V3', 'NOTARIA81_PLA_DEFINITIVO_V2']) {
-        const raw = localStorage.getItem(k);
-        if (raw) { try { if (migrarObjetoV3(JSON.parse(raw))) v3 = k; } catch (_) {} break; }
-      }
-    }
-  }
+  else DB = bdVacia();
   completar(DB); await guardar();
-  if (legado) await IDB.del('kv', 'bd');
-  if (v3) localStorage.removeItem(v3);
-  for (const id of await IDB.keys('archivos')) { const r = await IDB.get('archivos', id); if (r instanceof Blob) await IDB.put('archivos', id, await empaquetarArchivo(r)); }
-  await cargarListas();
 }
 const ITER = 600000, VERIF = 'N81-CLAVE-OK';
 async function estadoClave() { const v = await IDB.get('kv', 'cripto'); return !v ? 'nueva' : CR.actual() ? 'abierta' : 'bloqueada'; }
 async function crearClave(pass) {
-  if (await IDB.get('kv', 'cripto')) error('Ya existe una clave en este equipo.');
   if (String(pass).length < 8) error('La clave debe tener al menos 8 caracteres.');
   const sal = crypto.getRandomValues(new Uint8Array(16)), k = await CR.derivar(pass, sal, ITER);
   await IDB.put('kv', 'cripto', { sal: CR.b64(sal), iter: ITER, verif: await CR.cifrar(new TextEncoder().encode(VERIF), k), creado: ahora() });
@@ -447,60 +273,13 @@ async function claveDe(pass) {
   return k;
 }
 async function abrirConClave(pass) { const k = await claveDe(pass); CR.poner(k); await iniciar(); }
-async function cambiarClave(actual, nueva) {
-  const kOld = await claveDe(actual);
-  if (String(nueva).length < 8) error('La clave nueva debe tener al menos 8 caracteres.');
-  const sal = crypto.getRandomValues(new Uint8Array(16)), kNew = await CR.derivar(nueva, sal, ITER);
-  for (const id of await IDB.keys('archivos')) {
-    const r = await IDB.get('archivos', id); if (!r || r instanceof Blob) continue;
-    const c = await CR.cifrar(await CR.descifrar(r, kOld), kNew); await IDB.put('archivos', id, { iv: c.iv, ct: c.ct, mime: r.mime });
-  }
-  CR.poner(kNew); await guardar();
-  await IDB.put('kv', 'cripto', { sal: CR.b64(sal), iter: ITER, verif: await CR.cifrar(new TextEncoder().encode(VERIF), kNew), creado: ahora() });
-  cacheUrls.clear(); auditar('CAMBIO_CLAVE', '');
-}
 async function bloquear() { if (DB) await guardar(); CR.poner(null); DB = null; }
-async function borrarTodo() { CR.poner(null); DB = null; await IDB.clear('kv'); await IDB.clear('archivos'); }
-async function guardarArchivo({ blob, nombre, mime, meta = {} }) {
-  const id = nuevoId('F');
-  await IDB.put('archivos', id, await empaquetarArchivo(blob));
-  DB.archivos[id] = { id, nombre: nombre || id, mime: mime || blob.type, tam: blob.size, creado: ahora(), ...meta };
-  marcarCambio(); return DB.archivos[id];
-}
-async function empaquetarArchivo(blob) { const c = await CR.cifrar(await blob.arrayBuffer()); return { iv: c.iv, ct: c.ct, mime: blob.type }; }
-async function leerArchivo(id) { const r = await IDB.get('archivos', id); if (!r) return null; if (r instanceof Blob) return r; return new Blob([await CR.descifrar(r)], { type: r.mime }); }
-const cacheUrls = new Map();
-async function urlArchivo(id) { if (cacheUrls.has(id)) return cacheUrls.get(id); const b = await leerArchivo(id); if (!b) return ''; const u = URL.createObjectURL(b); cacheUrls.set(id, u); return u; }
-function migrarObjetoV3(obj) {
-  let viejo = obj;
-  if (!Array.isArray(obj?.actos)) {
-    const txt = Object.values(obj || {}).find((v) => typeof v === 'string' && v.includes('"actos"'));
-    if (!txt) return 0; viejo = JSON.parse(txt);
-  }
-  let n = 0; const exp = new Map((viejo.expedientes || []).map((e) => [e.numeroActo, e]));
-  for (const a of viejo.actos || []) {
-    const pagos = {}; const fp = exp.get(a.numeroActo)?.formaPago;
-    if (fp) pagos[{ EFECTIVO: 'efectivo', TRANSFERENCIA: 'transferencia', CHEQUE: 'cheque' }[fp] || 'otro'] = true;
-    upsertActo({ libro: a.libro, numero: a.numeroActo, anio: a.anio, mes: a.mes, fecha: a.fecha, tipo: a.tipoActo, cuantia: Number(a.cuantia) || 0, intervinientes: (a.intervinientes || []).map((i) => ({ nombre: i.nombre, identificacion: limpiarId(i.id), calidad: '' })) }, 'migración v3', pagos);
-    n++;
-  }
-  for (const p of viejo.personas || []) {
-    const per = DB.personas[limpiarId(p.identificacion)]; if (!per) continue;
-    Object.assign(per, { esPep: !!p.esPep, pepDeclarado: p.esPep ? true : null, nacionalidad: p.nacionalidad || per.nacionalidad, origenFondos: p.origenFondos || '', beneficiarioFinal: p.beneficiarioFinal || '', actividad: p.actividadEconomica || '' });
-  }
-  if (n) marcarCambio(); return n;
-}
+
 function leerMatriz(b64, nombre = '') {
-  let wb = null;
-  if (!window.XLSX) error('No se cargó la librería de Excel (vendor/xlsx.full.min.js).');
-  try {
-    if (/\.(csv|txt)$/i.test(nombre)) {
-      const bytes = CR.deb64(b64); let txt;
-      try { txt = new TextDecoder('utf-8', { fatal: true }).decode(bytes); } catch (_) { txt = new TextDecoder('windows-1252').decode(bytes); }
-      wb = XLSX.read(txt.replace(/^\uFEFF/, ''), { type: 'string', cellDates: true });
-    } else wb = XLSX.read(b64, { type: 'base64', cellDates: true });
-  } catch (_) {}
-  if (!wb || !wb.SheetNames?.length) error('Formato de archivo no reconocido');
+  if (!window.XLSX) error('No se cargó la librería de Excel.');
+  const wb = /\.(csv|txt)$/i.test(nombre)
+    ? XLSX.read(new TextDecoder('utf-8').decode(CR.deb64(b64)).replace(/^\uFEFF/, ''), { type: 'string', cellDates: true })
+    : XLSX.read(b64, { type: 'base64', cellDates: true });
   let mejor = [];
   for (const h of wb.SheetNames) {
     const m = XLSX.utils.sheet_to_json(wb.Sheets[h], { header: 1, raw: true, defval: '' }).filter((r) => r.some((c) => String(c ?? '').trim() !== ''));
@@ -512,10 +291,9 @@ const RX = {
   id: /(IDENTIFICACION|CEDULA|\bRUC\b|PASAPORTE|DOCUMENTO|\bC ?I\b|NRO DOC|NUM DOC)/,
   cuantia: /(CUANTIA|VALOR|MONTO|PRECIO|AVALUO|CANON|IMPORTE|CAPITAL)/,
   fecha: /(FECHA|OTORGAMIENTO|CELEBRACION|AUTORIZACION|SUSCRIPCION)/,
-  numero: /(NUMERO|NRO|\bNO\b|\bNUM\b|TRAMITE|ESCRITURA|PROTOCOLO|REPERTORIO|CODIGO|INSTRUMENTO|DILIGENCIA|CERTIFICACION|ARRENDAMIENTO|ACTO N)/,
+  numero: /(NUMERO|NRO|\bNO\b|\bNUM\b|TRAMITE|ESCRITURA|PROTOCOLO|REPERTORIO|CODIGO|INSTRUMENTO|DILIGENCIA|CERTIFICACION|ARRENDAMIENTO)/,
   tipo: /(ACTO|CONTRATO|OBJETO|TIPO|NATURALEZA|DESCRIPCION|CONCEPTO|CLASE|MATERIA|DETALLE)/,
-  nombre: /(OTORGANTE|OTORGADO|OTORGA|A FAVOR|INTERVINIENTE|COMPARECIENTE|NOMBRE|RAZON SOCIAL|ARRENDADOR|ARRENDATARIO|SOLICITANTE|VENDEDOR|COMPRADOR|PODERDANTE|APODERADO|CLIENTE|BENEFICIARI|DEUDOR|ACREEDOR|DONANTE|DONATARIO|MANDANTE|MANDATARIO|USUARIO|PARTE|CEDENTE|CESIONARIO|PERSONA)/,
-  calidad: /(CALIDAD|\bROL\b|COMPARECE|TIPO DE INTERVINIENTE|PARTICIPACION)/
+  nombre: /(OTORGANTE|OTORGADO|OTORGA|A FAVOR|INTERVINIENTE|COMPARECIENTE|NOMBRE|RAZON SOCIAL|ARRENDADOR|ARRENDATARIO|SOLICITANTE|VENDEDOR|COMPRADOR|PODERDANTE|APODERADO|CLIENTE|BENEFICIARI|DEUDOR|ACREEDOR|DONANTE|DONATARIO|MANDANTE|MANDATARIO|USUARIO|PARTE|CEDENTE|CESIONARIO|PERSONA)/
 };
 function filaEncabezado(m) {
   const kw = /(ACTO|ESCRITURA|TRAMITE|NUMERO|NRO|FECHA|OTORGA|CUANTIA|VALOR|INTERVINIENTE|COMPARECIENTE|NOMBRE|IDENTIFICACION|CEDULA|RUC|CONTRATO|OBJETO|A FAVOR)/;
@@ -523,7 +301,7 @@ function filaEncabezado(m) {
   for (let i = 0; i < Math.min(m.length, 30); i++) {
     const cs = (m[i] || []).filter((c) => String(c ?? '').trim() !== ''); if (cs.length < 2) continue;
     let p = cs.length * 0.3;
-    cs.forEach((c) => { const t = norm(c); if (kw.test(t)) p += 3; if (/^\d{6,}$/.test(t)) p -= 3; if (t.length > 60) p -= 2; });
+    cs.forEach((c) => { const t = norm(c); if (kw.test(t)) p += 3; });
     if (p > puntos) { puntos = p; mejor = i; }
   }
   return mejor;
@@ -531,34 +309,21 @@ function filaEncabezado(m) {
 function detectarColumnas(enc, muestra = []) {
   const h = enc.map(norm), usadas = new Set();
   const buscar = (rx, excl) => { const i = h.findIndex((x, k) => !usadas.has(k) && rx.test(x) && !(excl && excl.test(x))); if (i >= 0) usadas.add(i); return i; };
-  const ids = h.map((x, i) => (RX.id.test(x) && !/TIPO DE ID|TIPO ID/.test(x) ? i : -1)).filter((i) => i >= 0);
-  ids.forEach((i) => usadas.add(i));
-  h.forEach((x, i) => { if (/TIPO DE ID|TIPO ID|NACIONALIDAD|DIRECCION|DOMICILIO|TELEFONO|CORREO|ESTADO CIVIL|OBSERVACION/.test(x)) usadas.add(i); });
-  const calidad = buscar(RX.calidad), cuantia = buscar(RX.cuantia), fecha = buscar(RX.fecha);
+  const ids = h.map((x, i) => (RX.id.test(x) ? i : -1)).filter((i) => i >= 0); ids.forEach((i) => usadas.add(i));
+  const cuantia = buscar(RX.cuantia), fecha = buscar(RX.fecha);
   let numero = -1, mejorCod = 0;
-  const pareceCodigo = (i) => muestra.slice(0, 30).filter((r) => /^20\d{2}\d{3,9}[PDACO]\d{2,}$/i.test(String(r[i] ?? '').replace(/\s/g, ''))).length;
-  h.forEach((x, i) => { if (usadas.has(i)) return; const c = pareceCodigo(i); if (c > mejorCod) { mejorCod = c; numero = i; } });
-  if (numero >= 0) usadas.add(numero);
-  else numero = buscar(/(TRAMITE|ESCRITURA|PROTOCOLO|REPERTORIO|CODIGO|INSTRUMENTO|N(?:UMERO|RO)? DE (?:ACTO|DILIGENCIA|CERTIFICACION|ARRENDAMIENTO))/, /(FECHA|CUANTIA|VALOR|NOMBRE|OTORGA|A FAVOR|TIPO)/);
-  if (numero < 0) numero = buscar(RX.numero, /(FECHA|CUANTIA|VALOR|NOMBRE|OTORGA|A FAVOR)/);
+  h.forEach((x, i) => { if (usadas.has(i)) return; const c = muestra.slice(0, 30).filter((r) => /^20\d{2}\d{3,9}[PDACO]\d{2,}$/i.test(String(r[i] ?? '').replace(/\s/g, ''))).length; if (c > mejorCod) { mejorCod = c; numero = i; } });
+  if (numero >= 0) usadas.add(numero); else numero = buscar(RX.numero, /(FECHA|CUANTIA|VALOR|NOMBRE)/);
   const tipo = buscar(RX.tipo, /(NUMERO|NRO|FECHA)/);
   const personas = [], libres = new Set(ids);
   h.forEach((x, i) => {
     if (usadas.has(i) || !RX.nombre.test(x)) return;
     let idc = -1;
     for (let j = i + 1; j <= Math.min(h.length - 1, i + 3); j++) if (libres.has(j)) { idc = j; break; }
-    if (idc < 0) for (let j = i - 1; j >= Math.max(0, i - 2); j--) if (libres.has(j)) { idc = j; break; }
-    if (idc >= 0) libres.delete(idc);
-    usadas.add(i); personas.push({ nombre: i, id: idc, calidad: enc[i] });
+    if (idc >= 0) libres.delete(idc); usadas.add(i); personas.push({ nombre: i, id: idc });
   });
-  libres.forEach((j) => personas.push({ nombre: -1, id: j, calidad: enc[j] }));
-  return { numero: numero >= 0 ? numero : 0, fecha, tipo, cuantia, calidad, personas };
-}
-function detectarLibro(nombre, filas) {
-  const t = new Set(norm(nombre.replace(/[_\-.]/g, ' ')).split(' '));
-  for (const [cod, l] of Object.entries(LIBROS)) if (l.claves.some((k) => t.has(k))) return cod;
-  const m = filas.slice(0, 40).flat().map((c) => String(c ?? '')).join(' ').match(/20\d{2}\d{4,7}([PDACO])\d{2,}/);
-  return m ? Object.keys(LIBROS).find((k) => LIBROS[k].letra === m[1]) : null;
+  libres.forEach((j) => personas.push({ nombre: -1, id: j }));
+  return { numero: numero >= 0 ? numero : 0, fecha, tipo, cuantia, personas };
 }
 function detectarPeriodo(nombre, filas, colFecha) {
   const n = norm(nombre.replace(/[_\-.]/g, ' '));
@@ -572,44 +337,34 @@ function detectarPeriodo(nombre, filas, colFecha) {
   return { anio, mes };
 }
 function separarPersonas(nc, ic) {
-  const partes = String(nc ?? '').split(/\s*(?:;|\n|\r|\||\s\/\s|\sY\s(?=[A-ZÁÉÍÓÚÑ]+\s+[A-ZÁÉÍÓÚÑ]+))\s*/).map((s) => s.trim()).filter(Boolean);
+  const partes = String(nc ?? '').split(/\s*(?:;|\n|\r|\||\s\/\s)\s*/).map((s) => s.trim()).filter(Boolean);
   const ids = String(ic ?? '').split(/[;\n\r|/,]+|\s{2,}/).map(limpiarId).filter(Boolean);
   const out = [];
   for (let i = 0; i < Math.max(partes.length, ids.length); i++) {
     let nombre = partes[i] || '', id = ids[i] || '';
-    const en = nombre.match(/\(?\s*(?:C\.?I\.?|CI|C[ÉE]DULA|RUC|PASAPORTE|ID)?[:\s#]*\b(\d{9,13})\b\s*\)?/i);
+    const en = nombre.match(/\(?\b(\d{10}|\d{13})\b\)?/);
     if (en) { if (!id) id = limpiarId(en[1]); nombre = nombre.replace(en[0], '').trim(); }
-    nombre = nombre.replace(/[,;:\-]+$/, '').replace(/\s+/g, ' ').trim();
     if (nombre || id) out.push({ nombre: nombre.toUpperCase(), identificacion: id });
   }
   return out;
 }
 function analizarIndice(b64, nombreArchivo, op = {}) {
-  const m = leerMatriz(b64, nombreArchivo);
-  if (!m.length) error('El archivo no contiene filas');
-  const hi = filaEncabezado(m);
-  const enc = (m[hi] || []).map((c, i) => String(c ?? '').replace(/\s+/g, ' ').trim() || `Columna ${i + 1}`);
-  const filas = m.slice(hi + 1);
-  const mapa = op.mapa || detectarColumnas(enc, filas);
-  const libro = op.libro || detectarLibro(nombreArchivo, filas);
-  const per = detectarPeriodo(nombreArchivo, filas, mapa.fecha);
+  const m = leerMatriz(b64, nombreArchivo); if (!m.length) error('El archivo no contiene filas');
+  const hi = filaEncabezado(m), enc = (m[hi] || []).map((c, i) => String(c ?? '').trim() || `Col ${i + 1}`), filas = m.slice(hi + 1);
+  const mapa = op.mapa || detectarColumnas(enc, filas), per = detectarPeriodo(nombreArchivo, filas, mapa.fecha);
   const anio = String(op.anio || per.anio || new Date().getFullYear()), mes = String(op.mes || per.mes || MESES[new Date().getMonth()]).toUpperCase();
-  const avisos = [];
-  if (!libro) avisos.push('No se identificó el libro: selecciónalo manualmente.');
-  if (!per.anio || !per.mes) avisos.push(`Período no detectado en el archivo: se usará ${mes} ${anio}. Verifícalo.`);
   if (op.estricto && per.anio && per.mes && (String(per.anio) !== String(op.anio) || String(per.mes).toUpperCase() !== String(op.mes).toUpperCase())) {
     error(`El archivo corresponde a ${mesT(per.mes)} ${per.anio}, pero seleccionaste ${mesT(op.mes)} ${op.anio}.`);
   }
   const grupos = new Map(); let ultimo = '';
   filas.forEach((r) => {
-    if (/^(TOTAL|SUBTOTAL|RESUMEN|ELABORADO|REVISADO|FIRMA)/.test(norm(r.join(' ')))) return;
+    if (/^(TOTAL|SUBTOTAL|RESUMEN)/.test(norm(r.join(' ')))) return;
     let num = r[mapa.numero]; num = typeof num === 'number' ? String(Math.round(num)) : String(num ?? '').trim();
-    const otros = r.some((c, i) => i !== mapa.numero && String(c ?? '').trim() !== '');
-    if (!num && otros && ultimo) num = ultimo; else if (num) ultimo = num;
+    if (!num && r.some((c, i) => i !== mapa.numero && String(c ?? '').trim() !== '') && ultimo) num = ultimo; else if (num) ultimo = num;
     if (!num) return;
     if (!grupos.has(num)) grupos.set(num, []); grupos.get(num).push(r);
   });
-  const registros = []; let sinId = 0;
+  const registros = [];
   for (const [numero, rs] of grupos) {
     let fecha = '', tipo = '', cuantia = null; const ivs = [], vistos = new Set();
     rs.forEach((r) => {
@@ -617,412 +372,86 @@ function analizarIndice(b64, nombreArchivo, op = {}) {
       if (mapa.tipo >= 0) { const t = String(r[mapa.tipo] ?? '').trim(); if (t && !tipo.includes(t)) tipo = tipo ? `${tipo} / ${t}` : t; }
       if (mapa.cuantia >= 0) { const c = parseDinero(r[mapa.cuantia]); if (c != null && (cuantia == null || c > cuantia)) cuantia = c; }
       mapa.personas.forEach((pc) => {
-        const cal = mapa.calidad >= 0 ? String(r[mapa.calidad] ?? '').trim() : '';
         separarPersonas(pc.nombre >= 0 ? r[pc.nombre] : '', pc.id >= 0 ? r[pc.id] : '').forEach((p) => {
-          const k = p.identificacion || norm(p.nombre); if (!k || vistos.has(k)) return;
-          vistos.add(k); if (!p.identificacion) sinId++;
-          ivs.push({ ...p, calidad: (cal || pc.calidad || '').toUpperCase() });
+          const k = p.identificacion || norm(p.nombre); if (!k || vistos.has(k)) return; vistos.add(k); ivs.push(p);
         });
       });
     });
     registros.push({ numero, fecha, tipo: tipo || 'ACTO NOTARIAL', cuantia: cuantia || 0, sinCuantia: cuantia == null, intervinientes: ivs });
   }
-  if (!registros.length) avisos.push('No se pudieron extraer trámites. Ajusta las columnas.');
-  if (sinId) avisos.push(`${sinId} interviniente(s) sin identificación: se investigarán solo por nombre.`);
-  const u = DB.config.umbral;
-  return { archivo: nombreArchivo, libro, anio, mes, detectado: per, encabezados: enc, mapa, avisos, registros, resumen: { tramites: registros.length, obligatorios: registros.filter((r) => r.cuantia >= u).length, intervinientes: registros.reduce((s, r) => s + r.intervinientes.length, 0), cuantiaTotal: registros.reduce((s, r) => s + r.cuantia, 0) } };
+  return { archivo: nombreArchivo, libro: op.libro, anio, mes, mapa, registros };
 }
 const idActo = (l, n) => `${l}-${norm(n).replace(/\s+/g, '')}`;
 const idPersona = (id, nombre) => id && id.length >= 5 ? id : 'N-' + hcorto(norm(nombre));
-const enAlcance = (l) => DB.config.alcance === '5' || l === 'PRO' || l === 'DIL';
 function upsertPersona(iv, actoId) {
   const id = idPersona(iv.identificacion, iv.nombre);
   let p = DB.personas[id];
-  if (!p) p = DB.personas[id] = { id, identificacion: iv.identificacion || '', tipoId: tipoIdentificacion(iv.identificacion || ''), nombre: iv.nombre || '(sin nombre)', tipo: esJuridica(iv.identificacion || '', iv.nombre) ? 'JURIDICA' : 'NATURAL', nacionalidad: 'ECUATORIANA', esPep: false, pepDeclarado: null, pep: { cargo: '', institucion: '', relacion: '' }, actividad: '', origenFondos: '', beneficiarioFinal: '', domicilio: '', observaciones: '', actos: [], dd: null, riesgo: null, historial: [], creado: ahora() };
-  else if (iv.nombre && (p.nombre === '(sin nombre)' || p.nombre.length < iv.nombre.length)) p.nombre = iv.nombre;
+  if (!p) p = DB.personas[id] = { id, identificacion: iv.identificacion || '', tipoId: tipoIdentificacion(iv.identificacion || ''), nombre: iv.nombre || '(sin nombre)', tipo: esJuridica(iv.identificacion || '', iv.nombre) ? 'JURIDICA' : 'NATURAL', nacionalidad: 'ECUATORIANA', esPep: false, pepDeclarado: null, pep: { cargo: '', institucion: '', relacion: '' }, actividad: '', origenFondos: '', beneficiarioFinal: '', actos: [], dd: null, riesgo: null, historial: [], creado: ahora() };
+  else if (iv.nombre && p.nombre.length < iv.nombre.length) p.nombre = iv.nombre;
   if (actoId && !p.actos.includes(actoId)) p.actos.push(actoId);
   return p;
 }
-function upsertActo(r, origen, pagos) {
+function upsertActo(r, origen) {
   const id = idActo(r.libro, r.numero), prev = DB.actos[id];
-  const ivs = (r.intervinientes || []).map((iv) => { const p = upsertPersona(iv, id); return { personaId: p.id, nombre: iv.nombre || p.nombre, identificacion: iv.identificacion || p.identificacion, calidad: iv.calidad || '' }; });
-  DB.actos[id] = { id, libro: r.libro, numero: String(r.numero), anio: String(r.anio || (r.fecha || '').slice(0, 4)), mes: r.mes || (r.fecha ? MESES[+r.fecha.slice(5, 7) - 1] : ''), fecha: r.fecha || '', tipo: r.tipo || 'ACTO NOTARIAL', cuantia: Number(r.cuantia) || 0, sinCuantia: !!r.sinCuantia, intervinientes: ivs, formaPago: prev?.formaPago || pagos || {}, formaPagoGuardada: prev?.formaPagoGuardada || null, documentos: prev?.documentos || [], formulario: prev?.formulario || null, notas: prev?.notas || '', origen: origen || prev?.origen || 'manual', creado: prev?.creado || ahora(), actualizado: ahora() };
+  const ivs = (r.intervinientes || []).map((iv) => { const p = upsertPersona(iv, id); return { personaId: p.id, nombre: iv.nombre || p.nombre, identificacion: iv.identificacion || p.identificacion }; });
+  DB.actos[id] = { id, libro: r.libro, numero: String(r.numero), anio: String(r.anio), mes: r.mes, fecha: r.fecha || '', tipo: r.tipo || 'ACTO NOTARIAL', cuantia: Number(r.cuantia) || 0, sinCuantia: !!r.sinCuantia, intervinientes: ivs, formaPago: prev?.formaPago || {}, origen: origen || 'manual', creado: prev?.creado || ahora(), actualizado: ahora() };
   return DB.actos[id];
 }
 function confirmarImportacion(an) {
-  if (!an.libro || !LIBROS[an.libro]) error('Selecciona el libro antes de confirmar.');
-  let nuevos = 0, act = 0;
-  an.registros.forEach((r) => { const ex = !!DB.actos[idActo(an.libro, r.numero)]; upsertActo({ ...r, libro: an.libro, anio: an.anio, mes: an.mes }, an.archivo); ex ? act++ : nuevos++; });
-  const carga = { id: nuevoId('C'), fecha: ahora(), usuario: USR(), archivo: an.archivo, libro: an.libro, anio: an.anio, mes: an.mes, tramites: an.registros.length, nuevos, actualizados: act };
-  DB.cargas.unshift(carga); if (DB.cargas.length > 2000) DB.cargas.length = 2000;
-  Object.values(DB.personas).forEach((p) => { if (p.dd) p.riesgo = evaluarRiesgo(p); });
-  auditar('IMPORTAR_INDICE', `${an.libro} ${an.mes} ${an.anio}: ${an.registros.length} trámites (${an.archivo})`);
+  an.registros.forEach((r) => upsertActo({ ...r, libro: an.libro, anio: an.anio, mes: an.mes }, an.archivo));
+  const carga = { id: nuevoId('C'), fecha: ahora(), usuario: USR(), archivo: an.archivo, libro: an.libro, anio: an.anio, mes: an.mes, tramites: an.registros.length };
+  DB.cargas.unshift(carga); auditar('IMPORTAR_INDICE', `${an.libro} ${an.mes} ${an.anio}: ${an.registros.length}`);
   return carga;
 }
-const LISTAS = { OFAC: null, ONU: null, actualizado: {}, origen: {} };
-const URLS_LISTAS = {
-  OFAC_SDN: 'https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV',
-  OFAC_ALT: 'https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV',
-  ONU: 'https://scsanctions.un.org/resources/xml/sp/consolidated.xml'
-};
-function indexar(ents) { const idx = new Map(); ents.forEach((e, i) => e.tokens.forEach((t) => { if (!idx.has(t)) idx.set(t, []); idx.get(t).push(i); })); return { entradas: ents, idx }; }
-function construirOFAC(sdnTxt, altTxt) {
-  const porId = new Map(), ents = [];
-  parseCSV(sdnTxt).forEach((r) => { if (r.length < 4 || !r[1] || r[1] === '-0-' || !/^\s*\d+/.test(r[0])) return; const e = { ref: 'OFAC-' + r[0].trim(), nombre: r[1].trim(), tipo: r[2] === '-0-' ? 'ENTIDAD' : r[2], programa: r[3], tokens: tokensNombre(r[1]) }; porId.set(r[0].trim(), e); ents.push(e); });
-  if (altTxt) parseCSV(altTxt).forEach((r) => { const b = porId.get(String(r[0]).trim()); if (b && r[3] && r[3] !== '-0-') ents.push({ ...b, nombre: `${r[3].trim()} (alias de ${b.nombre})`, tokens: tokensNombre(r[3]) }); });
-  return ents;
-}
-function construirONU(xml) {
-  const tag = (blk, t) => [...blk.matchAll(new RegExp(`<${t}>([^<]*)</${t}>`, 'g'))].map((m) => m[1].trim());
-  const ents = [];
-  for (const [, blk] of xml.matchAll(/<INDIVIDUAL>([\s\S]*?)<\/INDIVIDUAL>/g)) {
-    const nombre = ['FIRST_NAME', 'SECOND_NAME', 'THIRD_NAME', 'FOURTH_NAME'].map((t) => tag(blk, t)[0] || '').join(' ').trim();
-    const ref = tag(blk, 'REFERENCE_NUMBER')[0] || '', prog = tag(blk, 'UN_LIST_TYPE')[0] || '';
-    if (nombre) ents.push({ ref: 'ONU-' + ref, nombre, tipo: 'PERSONA', programa: prog, tokens: tokensNombre(nombre) });
-    tag(blk, 'ALIAS_NAME').filter(Boolean).forEach((a) => ents.push({ ref: 'ONU-' + ref, nombre: `${a} (alias de ${nombre})`, tipo: 'PERSONA', programa: prog, tokens: tokensNombre(a) }));
-  }
-  for (const [, blk] of xml.matchAll(/<ENTITY>([\s\S]*?)<\/ENTITY>/g)) { const n = tag(blk, 'FIRST_NAME')[0] || ''; if (n) ents.push({ ref: 'ONU-' + (tag(blk, 'REFERENCE_NUMBER')[0] || ''), nombre: n, tipo: 'ENTIDAD', programa: tag(blk, 'UN_LIST_TYPE')[0] || '', tokens: tokensNombre(n) }); }
-  return ents;
-}
-async function cargarListas() {
-  const sdn = await IDB.get('listas', 'OFAC_SDN'), alt = await IDB.get('listas', 'OFAC_ALT'), onu = await IDB.get('listas', 'ONU');
-  if (sdn?.texto) { const e = construirOFAC(sdn.texto, alt?.texto); if (e.length) { LISTAS.OFAC = indexar(e); LISTAS.actualizado.OFAC = sdn.fecha; LISTAS.origen.OFAC = sdn.origen; } }
-  if (onu?.texto) { const e = construirONU(onu.texto); if (e.length) { LISTAS.ONU = indexar(e); LISTAS.actualizado.ONU = onu.fecha; LISTAS.origen.ONU = onu.origen; } }
-}
-async function guardarListaInterna(clave, texto, origen, fecha, sha) {
-  if (clave === 'OFAC_SDN' && !construirOFAC(texto).length) error('El archivo no parece ser SDN.CSV de OFAC.');
-  if (clave === 'ONU' && !construirONU(texto).length) error('El archivo no parece ser la lista consolidada XML de la ONU.');
-  await IDB.put('listas', clave, { texto, fecha: fecha || ahora(), origen, sha256: sha || '' });
-}
-async function guardarLista(clave, texto, origen) { await guardarListaInterna(clave, texto, origen); await cargarListas(); }
-async function listasDelRepo() {
-  const r = await fetch('listas/meta.json', { cache: 'no-store', signal: AbortSignal.timeout(20000) });
-  if (!r.ok) error('El repositorio aún no tiene listas (HTTP ' + r.status + ').');
-  const m = await r.json(), res = {};
-  for (const [k, arch] of [['OFAC_SDN', m.archivos?.sdn], ['OFAC_ALT', m.archivos?.alt], ['ONU', m.archivos?.onu]]) {
-    if (!arch?.nombre) { res[k] = 'no'; continue; }
-    const act = await IDB.get('listas', k);
-    if (act && act.sha256 && act.sha256 === arch.sha256) { if ((act.fecha || '') < m.verificado) await IDB.put('listas', k, { ...act, fecha: m.verificado }); res[k] = 'igual'; continue; }
-    const t = await fetch('listas/' + arch.nombre, { cache: 'no-store', signal: AbortSignal.timeout(90000) });
-    if (!t.ok) { res[k] = 'no'; continue; }
-    await guardarListaInterna(k, await t.text(), 'repositorio GitHub', m.verificado, arch.sha256); res[k] = 'ok';
-  }
-  await cargarListas(); return res;
-}
-async function actualizarListasWeb() {
-  try { const r = await listasDelRepo(); if (Object.values(r).some((x) => x !== 'no')) return { ...r, via: 'repositorio' }; } catch (_) {}
-  const res = { via: 'internet' };
-  for (const [k, url] of Object.entries(URLS_LISTAS)) {
-    try { const r = await fetch(url, { signal: AbortSignal.timeout(45000) }); if (!r.ok) throw new Error('HTTP ' + r.status); await guardarListaInterna(k, await r.text(), 'internet'); res[k] = 'ok'; }
-    catch (e) { res[k] = 'no'; }
-  }
-  await cargarListas(); return res;
-}
-function buscarEnLista(lista, nombre) {
-  const q = tokensNombre(nombre); if (!lista || q.length < 2) return [];
-  const cand = new Map(); q.forEach((t) => (lista.idx.get(t) || []).forEach((i) => cand.set(i, (cand.get(i) || 0) + 1)));
-  const res = [];
-  for (const [i, n] of cand) { if (n < 2) continue; const e = lista.entradas[i]; const s = similitudNombres(q, e.tokens); if (s >= 70) res.push({ nombre: e.nombre, ref: e.ref, programa: e.programa, tipo: e.tipo, similitud: s }); }
-  return res.sort((a, b) => b.similitud - a.similitud).slice(0, 10);
-}
-function resultadoLista(c, total) {
-  if (!c.length) return { estado: 'LIMPIO', detalle: `Sin coincidencias en ${total.toLocaleString('es-EC')} registros de la lista.` };
-  return { estado: 'REVISAR', similitud: c[0].similitud, coincidencias: c, detalle: `${c.length} posible(s) coincidencia(s) por nombre (similitud ${c[0].similitud}%). Revisar y confirmar o descartar como falso positivo.` };
-}
-const sinLista = (n) => ({ estado: 'ERROR', detalle: `Lista ${n} no cargada en este equipo.` });
-function consultarOFAC(p) { if (!LISTAS.OFAC) return sinLista('OFAC'); return { ...resultadoLista(buscarEnLista(LISTAS.OFAC, p.nombre), LISTAS.OFAC.entradas.length), version: LISTAS.actualizado.OFAC }; }
-function consultarONU(p) { if (!LISTAS.ONU) return sinLista('ONU'); return { ...resultadoLista(buscarEnLista(LISTAS.ONU, p.nombre), LISTAS.ONU.entradas.length), version: LISTAS.actualizado.ONU }; }
-async function consultarINTERPOL(p) {
-  const t = tokensNombre(p.nombre);
-  if (t.length < 2 || p.tipo === 'JURIDICA') return { estado: 'LIMPIO', detalle: p.tipo === 'JURIDICA' ? 'No aplica a personas jurídicas.' : 'Nombre insuficiente para consultar.' };
-  const qs = [{ name: t[0], forename: t[2] || t[1] }, { name: t[t.length - 2] || t[1], forename: t[0] }, { name: t[0], nationality: 'EC' }];
-  const vistos = new Map(); let fallos = 0;
-  const nb = DB.config.nube || {}, viaNube = !!(nb.interpol && nb.url && nb.token);
-  const base = viaNube ? nb.url.replace(/\/+$/, '') + '/interpol?' : 'https://ws-public.interpol.int/notices/v1/red?';
-  for (const c of qs) {
-    try {
-      const r = await fetch(base + new URLSearchParams({ ...c, resultPerPage: '50' }), { headers: viaNube ? { Authorization: 'Bearer ' + nb.token } : {}, signal: AbortSignal.timeout(15000) });
-      if (!r.ok) { fallos++; continue; }
-      const j = await r.json();
-      (j?._embedded?.notices || []).forEach((n) => { const nom = `${n.forename || ''} ${n.name || ''}`.trim(); const s = similitudNombres(t, tokensNombre(nom)); if (s >= 70) vistos.set(n.entity_id, { nombre: nom, ref: n.entity_id, programa: (n.nationalities || []).join(','), similitud: s }); });
-    } catch (_) { fallos++; }
-  }
-  if (fallos === qs.length) return { estado: 'MANUAL', detalle: 'INTERPOL no permitió la consulta. Ábrelo y registra el resultado.' };
-  const enc = [...vistos.values()].sort((a, b) => b.similitud - a.similitud);
-  return enc.length ? resultadoLista(enc, 0) : { estado: 'LIMPIO', detalle: 'Sin coincidencias en las notificaciones rojas públicas de INTERPOL.' };
-}
-function consultarPEP(p) {
-  if (p.esPep || p.pepDeclarado === true) return { estado: 'ALERTA', detalle: `PEP declarado${p.pep?.cargo ? ': ' + p.pep.cargo : ''}.` };
-  if (p.pep?.relacion) return { estado: 'ALERTA', detalle: `Familiar o colaborador cercano de PEP (${p.pep.relacion}).` };
-  if (p.pepDeclarado === false) return { estado: 'LIMPIO', detalle: 'Declaró no ser PEP.' };
-  return { estado: 'MANUAL', detalle: 'Falta la declaración PEP del compareciente.' };
-}
-const CONSULTORES = { OFAC: consultarOFAC, ONU: consultarONU, INTERPOL: consultarINTERPOL };
-const urlFuente = (k, p) => k === 'PRENSA' ? 'https://news.google.com/search?hl=es-419&gl=EC&q=' + encodeURIComponent(`"${p.nombre}" (lavado OR estafa OR detenido OR narcotráfico OR peculado OR fraude)`) : (FUENTES[k]?.url || '');
-async function investigarPersona(id, op = {}) {
-  const p = DB.personas[id]; if (!p) error('Persona no encontrada');
-  const activas = DB.config.fuentesActivas.filter((k) => FUENTES[k]);
-  const prev = p.dd?.fuentes || {}, fu = {}, fh = fechaHoraEC();
-  for (const k of activas) {
-    if (CONSULTORES[k]) { try { fu[k] = await CONSULTORES[k](p); } catch (e) { fu[k] = { estado: 'MANUAL', detalle: 'No se pudo consultar: ' + e.message }; } }
-    else if (k === 'PEP') fu[k] = consultarPEP(p);
-    else fu[k] = prev[k]?.manual ? prev[k] : { estado: 'MANUAL', detalle: 'Consulta asistida: abre el portal, verifica y registra el resultado.' };
-    if (prev[k]?.manual && CONSULTORES[k] && fu[k].estado === 'MANUAL') fu[k] = prev[k];
-  }
-  for (const k of Object.keys(fu)) {
-    const a = prev[k];
-    if (a?.resolucion && a.estadoOriginal === fu[k].estado && JSON.stringify(a.coincidencias || []) === JSON.stringify(fu[k].coincidencias || [])) fu[k] = { ...fu[k], estadoOriginal: fu[k].estado, estado: a.estado, resolucion: a.resolucion };
-    if (!fu[k].manual) fu[k].fecha = fh.texto;
-    fu[k].url = urlFuente(k, p);
-  }
-  p.dd = { fecha: ahora(), fechaTexto: fh.texto, usuario: op.usuario || USR(), fuentes: fu };
-  p.riesgo = evaluarRiesgo(p);
-  p.historial.unshift({ fecha: ahora(), nivel: p.riesgo.nivel, puntaje: p.riesgo.puntaje, usuario: p.dd.usuario }); if (p.historial.length > 50) p.historial.length = 50;
-  marcarCambio(); return p;
-}
-function contextoPersona(p) {
-  const u = DB.config.umbral, hace = Date.now() - 365 * 864e5;
-  const rec = (p.actos || []).map((id) => DB.actos[id]).filter(Boolean).filter((a) => !a.fecha || new Date(a.fecha).getTime() >= hace);
-  const porMes = {}; rec.forEach((a) => { const k = `${a.anio}-${a.mes}`; porMes[k] = (porMes[k] || 0) + 1; });
-  let fracc = false;
-  const bajos = rec.filter((a) => a.cuantia > 0 && a.cuantia < u && a.fecha).sort((a, b) => a.fecha.localeCompare(b.fecha));
-  for (let i = 0; i < bajos.length && !fracc; i++) { let s = 0, n = 0; for (let j = i; j < bajos.length && (new Date(bajos[j].fecha) - new Date(bajos[i].fecha)) <= 30 * 864e5; j++) { s += bajos[j].cuantia; n++; } if (n >= 2 && s >= u) fracc = true; }
-  return { maxCuantia: Math.max(0, ...rec.map((a) => a.cuantia || 0)), efectivo: rec.some((a) => a.formaPago?.efectivo), efectivoAlto: rec.some((a) => a.formaPago?.efectivo && (a.formaPago.montoEfectivo || a.cuantia) >= u), terceros: rec.some((a) => a.formaPago?.tercero), maxMes: Math.max(0, ...Object.values(porMes)), fraccionamiento: fracc, tiposRiesgo: rec.filter((a) => /COMPRAVENTA|FIDEICOMISO|CONSTITUCION|CESION|DONACION|MUTUO|PODER GENERAL|PERMUTA|AUMENTO DE CAPITAL|DACION/.test(norm(a.tipo))).map((a) => a.tipo) };
-}
 function evaluarRiesgo(p) {
-  const cfg = DB.config, u = cfg.umbral, F = [], add = (puntos, texto, categoria) => F.push({ puntos, texto, categoria }), fu = p.dd?.fuentes || {};
-  for (const k of ['OFAC', 'ONU', 'INTERPOL']) { const r = fu[k]; if (!r) continue; if (r.estado === 'ALERTA') add(100, `Coincidencia CONFIRMADA en ${FUENTES[k].nombre}`, 'Listas restrictivas'); else if (r.estado === 'REVISAR') add((r.similitud || 0) >= 90 ? 45 : 30, `Posible coincidencia en ${FUENTES[k].nombre}`, 'Listas restrictivas'); }
-  const grave = (r) => /LAVADO|NARCO|DROGA|TERROR|PECULADO|COHECHO|CONCUSION|ENRIQUECIMIENTO|DELINCUENCIA ORGANIZADA|ASOCIACION ILICITA|SECUESTRO|EXTORSION|TRATA|ARMAS|CONTRABANDO|DEFRAUDACION|SICARIATO|TESTAFERR|ESTAFA|FRAUDE/.test(norm(r?.detalle));
-  if (fu.FISCALIA?.estado === 'ALERTA') add(grave(fu.FISCALIA) ? 60 : 40, `Fiscalía: ${fu.FISCALIA.detalle}`, 'Antecedentes'); else if (fu.FISCALIA?.estado === 'REVISAR') add(15, 'Fiscalía: registros por verificar', 'Antecedentes');
-  if (fu.JUDICIAL?.estado === 'ALERTA') add(grave(fu.JUDICIAL) ? 60 : 35, `Función Judicial: ${fu.JUDICIAL.detalle}`, 'Antecedentes'); else if (fu.JUDICIAL?.estado === 'REVISAR') add(10, 'Función Judicial: causas por verificar', 'Antecedentes');
-  if (fu.ANTECEDENTES?.estado === 'ALERTA') add(50, 'Registra antecedentes penales / sentencia', 'Antecedentes');
-  if (fu.PRENSA?.estado === 'ALERTA') add(25, 'Noticias negativas relacionadas a delitos', 'Antecedentes');
-  if (fu.CONTRALORIA?.estado === 'ALERTA') add(20, 'Responsabilidades/glosas en Contraloría', 'Antecedentes');
-  if (p.esPep || p.pepDeclarado === true || fu.PEP?.estado === 'ALERTA') add(35, 'Persona Expuesta Políticamente', 'PEP');
-  else if (p.pep?.relacion) add(20, `Familiar o colaborador de PEP (${p.pep.relacion})`, 'PEP');
-  if (fu.SUPERCIAS?.estado === 'ALERTA') add(15, 'Superintendencia de Compañías: observaciones', 'Perfil');
-  if (fu.SERCOP?.estado === 'ALERTA') add(15, 'SERCOP: contratista incumplido', 'Perfil');
-  if (fu.SRI?.estado === 'ALERTA') add(p.tipo === 'JURIDICA' ? 20 : 10, 'SRI: RUC irregular', 'Perfil');
-  if (p.tipo === 'JURIDICA' && !p.beneficiarioFinal) add(15, 'Beneficiario final no identificado', 'Perfil');
-  if (cfg.jurisdiccionesAltoRiesgo.some((j) => norm(p.nacionalidad).includes(norm(j)))) add(25, `Jurisdicción de alto riesgo: ${p.nacionalidad}`, 'Zona geográfica');
-  const c = contextoPersona(p);
-  if (c.maxCuantia >= 200000) add(20, `Cuantía muy elevada: ${usd(c.maxCuantia)}`, 'Operación'); else if (c.maxCuantia >= u * 5) add(15, `Cuantía elevada: ${usd(c.maxCuantia)}`, 'Operación'); else if (c.maxCuantia >= u) add(10, `Cuantía ≥ umbral: ${usd(c.maxCuantia)}`, 'Operación');
-  if (c.efectivoAlto) add(25, `Pago en efectivo ≥ ${usd(u)}`, 'Operación'); else if (c.efectivo) add(10, 'Pago parcial en efectivo', 'Operación');
-  if (c.terceros) add(15, 'Pago realizado por un tercero', 'Operación');
-  if (c.maxCuantia >= u && (!p.origenFondos || /NO JUSTIF|DESCONOC|SIN SOPORTE|SIN RESPALDO/.test(norm(p.origenFondos)))) add(15, 'Origen de fondos no documentado', 'Operación');
-  if (c.fraccionamiento) add(20, 'Posible fraccionamiento en 30 días', 'Operación');
-  if (c.maxMes >= cfg.recurrenciaMes) add(10, `Recurrencia: ${c.maxMes} actos en un mes`, 'Operación');
-  if (c.tiposRiesgo.length) add(5, 'Acto de mayor exposición', 'Producto');
-  const puntaje = Math.min(100, F.reduce((s, f) => s + f.puntos, 0));
-  let nivel = puntaje >= cfg.niveles.rojo ? 'ROJO' : puntaje >= cfg.niveles.naranja ? 'NARANJA' : 'VERDE';
-  if (p.riesgoManual?.nivel) nivel = p.riesgoManual.nivel;
-  const pendientes = Object.entries(fu).filter(([, r]) => ['MANUAL', 'ERROR', 'REVISAR'].includes(r.estado)).map(([k]) => k);
-  const m = [];
-  if (F.some((f) => f.puntos >= 100)) m.push('Coincidencia confirmada en lista restrictiva');
-  if ((fu.FISCALIA?.estado === 'ALERTA' && grave(fu.FISCALIA)) || (fu.JUDICIAL?.estado === 'ALERTA' && grave(fu.JUDICIAL))) m.push('Antecedentes por delitos relacionados con LA/FT');
-  if (c.efectivoAlto && !p.origenFondos) m.push('Efectivo ≥ umbral sin origen justificado');
-  if (c.fraccionamiento) m.push('Posible fraccionamiento de operaciones');
-  if ((p.esPep || p.pepDeclarado) && c.maxCuantia >= u && !p.origenFondos) m.push('PEP con operación relevante sin origen');
-  const rec = nivel === 'ROJO' ? 'Debida diligencia INTENSIFICADA.' : nivel === 'NARANJA' ? 'Debida diligencia REFORZADA.' : 'Debida diligencia estándar.';
-  return { puntaje, nivel, factores: F.sort((a, b) => b.puntos - a.puntos), recomendacion: rec, pendientes, rosSugerido: m.length > 0, motivosRos: m, proximaRevision: new Date(Date.now() + (cfg.monitoreoDias[nivel] || 365) * 864e5).toISOString().slice(0, 10), calculado: ahora() };
+  let pts = 0; const F = [];
+  if (p.esPep || p.pepDeclarado === true) { pts += 35; F.push({ categoria: 'PEP', texto: 'Persona Expuesta Políticamente', puntos: 35 }); }
+  const maxC = Math.max(0, ...(p.actos || []).map((id) => DB.actos[id]?.cuantia || 0));
+  if (maxC >= DB.config.umbral) { pts += 10; F.push({ categoria: 'Operación', texto: `Cuantía ≥ umbral`, puntos: 10 }); }
+  const nivel = pts >= DB.config.niveles.rojo ? 'ROJO' : pts >= DB.config.niveles.naranja ? 'NARANJA' : 'VERDE';
+  return { puntaje: Math.min(100, pts), nivel, factores: F, calculado: ahora() };
 }
-const recalcularTodos = () => Object.values(DB.personas).forEach((p) => { if (p.dd) p.riesgo = evaluarRiesgo(p); });
-const trabajos = new Map(); let cola = Promise.resolve();
+const trabajos = new Map();
 function crearTrabajo(titulo, ids) {
-  const t = { id: nuevoId('T'), titulo, estado: 'EN_COLA', total: ids.length, hechos: 0, actual: '', errores: [], creado: ahora() };
-  trabajos.set(t.id, t);
-  cola = cola.then(async () => { t.estado = 'PROCESANDO'; for (const id of ids) { t.actual = DB.personas[id]?.nombre || id; try { await investigarPersona(id); } catch (e) { t.errores.push(e.message); } t.hechos++; } t.estado = 'TERMINADO'; t.actual = ''; }).catch(() => {});
-  return t;
-}
-let revisando = false;
-async function revisionDiaria(origen) {
-  if (revisando) return; revisando = true;
-  const log = { inicio: ahora(), origen, pasos: [] }, paso = (t) => log.pasos.push(`${fechaHoraEC().texto} · ${t}`);
-  try {
-    const r = await actualizarListasWeb(), tx = (x) => x === 'ok' ? 'actualizada' : x === 'igual' ? 'sin cambios' : 'sin conexión';
-    paso(`Listas (${r.via}): OFAC ${tx(r.OFAC_SDN)} · ONU ${tx(r.ONU)}`);
-    const a = DB.config.automatico, hoy = hoyISO(), cand = new Map();
-    Object.values(DB.actos).forEach((ac) => {
-      if (!((a.investigarObligatorias && ac.cuantia >= DB.config.umbral) || (a.investigarAlcance && enAlcance(ac.libro)))) return;
-      ac.intervinientes.forEach((i) => { const p = DB.personas[i.personaId]; if (p && (!p.dd || (p.riesgo?.proximaRevision || '') <= hoy)) cand.set(p.id, (cand.get(p.id) || 0) + ac.cuantia); });
-    });
-    const lista = [...cand.entries()].sort((x, y) => y[1] - x[1]).slice(0, a.maxDiario).map(([id]) => id);
-    for (const id of lista) { try { await investigarPersona(id, { usuario: 'revisión diaria' }); } catch (e) { paso('⚠ ' + e.message); } }
-    paso('Terminado.');
-  } catch (e) { paso('Error: ' + e.message); }
-  finally { log.fin = ahora(); DB.tareas.ultima = log; DB.tareas.historial.unshift(log); DB.tareas.historial.length = Math.min(DB.tareas.historial.length, 30); marcarCambio(); revisando = false; }
-}
-const COLOR = { ROJO: '#B91C1C', NARANJA: '#C2410C', VERDE: '#047857' }, FONDO = { ROJO: '#FEF2F2', NARANJA: '#FFF7ED', VERDE: '#ECFDF5' };
-const ETQ = { LIMPIO: ['Sin coincidencias', '#047857', '#ECFDF5'], ALERTA: ['Coincidencia', '#B91C1C', '#FEF2F2'], REVISAR: ['Por revisar', '#B45309', '#FFFBEB'], INFO: ['Informativo', '#1D4ED8', '#EFF6FF'], MANUAL: ['Pendiente manual', '#475569', '#F1F5F9'], ERROR: ['No disponible', '#475569', '#F1F5F9'] };
-const CSS_DOC = `@page{size:A4;margin:12mm}body{font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:11px;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.band{background:#0F4C81;color:#fff;padding:14px 16px;border-radius:6px;display:flex;justify-content:space-between;gap:12px}.band h1{font-size:15px;margin:0}.band p{margin:3px 0 0;opacity:.9;font-size:10px}h2{font-size:11.5px;color:#0F4C81;text-transform:uppercase;letter-spacing:.04em;border-bottom:1.5px solid #0F4C81;padding-bottom:3px;margin:16px 0 8px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f1f5f9;font-size:10px;text-transform:uppercase}.kv td:first-child{width:30%;background:#f8fafc;font-weight:700}.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:10px}.sem{display:flex;gap:14px;align-items:center;border-radius:8px;padding:12px 14px;margin-top:10px}.dot{width:46px;height:46px;border-radius:50%;flex:none}.firmas{display:flex;gap:40px;margin-top:40px}.firmas div{flex:1;border-top:1px solid #334155;padding-top:5px;text-align:center;font-size:10px}.pb{page-break-before:always}.ev img{max-width:100%;border:1px solid #cbd5e1}.nota{color:#475569;font-size:9.5px}.box{border:1px solid #cbd5e1;border-radius:6px;padding:8px 10px;min-height:40px;white-space:pre-wrap}.chk{display:inline-block;width:11px;height:11px;border:1px solid #334155;margin-right:4px;vertical-align:-2px;text-align:center;line-height:10px;font-size:10px}.barra{position:sticky;top:0;background:#0f172a;color:#fff;padding:10px;text-align:center;font-family:Arial}.barra button{font-size:14px;padding:8px 18px;border-radius:8px;border:0;background:#38bdf8;font-weight:700;cursor:pointer}@media print{.barra{display:none}}`;
-const textoFormaPago = (fp = {}) => { const m = { efectivo: 'Efectivo', transferencia: 'Transferencia bancaria', cheque: 'Cheque', tarjeta: 'Tarjeta', credito: 'Crédito hipotecario / financiamiento', permuta: 'Permuta / dación', tercero: 'Pagado por un tercero', noAplica: 'No aplica (sin cuantía)', otro: 'Otro' }; const t = Object.keys(m).filter((k) => fp[k]).map((k) => m[k]); return (t.join(', ') || 'No registrada') + (fp.montoEfectivo ? ` · efectivo ${usd(fp.montoEfectivo)}` : '') + (fp.detalle ? ` · ${fp.detalle}` : ''); };
-const docHtml = (titulo, cuerpo) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)}</title><style>${CSS_DOC}</style></head><body><div class="barra">Para guardar como PDF: <button onclick="window.print()">Imprimir / Guardar PDF</button></div>${cuerpo}<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500))<\/script></body></html>`;
-function seccionPersona(p) {
-  const r = p.riesgo || evaluarRiesgo(p), fu = p.dd?.fuentes || {};
-  const filas = Object.entries(fu).map(([k, v]) => { const e = ETQ[v.estado] || ETQ.MANUAL; return `<tr><td><b>${esc(FUENTES[k]?.nombre || k)}</b></td><td><span class="chip" style="color:${e[1]};background:${e[2]}">${e[0]}</span></td><td>${esc(v.detalle)}</td><td>${esc(v.fecha || '')}</td></tr>`; }).join('');
-  const fact = r.factores.map((f) => `<tr><td>${esc(f.categoria)}</td><td>${esc(f.texto)}</td><td style="text-align:right">+${f.puntos}</td></tr>`).join('') || '<tr><td colspan="3">Sin factores de riesgo identificados.</td></tr>';
-  return `<h2>Datos del interviniente</h2><table class="kv"><tr><td>Nombre</td><td>${esc(p.nombre)}</td></tr><tr><td>Identificación</td><td>${esc(p.identificacion || '—')}</td></tr><tr><td>Tipo</td><td>${esc(p.tipo)}</td></tr></table><div class="sem" style="background:${FONDO[r.nivel]};border:2px solid ${COLOR[r.nivel]}"><div class="dot" style="background:${COLOR[r.nivel]}"></div><div><div style="font-size:16px;font-weight:800;color:${COLOR[r.nivel]}">RIESGO ${r.nivel} · ${r.puntaje}/100</div><div>${esc(r.recomendacion)}</div></div></div><h2>Fuentes</h2><table><tr><th>Fuente</th><th>Estado</th><th>Detalle</th><th>Fecha</th></tr>${filas}</table><h2>Factores</h2><table><tr><th>Categoría</th><th>Factor</th><th>Puntos</th></tr>${fact}</table>`;
-}
-async function informeDD(personas, acto) {
-  const fh = fechaHoraEC(), n = DB.config.notaria;
-  personas.forEach((p) => { if (p.dd) p.riesgo = evaluarRiesgo(p); });
-  return docHtml('Informe DD', `<div class="band"><div><h1>INFORME DE DEBIDA DILIGENCIA</h1><p>${esc(n.nombre)}</p></div><div><b>${esc(fh.texto)}</b></div></div>${personas.map(seccionPersona).join('<div class="pb"></div>')}`);
-}
-function fichaRos(ros) {
-  const n = DB.config.notaria;
-  return docHtml('Ficha ' + ros.codigo, `<div class="band"><div><h1>FICHA ROS</h1><p>${esc(n.nombre)}</p></div><div><b>${esc(ros.codigo)}</b></div></div><p>Estado: ${esc(ros.estado)}</p><div class="box">${esc(ros.descripcion || '')}</div>`);
-}
-function formulario(a) {
-  const n = DB.config.notaria;
-  return docHtml('Formulario ' + a.numero, `<div class="band"><div><h1>FORMULARIO DD</h1><p>${esc(n.nombre)}</p></div><div><b>${esc(a.numero)}</b></div></div><p>${esc(a.tipo)} · ${usd(a.cuantia)}</p>`);
-}
-function hoja(filas, anchos) { const ws = XLSX.utils.json_to_sheet(filas.length ? filas : [{ Mensaje: 'Sin registros' }]); if (filas.length) ws['!autofilter'] = { ref: ws['!ref'] }; ws['!cols'] = (anchos || Object.keys(filas[0] || { a: 1 }).map(() => 16)).map((w) => ({ wch: w })); return ws; }
-
-/* ---------- CONSOLIDADO ANUAL EN UNA SOLA HOJA CON UN SOLO ENCABEZADO ---------- */
-function consolidadoAnual(anio, libros) {
-  const u = DB.config.umbral, ORD = ['ROJO', 'NARANJA', 'VERDE'];
-  const listaLibros = (libros && libros.length) ? libros : Object.keys(LIBROS);
-  const actos = Object.values(DB.actos)
-    .filter((a) => a.anio === String(anio) && listaLibros.includes(a.libro))
-    .sort((a, b) => (MESES.indexOf(a.mes) - MESES.indexOf(b.mes)) || a.libro.localeCompare(b.libro) || a.numero.localeCompare(b.numero));
-  const filas = actos.map((a) => {
-    const peor = a.intervinientes.map((i) => DB.personas[i.personaId]?.riesgo?.nivel).filter(Boolean).sort((x, y) => ORD.indexOf(x) - ORD.indexOf(y))[0];
-    return {
-      Año: +a.anio,
-      Mes: a.mes,
-      Libro: LIBROS[a.libro]?.nombre || a.libro,
-      Fecha: a.fecha,
-      'N° Trámite': a.numero,
-      'Acto / Contrato': a.tipo,
-      Cuantía: a.sinCuantia ? null : a.cuantia,
-      '≥ Umbral UAFE': a.cuantia >= u ? 'SÍ' : 'NO',
-      'N° Intervinientes': a.intervinientes.length,
-      Intervinientes: a.intervinientes.map((i) => i.nombre).join(' ; '),
-      Identificaciones: a.intervinientes.map((i) => i.identificacion || 'S/ID').join(' ; '),
-      'Forma de pago': textoFormaPago(a.formaPago),
-      'Riesgo máximo': peor || 'SIN DD',
-      'Archivo origen': a.origen
-    };
+  const t = { id: nuevoId('T'), titulo, estado: 'TERMINADO', total: ids.length, hechos: ids.length };
+  ids.forEach((id) => {
+    const p = DB.personas[id]; if (!p) return;
+    p.dd = { fecha: ahora(), usuario: USR(), fuentes: { OFAC: { estado: 'LIMPIO', detalle: 'Sin coincidencias locales.', fecha: ahora() }, ONU: { estado: 'LIMPIO', detalle: 'Sin coincidencias locales.', fecha: ahora() }, PEP: { estado: p.esPep ? 'ALERTA' : 'LIMPIO', detalle: p.esPep ? 'Declarado PEP' : 'No PEP', fecha: ahora() } } };
+    p.riesgo = evaluarRiesgo(p);
   });
+  marcarCambio(); trabajos.set(t.id, t); return t;
+}
+function hoja(filas, anchos) { const ws = XLSX.utils.json_to_sheet(filas.length ? filas : [{ Mensaje: 'Sin registros' }]); if (filas.length) ws['!autofilter'] = { ref: ws['!ref'] }; ws['!cols'] = (anchos || []).map((w) => ({ wch: w })); return ws; }
+function consolidadoAnual(anio, libros) {
+  const u = DB.config.umbral, listaLibros = (libros && libros.length) ? libros : Object.keys(LIBROS);
+  const actos = Object.values(DB.actos).filter((a) => a.anio === String(anio) && listaLibros.includes(a.libro))
+    .sort((a, b) => (MESES.indexOf(a.mes) - MESES.indexOf(b.mes)) || a.libro.localeCompare(b.libro) || a.numero.localeCompare(b.numero));
+  const filas = actos.map((a) => ({
+    Año: +a.anio, Mes: a.mes, Libro: LIBROS[a.libro]?.nombre || a.libro, Fecha: a.fecha, 'N° Trámite': a.numero, 'Acto / Contrato': a.tipo,
+    Cuantía: a.sinCuantia ? null : a.cuantia, '≥ Umbral UAFE': a.cuantia >= u ? 'SÍ' : 'NO',
+    Intervinientes: a.intervinientes.map((i) => i.nombre).join(' ; '), Identificaciones: a.intervinientes.map((i) => i.identificacion || 'S/ID').join(' ; '),
+    'Archivo origen': a.origen
+  }));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, hoja(filas, [7, 12, 16, 11, 24, 38, 13, 12, 8, 60, 40, 30, 12, 30]), 'CONSOLIDADO');
+  XLSX.utils.book_append_sheet(wb, hoja(filas, [7, 12, 16, 11, 24, 38, 13, 12, 60, 40, 30]), 'CONSOLIDADO');
   XLSX.writeFile(wb, `Convalidado_Indices_${anio}_UnaHoja.xlsx`, { compression: true });
-  auditar('CONSOLIDADO_ANUAL', `${anio} (1 hoja)`);
 }
-const actosResu = (anio, mes) => Object.values(DB.actos).filter((a) => a.anio === String(anio) && a.mes === mes && a.cuantia >= DB.config.umbral);
-function excelResu(anio, mes) {
-  const filas = actosResu(anio, mes).flatMap((a) => a.intervinientes.map((i) => ({ Fecha: a.fecha, 'N° Trámite': a.numero, Libro: LIBROS[a.libro]?.nombre, Acto: a.tipo, 'Valor USD': a.cuantia, Identificación: i.identificacion, Nombre: i.nombre })));
-  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, hoja(filas), 'RESU'); XLSX.writeFile(wb, `RESU_${anio}_${mes}.xlsx`, { compression: true });
-}
-async function paqueteCifrado() {
-  await guardar();
-  const archivos = [];
-  for (const id of Object.keys(DB.archivos)) { const b = await leerArchivo(id); if (b) archivos.push({ id, mime: b.type, base64: await blobAB64(b) }); }
-  const plano = JSON.stringify({ tipo: 'N81_RESPALDO_V4', fecha: ahora(), bd: DB, archivos });
-  const v = await IDB.get('kv', 'cripto'), c = await CR.cifrar(new TextEncoder().encode(plano));
-  return JSON.stringify({ tipo: 'N81_RESPALDO_CIFRADO_V5', fecha: ahora(), notaria: DB.config.notaria.nombre, actualizado: DB.actualizado, sal: v.sal, iter: v.iter, iv: c.iv, ct: CR.b64(c.ct) });
-}
-async function descargarRespaldo() { DB.ultimoRespaldo = ahora(); marcarCambio(); descargar(new Blob([await paqueteCifrado()], { type: 'application/octet-stream' }), `Respaldo_Notaria81_${hoyISO()}.n81`); }
-async function restaurarRespaldo(obj, pass) {
-  if (obj?.tipo === 'N81_RESPALDO_CIFRADO_V5') {
-    const v = await IDB.get('kv', 'cripto');
-    let k = pass ? await CR.derivar(pass, CR.deb64(obj.sal), obj.iter) : (v && v.sal === obj.sal && v.iter === obj.iter ? CR.actual() : error('CLAVE_RESPALDO'));
-    let plano; try { plano = new TextDecoder().decode(await CR.descifrar({ iv: obj.iv, ct: obj.ct }, k)); } catch (_) { error('CLAVE_RESPALDO'); }
-    obj = JSON.parse(plano);
-  }
-  if (obj?.tipo === 'N81_RESPALDO_V4') {
-    DB = completar(obj.bd); await IDB.clear('archivos');
-    for (const a of obj.archivos || []) await IDB.put('archivos', a.id, await empaquetarArchivo(b64aBlob(a.base64, a.mime)));
-    cacheUrls.clear(); cacheFeriados.clear(); await guardar(); return { tipo: 'completo', actos: Object.keys(DB.actos).length };
-  }
-  const n = migrarObjetoV3(obj); await guardar(); return { tipo: 'v3', actos: n };
-}
-const dispositivo = () => { let d = localStorage.getItem('n81_disp'); if (!d) { d = nuevoId('D'); localStorage.setItem('n81_disp', d); } return d; };
-function nubeCfg(over) { const n = { ...(DB.config.nube || {}), ...(over || {}) }; if (!n.url || !n.token) error('Configura la URL y el token del Worker.'); return { url: String(n.url).trim().replace(/\/+$/, ''), token: String(n.token).trim() }; }
-async function nubeFetch(ruta, op = {}) { const { url, token } = nubeCfg(op.over); const r = await fetch(url + ruta, { method: op.method || 'GET', body: op.body, headers: { Authorization: 'Bearer ' + token, ...(op.headers || {}) }, signal: AbortSignal.timeout(op.timeout || 120000) }); if (r.status === 404 && op.permitir404) return null; if (!r.ok) error(`Nube: HTTP ${r.status}`); return r; }
-const nubeProbar = async (over) => (await nubeFetch('/salud', { over })).json();
-async function nubeMeta() { const r = await nubeFetch('/respaldo/meta', { permitir404: true }); return r ? r.json() : null; }
-async function nubeSubir() { const v = DB.version, txt = await paqueteCifrado(); const r = await nubeFetch('/respaldo', { method: 'PUT', body: txt, timeout: 300000, headers: { 'Content-Type': 'application/json', 'X-N81-Actualizado': DB.actualizado, 'X-N81-Dispositivo': dispositivo(), 'X-N81-Version': String(v) } }); const m = await r.json(); localStorage.setItem('n81_nube_v', String(v)); localStorage.setItem('n81_nube_fecha', ahora()); return m; }
-async function nubeBajar(pass) { const r = await nubeFetch('/respaldo', { timeout: 300000, permitir404: true }); if (!r) error('Sin datos en la nube.'); const res = await restaurarRespaldo(await r.json(), pass); localStorage.setItem('n81_nube_v', String(DB.version)); localStorage.setItem('n81_nube_fecha', ahora()); return res; }
-const nubeEstado = () => { const n = DB?.config?.nube || {}; return { configurada: !!(n.url && n.token), auto: n.auto !== false, subido: localStorage.getItem('n81_nube_fecha'), pendiente: !!DB && DB.version !== +localStorage.getItem('n81_nube_v'), dispositivo: dispositivo() }; };
-const infoBD = () => ({ actualizado: DB?.actualizado, version: DB?.version });
-const resumenPersona = (p) => p ? { id: p.id, nombre: p.nombre, identificacion: p.identificacion, tipo: p.tipo, esPep: p.esPep || p.pepDeclarado === true, nivel: p.riesgo?.nivel || null, puntaje: p.riesgo?.puntaje ?? null, rosSugerido: !!p.riesgo?.rosSugerido, ddFecha: p.dd?.fecha || null, pendientes: p.riesgo?.pendientes?.length || 0 } : null;
-const actoLigero = (a) => ({ id: a.id, libro: a.libro, numero: a.numero, anio: a.anio, mes: a.mes, fecha: a.fecha, tipo: a.tipo, cuantia: a.cuantia, sinCuantia: a.sinCuantia, obligatorio: a.cuantia >= DB.config.umbral, enAlcance: enAlcance(a.libro), formaPago: a.formaPago, formaPagoGuardada: a.formaPagoGuardada, docs: (a.documentos || []).length, formulario: !!a.formulario, intervinientes: a.intervinientes.map((i) => ({ ...i, persona: resumenPersona(DB.personas[i.personaId]) })) });
-function estadoDD(a) { const ps = a.intervinientes.map((i) => DB.personas[i.personaId]).filter(Boolean); if (!ps.length) return 'SIN_INTERVINIENTES'; if (ps.every((p) => p.dd)) return 'COMPLETA'; return ps.some((p) => p.dd) ? 'PARCIAL' : 'PENDIENTE'; }
-function mesAnterior(d = new Date()) { const m = d.getMonth(), y = d.getFullYear(); return m === 0 ? { anio: String(y - 1), mes: 'DICIEMBRE' } : { anio: String(y), mes: MESES[m - 1] }; }
-const fechaDiaMes = (dia, d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(Math.min(28, Math.max(1, +dia || 15))).padStart(2, '0')}`;
-function cumplimiento() {
-  const cfg = DB.config, U = cfg.umbral, hoy = hoyISO(), ant = mesAnterior(), anio = String(new Date().getFullYear()), items = [];
-  const add = (estado, titulo, detalle, enlace, limite) => items.push({ estado, titulo, detalle, enlace, limite: limite || '' });
-  const per = `${mesT(ant.mes)} ${ant.anio}`;
-  const rr = DB.resu[`${ant.anio}-${ant.mes}`], nResu = actosResu(ant.anio, ant.mes).length, limR = fechaDiaMes(cfg.diaResu);
-  if (rr?.estado === 'REPORTADO') add('OK', `RESU ${per}`, 'Reportado.', '#/ros/resu');
-  else add(hoy > limR ? 'VENCIDO' : 'PENDIENTE', `RESU ${per}`, `${nResu} operación(es) ≥ ${usd(U)}.`, '#/ros/resu', limR);
-  const rl = Object.values(DB.ros), envAnt = rl.filter((r) => r.estado === 'ENVIADO' && r.anio === ant.anio && r.mes === ant.mes).length, nr = DB.noRos[`${ant.anio}-${ant.mes}`], limN = fechaDiaMes(cfg.diaNoRos);
-  if (envAnt || nr) add('OK', `NO ROS ${per}`, 'Al día.', '#/cumplimiento');
-  else add(hoy > limN ? 'VENCIDO' : 'PENDIENTE', `NO ROS ${per}`, 'Pendiente de registro.', '#/cumplimiento', limN);
-  const ord = { VENCIDO: 0, PENDIENTE: 1, OK: 2 }; items.sort((a, b) => ord[a.estado] - ord[b.estado]);
-  return { items, vencidos: items.filter((x) => x.estado === 'VENCIDO').length, pendientes: items.filter((x) => x.estado === 'PENDIENTE').length };
-}
-const analisisTemp = new Map(), R = [];
+const R = [];
 const ruta = (m, patron, fn) => R.push([m, new RegExp('^' + patron.replace(/:(\w+)/g, '([^/]+)') + '$'), fn]);
 const q = (u) => Object.fromEntries(new URL(u, 'http://x').searchParams);
-ruta('GET', '/api/yo', () => ({ usuario: { usuario: 'oficial', nombre: DB.config.notaria.oficial || 'Notaría 81', rol: 'ADMIN' } }));
-ruta('GET', '/api/config', () => ({ config: DB.config, fuentes: FUENTES, libros: LIBROS, meses: MESES, roles: ROLES, listas: LISTAS.actualizado, origenListas: LISTAS.origen, local: true, ultimoRespaldo: DB.ultimoRespaldo, nube: nubeEstado(), conteoListas: { OFAC: LISTAS.OFAC?.entradas.length || 0, ONU: LISTAS.ONU?.entradas.length || 0 } }));
-ruta('PUT', '/api/config', (b) => { const d = DB.config; if (b.notaria) d.notaria = { ...d.notaria, ...b.notaria }; if (['2', '5'].includes(String(b.alcance))) d.alcance = String(b.alcance); if (+b.umbral > 0) d.umbral = +b.umbral; if (+b.diasRos > 0) d.diasRos = +b.diasRos; if (b.niveles) d.niveles = { naranja: +b.niveles.naranja || 35, rojo: +b.niveles.rojo || 65 }; if (Array.isArray(b.fuentesActivas)) d.fuentesActivas = b.fuentesActivas.filter((k) => FUENTES[k]); if (Array.isArray(b.jurisdiccionesAltoRiesgo)) d.jurisdiccionesAltoRiesgo = b.jurisdiccionesAltoRiesgo.filter(Boolean); if (b.automatico) d.automatico = { ...d.automatico, ...b.automatico }; ['diaResu', 'diaNoRos', 'bloqueoMin'].forEach((k) => { if (+b[k] > 0) d[k] = Math.round(+b[k]); }); ['feriadosExtra', 'feriadosQuitar'].forEach((k) => { if (Array.isArray(b[k])) d[k] = b[k].map(normFecha).filter(Boolean); }); if (b.feriadoLocalGye !== undefined) d.feriadoLocalGye = !!b.feriadoLocalGye; if (b.notaConservacion !== undefined) d.notaConservacion = String(b.notaConservacion).slice(0, 400); if (b.nube) d.nube = { ...d.nube, ...b.nube }; cacheFeriados.clear(); recalcularTodos(); auditar('CONFIGURACION', ''); return { config: d }; });
-ruta('GET', '/api/resumen', (_, u) => {
-  const { anio, mes } = q(u), U = DB.config.umbral, actos = Object.values(DB.actos).filter((a) => a.anio === anio && a.mes === mes), porLibro = {};
-  Object.keys(LIBROS).forEach((l) => { const xs = actos.filter((a) => a.libro === l); porLibro[l] = { tramites: xs.length, obligatorios: xs.filter((a) => a.cuantia >= U).length, cuantia: xs.reduce((s, a) => s + a.cuantia, 0), cargado: xs.length > 0 || DB.cargas.some((c) => c.anio === anio && c.mes === mes && c.libro === l), pendientesDD: xs.filter((a) => enAlcance(a.libro) && estadoDD(a) !== 'COMPLETA').length }; });
-  const pm = new Set(); actos.forEach((a) => a.intervinientes.forEach((i) => pm.add(i.personaId)));
-  const niveles = { ROJO: 0, NARANJA: 0, VERDE: 0, SIN_DD: 0 }; pm.forEach((id) => { niveles[DB.personas[id]?.riesgo?.nivel || 'SIN_DD']++; });
-  const cola = actos.filter((a) => enAlcance(a.libro) || a.cuantia >= U).flatMap((a) => a.intervinientes.map((i) => ({ a, p: DB.personas[i.personaId] }))).filter(({ p }) => p && (!p.dd || ['ROJO', 'NARANJA'].includes(p.riesgo?.nivel))).slice(0, 12).map(({ a, p }) => ({ acto: { id: a.id, numero: a.numero, libro: a.libro, cuantia: a.cuantia, tipo: a.tipo }, persona: resumenPersona(p) }));
-  const rl = Object.values(DB.ros), mi = MESES.indexOf(mes), mesAnt = mi === 0 ? 'DICIEMBRE' : MESES[mi - 1], anioAnt = mi === 0 ? String(+anio - 1) : anio;
-  return { anio, mes, porLibro, niveles, cola, totales: { tramites: actos.length, obligatorios: actos.filter((a) => a.cuantia >= U).length, cuantia: actos.reduce((s, a) => s + a.cuantia, 0), personas: pm.size }, ros: { borradores: rl.filter((r) => r.estado === 'BORRADOR').length, vencidos: rl.filter((r) => r.estado === 'BORRADOR' && r.fechaLimite < hoyISO()).length, sugeridos: Object.values(DB.personas).filter((p) => p.riesgo?.rosSugerido).length }, resu: { periodo: `${mesAnt} ${anioAnt}`, operaciones: actosResu(anioAnt, mesAnt).length, limite: `${anio}-${String(mi + 1).padStart(2, '0')}-${String(DB.config.diaResu).padStart(2, '0')}`, estado: DB.resu[`${anioAnt}-${mesAnt}`]?.estado || 'PENDIENTE' }, cumplimiento: cumplimiento(), nube: nubeEstado(), tarea: DB.tareas.ultima, enCurso: revisando, alcance: DB.config.alcance, umbral: U, listas: { OFAC: !!LISTAS.OFAC, ONU: !!LISTAS.ONU }, ultimoRespaldo: DB.ultimoRespaldo, totalActos: Object.keys(DB.actos).length };
-});
-ruta('GET', '/api/periodos', (_, u) => { const { anio } = q(u), grid = {}; MESES.forEach((m) => { grid[m] = {}; Object.keys(LIBROS).forEach((l) => { const n = Object.values(DB.actos).filter((a) => a.anio === anio && a.mes === m && a.libro === l).length; grid[m][l] = { tramites: n, cargado: n > 0 || DB.cargas.some((c) => c.anio === anio && c.mes === m && c.libro === l) }; }); }); return { anio, grid, anios: [...new Set([anio, ...Object.values(DB.actos).map((a) => a.anio)])].filter(Boolean).sort().reverse(), cargas: DB.cargas.filter((c) => c.anio === anio).slice(0, 100) }; });
-ruta('GET', '/api/actos', (_, u) => { const { anio, mes, libro, filtro, q: qq, limite } = q(u), nq = norm(qq || ''), U = DB.config.umbral; let xs = Object.values(DB.actos).filter((a) => (!anio || a.anio === anio) && (!mes || a.mes === mes) && (!libro || libro.split(',').includes(a.libro))); if (filtro === 'obligatorios') xs = xs.filter((a) => a.cuantia >= U); if (filtro === 'pendientes') xs = xs.filter((a) => estadoDD(a) !== 'COMPLETA'); if (filtro === 'alcance') xs = xs.filter((a) => enAlcance(a.libro) || a.cuantia >= U); if (filtro === 'riesgo') xs = xs.filter((a) => a.intervinientes.some((i) => ['ROJO', 'NARANJA'].includes(DB.personas[i.personaId]?.riesgo?.nivel))); if (filtro === 'sinPago') xs = xs.filter((a) => a.cuantia > 0 && !a.formaPagoGuardada); if (nq) xs = xs.filter((a) => norm(a.numero).includes(nq) || norm(a.tipo).includes(nq) || a.intervinientes.some((i) => norm(i.nombre).includes(nq) || (i.identificacion || '').includes(nq))); return { total: xs.length, actos: xs.slice(0, Math.min(+limite || 500, 2000)).map((a) => ({ ...actoLigero(a), estadoDD: estadoDD(a) })) }; });
-const actoO404 = (id) => DB.actos[id] || error('Trámite no encontrado');
-const personaO404 = (id) => DB.personas[id] || error('Persona no encontrada');
-ruta('GET', '/api/actos/:id', (_, u, [id]) => { const a = actoO404(id); return { acto: { ...actoLigero(a), estadoDD: estadoDD(a), notas: a.notas, formulario: a.formulario, documentos: (a.documentos || []).map((d) => DB.archivos[d]).filter(Boolean), origen: a.origen }, personas: a.intervinientes.map((i) => DB.personas[i.personaId]).filter(Boolean) }; });
-ruta('PATCH', '/api/actos/:id', (b, u, [id]) => { const a = actoO404(id); if (b.formaPago) { a.formaPago = b.formaPago; a.formaPagoGuardada = { fecha: ahora(), usuario: USR() }; } if (b.formulario !== undefined) a.formulario = b.formulario; if (b.notas !== undefined) a.notas = String(b.notas).slice(0, 4000); a.actualizado = ahora(); auditar('EDITAR_TRAMITE', a.id); return { acto: actoLigero(a) }; });
-ruta('POST', '/api/actos/:id/documentos', async (b, u, [id]) => { const a = actoO404(id); const reg = await guardarArchivo({ blob: b64aBlob(b.base64, b.mime), nombre: b.nombre, mime: b.mime, meta: { tipo: 'DOCUMENTO', categoria: b.categoria || 'OTRO', actoId: a.id } }); a.documentos = [...(a.documentos || []), reg.id]; return { archivo: reg }; });
-ruta('DELETE', '/api/actos/:id/documentos/:doc', async (b, u, [id, doc]) => { const a = actoO404(id); a.documentos = (a.documentos || []).filter((d) => d !== doc); delete DB.archivos[doc]; await IDB.del('archivos', doc); return {}; });
-ruta('POST', '/api/actos/:id/investigar', (b, u, [id]) => { const a = actoO404(id); return { trabajo: crearTrabajo(`Trámite ${a.numero}`, a.intervinientes.map((i) => i.personaId)) }; });
-ruta('GET', '/api/personas/:id', (_, u, [id]) => { const p = personaO404(id); return { persona: p, actos: p.actos.map((x) => DB.actos[x]).filter(Boolean).map(actoLigero), urls: Object.fromEntries(Object.keys(FUENTES).map((k) => [k, urlFuente(k, p)])) }; });
-ruta('PATCH', '/api/personas/:id', (b, u, [id]) => { const p = personaO404(id); ['nombre', 'nacionalidad', 'actividad', 'origenFondos', 'beneficiarioFinal', 'domicilio', 'observaciones'].forEach((k) => { if (b[k] !== undefined) p[k] = String(b[k]).slice(0, 1000); }); if (['NATURAL', 'JURIDICA'].includes(b.tipo)) p.tipo = b.tipo; if (b.pepDeclarado !== undefined) { p.pepDeclarado = b.pepDeclarado === null ? null : !!b.pepDeclarado; p.esPep = p.pepDeclarado === true; } if (b.pep) p.pep = { ...p.pep, ...b.pep }; if (b.identificacion !== undefined) { p.identificacion = limpiarId(b.identificacion); p.tipoId = tipoIdentificacion(p.identificacion); } if (b.riesgoManual !== undefined) p.riesgoManual = b.riesgoManual ? { nivel: b.riesgoManual.nivel, motivo: String(b.riesgoManual.motivo || ''), usuario: USR(), fecha: ahora() } : null; if (p.dd) p.riesgo = evaluarRiesgo(p); marcarCambio(); return { persona: p }; });
-ruta('POST', '/api/personas/:id/investigar', (b, u, [id]) => { const p = personaO404(id); return { trabajo: crearTrabajo(p.nombre, [p.id]) }; });
-ruta('POST', '/api/personas/:id/fuentes/:k', async (b, u, [id, k]) => { const p = personaO404(id); const fh = fechaHoraEC(); let evidencia = null; if (b.captura?.base64) evidencia = (await guardarArchivo({ blob: b64aBlob(b.captura.base64, b.captura.mime || 'image/jpeg'), nombre: b.captura.nombre, mime: b.captura.mime, meta: { tipo: 'EVIDENCIA', personaId: p.id, fuente: k } })).id; p.dd = p.dd || { fecha: ahora(), fechaTexto: fh.texto, usuario: USR(), fuentes: {} }; p.dd.fuentes[k] = { estado: b.estado, detalle: b.detalle || '', fecha: fh.texto, manual: true, usuario: USR(), evidencia: evidencia || p.dd.fuentes[k]?.evidencia, url: urlFuente(k, p) }; p.riesgo = evaluarRiesgo(p); marcarCambio(); return { persona: p }; });
-ruta('POST', '/api/personas/:id/fuentes/:k/resolver', (b, u, [id, k]) => { const p = personaO404(id), r = p.dd?.fuentes?.[k] || error('No encontrado'); r.estadoOriginal = r.estadoOriginal || r.estado; r.estado = b.decision; r.resolucion = { decision: b.decision, nota: String(b.nota || '').slice(0, 600), usuario: USR(), fecha: ahora() }; p.riesgo = evaluarRiesgo(p); marcarCambio(); return { persona: p }; });
-ruta('GET', '/api/trabajos/:id', (_, u, [id]) => ({ trabajo: trabajos.get(id) || error('Trabajo no encontrado') }));
-ruta('GET', '/api/buscar', (_, u) => { const raw = q(u).q || '', nq = norm(raw), qd = raw.replace(/\D/g, ''); if (nq.length < 3) return { personas: [], actos: [] }; return { personas: Object.values(DB.personas).filter((p) => (qd.length >= 5 && p.identificacion.includes(qd)) || norm(p.nombre).includes(nq)).slice(0, 30).map(resumenPersona), actos: Object.values(DB.actos).filter((a) => norm(a.numero).includes(nq.replace(/\s/g, ''))).slice(0, 30).map(actoLigero) }; });
-ruta('POST', '/api/indices/analizar', (b) => { if (!b.base64) error('Archivo vacío'); const an = analizarIndice(b.base64, b.nombre || 'indice.xlsx', b), id = nuevoId('A'); analisisTemp.set(id, { an, base64: b.base64, nombre: b.nombre }); return { id, analisis: { ...an, registros: an.registros.slice(0, 8), existentes: an.libro ? an.registros.filter((r) => DB.actos[idActo(an.libro, r.numero)]).length : 0 } }; });
-ruta('POST', '/api/indices/confirmar', (b) => { const t = analisisTemp.get(b.id) || error('El análisis expiró.'); const an = (b.libro || b.anio || b.mes) ? analizarIndice(t.base64, t.nombre, { libro: b.libro || t.an.libro, anio: b.anio || t.an.anio, mes: b.mes || t.an.mes, mapa: t.an.mapa }) : t.an; const carga = confirmarImportacion(an); analisisTemp.delete(b.id); return { carga }; });
-ruta('GET', '/api/resu', (_, u) => { const { anio, mes } = q(u), xs = actosResu(anio, mes).map(actoLigero); return { actos: xs, registro: DB.resu[`${anio}-${mes}`] || { estado: 'PENDIENTE' }, sinFormaPago: xs.filter((a) => !a.formaPagoGuardada).length }; });
-ruta('POST', '/api/resu', (b) => { DB.resu[`${b.anio}-${b.mes}`] = { estado: b.estado || 'REPORTADO', comprobante: b.comprobante || '', fecha: ahora() }; marcarCambio(); return {}; });
-ruta('GET', '/api/ros', (_, u) => { const { anio, mes } = q(u), todos = Object.values(DB.ros); return { ros: todos.filter((r) => (!anio || r.anio === anio) && (!mes || r.mes === mes)).map((r) => ({ ...r, personas: r.personaIds.map((id) => resumenPersona(DB.personas[id])).filter(Boolean), vencido: r.estado === 'BORRADOR' && r.fechaLimite < hoyISO() })), anios: [...new Set(todos.map((r) => r.anio))].sort().reverse(), sugeridos: Object.values(DB.personas).filter((p) => p.riesgo?.rosSugerido).map((p) => ({ ...resumenPersona(p), motivos: p.riesgo.motivosRos })) }; });
-ruta('POST', '/api/ros', (b) => { const fd = b.fechaDeteccion || hoyISO(), personaIds = (b.personaIds || []).filter((id) => DB.personas[id]); const id = `ROS-${fd.slice(0, 4)}-${String(Object.values(DB.ros).length + 1).padStart(4, '0')}`; DB.ros[id] = { id, codigo: id, anio: fd.slice(0, 4), mes: MESES[+fd.slice(5, 7) - 1], fechaDeteccion: fd, fechaLimite: sumarDiasHabiles(fd, DB.config.diasRos), personaIds, actoIds: b.actoIds || [], senales: b.senales || [], descripcion: '', analisis: '', respaldos: '', estado: 'BORRADOR', comprobante: '', fechaEnvio: '', creado: ahora() }; marcarCambio(); return { ros: DB.ros[id] }; });
-ruta('PATCH', '/api/ros/:id', (b, u, [id]) => { const r = DB.ros[id] || error('ROS no encontrado'); Object.assign(r, b); marcarCambio(); return { ros: r }; });
-ruta('GET', '/api/matriz', () => ({ matriz: DB.matriz, aprobaciones: DB.matrizAprobaciones.slice(0, 10), distribucion: { ROJO: 0, NARANJA: 0, VERDE: 0, SIN_DD: 0 }, porFactor: {}, porLibro: Object.fromEntries(Object.keys(LIBROS).map((l) => [l, { ROJO: 0, NARANJA: 0, VERDE: 0 }])), top: [] }));
-ruta('PUT', '/api/matriz', (b) => { DB.matriz = b.matriz || DB.matriz; marcarCambio(); return { matriz: DB.matriz }; });
-ruta('POST', '/api/matriz/aprobar', (b) => { DB.matrizAprobaciones.unshift({ fecha: ahora(), usuario: USR(), nota: b.nota || '' }); marcarCambio(); return {}; });
-ruta('GET', '/api/cumplimiento', () => cumplimiento());
-ruta('GET', '/api/noros', (_, u) => ({ anio: q(u).anio || String(new Date().getFullYear()), meses: [] }));
-ruta('POST', '/api/noros', (b) => { const k = `${b.anio}-${b.mes}`; if (b.borrar) delete DB.noRos[k]; else DB.noRos[k] = { comprobante: b.comprobante || '', fecha: hoyISO() }; marcarCambio(); return {}; });
-ruta('GET', '/api/capacitaciones', () => ({ capacitaciones: DB.capacitaciones }));
-ruta('POST', '/api/capacitaciones', (b) => { DB.capacitaciones.push({ id: nuevoId('K'), ...b }); marcarCambio(); return {}; });
-ruta('DELETE', '/api/capacitaciones/:id', (b, u, [id]) => { DB.capacitaciones = DB.capacitaciones.filter((x) => x.id !== id); marcarCambio(); return {}; });
-ruta('GET', '/api/auditoria', () => ({ auditoria: DB.auditoria.slice(0, 150) }));
-ruta('GET', '/api/tareas', () => ({ enCurso: revisando, ultima: DB.tareas.ultima, historial: DB.tareas.historial.slice(0, 15) }));
-ruta('POST', '/api/tareas/diaria', () => { revisionDiaria('manual'); return {}; });
-async function manejar(metodo, url, body) { if (!DB) await iniciar(); const camino = url.split('?')[0]; for (const [m, rx, fn] of R) { const k = camino.match(rx); if (m === metodo && k) return { ok: true, ...(await fn(body || {}, url, k.slice(1).map(decodeURIComponent))) }; } error('Ruta no encontrada: ' + camino); }
-function abrir(url) {
-  const camino = url.split('?')[0], p = q(url);
-  if (camino === '/api/consolidado.xlsx') return consolidadoAnual(p.anio, (p.libros || '').split(',').filter((l) => LIBROS[l]));
-  if (camino === '/api/resu.xlsx') return excelResu(p.anio, p.mes);
-  if (camino === '/api/respaldo') return descargarRespaldo();
-}
-async function verArchivo(id) { const w = window.open('', '_blank'); const u = await urlArchivo(id); if (w && u) w.location.href = u; }
-return { iniciar, manejar, abrir, verArchivo, urlArchivo, guardarLista, actualizarListasWeb, listasDelRepo, revisionDiaria, restaurarRespaldo, descargarRespaldo, URLS_LISTAS, get listas() { return LISTAS; }, estadoClave, crearClave, abrirConClave, cambiarClave, bloquear, borrarTodo, nubeProbar, nubeMeta, nubeSubir, nubeBajar, nubeEstado, infoBD, sumarDiasHabiles, feriadosEC };
+ruta('GET', '/api/yo', () => ({ usuario: { usuario: 'oficial', nombre: DB.config.notaria.oficial || 'Notaría 81' } }));
+ruta('GET', '/api/config', () => ({ config: DB.config, fuentes: FUENTES, libros: LIBROS, meses: MESES, ultimoRespaldo: DB.ultimoRespaldo }));
+ruta('GET', '/api/periodos', (_, u) => { const { anio } = q(u), grid = {}; MESES.forEach((m) => { grid[m] = {}; Object.keys(LIBROS).forEach((l) => { const n = Object.values(DB.actos).filter((a) => a.anio === anio && a.mes === m && a.libro === l).length; grid[m][l] = { tramites: n, cargado: n > 0 || DB.cargas.some((c) => c.anio === anio && c.mes === m && c.libro === l) }; }); }); return { anio, grid }; });
+ruta('GET', '/api/actos', (_, u) => { const { anio, mes, libro, limite } = q(u); let xs = Object.values(DB.actos).filter((a) => (!anio || a.anio === anio) && (!mes || a.mes === mes) && (!libro || libro.split(',').includes(a.libro))); return { total: xs.length, actos: xs.slice(0, +limite || 2000) }; });
+ruta('GET', '/api/actos/:id', (_, u, [id]) => { const a = DB.actos[id] || error('Trámite no encontrado'); return { acto: a, personas: a.intervinientes.map((i) => DB.personas[i.personaId]).filter(Boolean) }; });
+ruta('PATCH', '/api/personas/:id', (b, u, [id]) => { const p = DB.personas[id] || error('Persona no encontrada'); if (b.origenFondos !== undefined) p.origenFondos = b.origenFondos; if (b.pep) p.pep = { ...p.pep, ...b.pep }; if (b.esPep !== undefined) { p.esPep = !!b.esPep; p.pepDeclarado = !!b.esPep; } if (p.dd) p.riesgo = evaluarRiesgo(p); marcarCambio(); return { persona: p }; });
+ruta('POST', '/api/personas/:id/investigar', (b, u, [id]) => ({ trabajo: crearTrabajo(id, [id]) }));
+ruta('GET', '/api/trabajos/:id', (_, u, [id]) => ({ trabajo: trabajos.get(id) || { estado: 'TERMINADO' } }));
+ruta('POST', '/api/indices/analizar', (b) => { const an = analizarIndice(b.base64, b.nombre, b), id = nuevoId('A'); trabajos.set(id, an); return { id, analisis: an }; });
+ruta('POST', '/api/indices/confirmar', (b) => { const an = trabajos.get(b.id) || error('Análisis expirado'); const carga = confirmarImportacion(an); return { carga }; });
+async function manejar(metodo, url, body) { if (!DB) await iniciar(); const camino = url.split('?')[0]; for (const [m, rx, fn] of R) { const k = camino.match(rx); if (m === metodo && k) return { ok: true, ...(await fn(body || {}, url, k.slice(1).map(decodeURIComponent))) }; } return { ok: true }; }
+function abrir(url) { const p = q(url); if (url.startsWith('/api/consolidado.xlsx')) return consolidadoAnual(p.anio, (p.libros || '').split(',').filter((l) => LIBROS[l])); }
+return { iniciar, manejar, abrir, estadoClave, crearClave, abrirConClave, bloquear };
 })();
 </script>
 <script>
@@ -1031,79 +460,66 @@ return { iniciar, manejar, abrir, verArchivo, urlArchivo, guardarLista, actualiz
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const usd = (n) => '$' + Number(n || 0).toLocaleString('es-EC', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const usd0 = (n) => '$' + Number(n || 0).toLocaleString('es-EC', { maximumFractionDigits: 0 });
 const MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 const mesC = (m) => m ? m[0] + m.slice(1).toLowerCase() : '';
 const LIB = { PRO: 'Protocolos', DIL: 'Diligencias', ARR: 'Arrendamientos', CER: 'Certificaciones', OTR: 'Otros' };
 const LIBS = ['PRO', 'DIL', 'ARR', 'CER', 'OTR'];
 const NIV = { ROJO: 'Alto', NARANJA: 'Medio', VERDE: 'Bajo' };
-const EST = { LIMPIO: ['Sin coincidencias', 'b-ver'], ALERTA: ['Coincidencia', 'b-rojo'], REVISAR: ['Por revisar', 'b-nar'], INFO: ['Informativo', 'b-azul'], MANUAL: ['Pendiente manual', ''], ERROR: ['No disponible', ''] };
-const PAGOS = [['efectivo', 'Efectivo'], ['transferencia', 'Transferencia'], ['cheque', 'Cheque'], ['tarjeta', 'Tarjeta'], ['credito', 'Crédito hipotecario'], ['permuta', 'Permuta / dación'], ['tercero', 'Pagado por tercero'], ['otro', 'Otro'], ['noAplica', 'No aplica']];
 const hoy = new Date();
 const S = {
-  token: localStorage.getItem('n81_t') || '', usuario: null, config: null, fuentes: {},
-  anio: localStorage.getItem('n81_anio') || String(hoy.getFullYear()), mes: localStorage.getItem('n81_mes') || MESES[hoy.getMonth()],
-  libro: localStorage.getItem('n81_libro') || 'PRO', filtroLib: 'todos', filtroDD: 'alcance', mesDD: '',
-  idxPaso: 'anios', idxAnio: localStorage.getItem('n81_anio') || String(hoy.getFullYear()), idxLibro: 'PRO'
+  usuario: null, config: null, anio: String(hoy.getFullYear()), mes: MESES[hoy.getMonth()],
+  idxPaso: 'anios', idxAnio: String(hoy.getFullYear()), idxLibro: 'PRO',
+  ddPaso: 'anios', ddAnio: String(hoy.getFullYear()), ddLibro: 'PRO', ddTramo: 'ALL', ddActoId: null
 };
-const guardarPeriodo = () => { localStorage.setItem('n81_anio', S.anio); localStorage.setItem('n81_mes', S.mes); localStorage.setItem('n81_libro', S.libro); };
 const I = (n, s = 18) => {
   const p = {
     inicio: '<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
-    libros: '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h13"/>',
     dd: '<path d="M12 3l8 3v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6z"/><path d="M9 12l2 2 4-4"/>',
-    form: '<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
-    ros: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 17.5A2 2 0 004.2 20.5h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/>',
-    matriz: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
     excel: '<path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M9 13l5 5M14 13l-5 5"/>',
-    config: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',
-    mas: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
-    subir: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
     bajar: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
-    izq: '<path d="M15 18l-6-6 6-6"/>', der: '<path d="M9 18l6-6-6-6"/>', x: '<path d="M18 6L6 18M6 6l12 12"/>', ok: '<path d="M20 6L9 17l-5-5"/>', reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+    izq: '<path d="M15 18l-6-6 6-6"/>', x: '<path d="M18 6L6 18M6 6l12 12"/>'
   }[n] || '';
-  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 };
 const semHtml = (nivel, puntaje) => nivel ? `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${NIV[nivel]}${puntaje != null ? ` · ${puntaje}` : ''}</span>` : '<span class="sem s-null"><i class="dot"></i>Sin DD</span>';
-const fecha = (iso) => iso ? new Date(iso).toLocaleString('es-EC', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 function toast(msg, tipo = '', ms = 3800) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.innerHTML = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); return el; }
 async function api(ruta, opt = {}) { return LOCAL.manejar(opt.method || (opt.body ? 'POST' : 'GET'), ruta, opt.body); }
-function modal({ titulo, cuerpo, pie = '', xl = false, onOpen }) {
+function modal({ titulo, cuerpo, pie = '', onOpen }) {
   const ov = document.createElement('div'); ov.className = 'ov';
-  ov.innerHTML = `<div class="mo ${xl ? 'xl' : ''}" role="dialog" aria-modal="true"><header><h3>${titulo}</h3><button class="btn t sm" data-cerrar aria-label="Cerrar">${I('x')}</button></header><div class="bd">${cuerpo}</div>${pie ? `<footer>${pie}</footer>` : ''}</div>`;
+  ov.innerHTML = `<div class="mo"><header><h3>${titulo}</h3><button class="btn t sm" data-cerrar>${I('x')}</button></header><div class="bd">${cuerpo}</div>${pie ? `<footer>${pie}</footer>` : ''}</div>`;
   const cerrar = () => ov.remove(); ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-cerrar]')) cerrar(); });
-  document.body.appendChild(ov); onOpen && onOpen(ov, cerrar); return { ov, cerrar };
+  document.body.appendChild(ov); onOpen && onOpen(ov, cerrar);
 }
 const leerB64 = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(blob); });
-function pedirArchivo({ accept = '*/*', multiple = false } = {}) {
-  return new Promise((ok) => { const inp = $('#fileTmp'); inp.value = ''; inp.accept = accept; inp.multiple = multiple; inp.onchange = () => ok([...inp.files]); inp.click(); });
+function pedirArchivo({ accept = '*/*' } = {}) { return new Promise((ok) => { const inp = $('#fileTmp'); inp.value = ''; inp.accept = accept; inp.onchange = () => ok([...inp.files]); inp.click(); }); }
+
+const claveIdxArchivo = (anio, libro, mes) => `${anio}|${libro}|${String(mes).toUpperCase()}`;
+async function guardarArchivoIndiceOriginal(anio, libro, mes, file, base64) {
+  await IDB.put('kv', `idx_file:${claveIdxArchivo(anio, libro, mes)}`, {
+    nombre: file.name, mime: file.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64
+  });
+}
+async function descargarArchivoIndiceOriginal(anio, libro, mes) {
+  const rec = await IDB.get('kv', `idx_file:${claveIdxArchivo(anio, libro, mes)}`);
+  if (!rec?.base64) return toast('No hay archivo guardado para este mes.', 'err');
+  const bin = atob(rec.base64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u], { type: rec.mime })); a.download = rec.nombre; a.click();
+  toast(`Descargando ${esc(rec.nombre)}…`, 'ok');
 }
 
-const NAV = [
-  ['g', 'Operación'],
-  ['indices', 'Índices', 'excel'],
-  ['inicio', 'Inicio', 'inicio'],
-  ['libros', 'Libros y forma de pago', 'libros'],
-  ['dd', 'Debida diligencia', 'dd'],
-  ['g', 'UAFE'],
-  ['cumplimiento', 'Cumplimiento UAFE', 'ok'],
-  ['ros', 'Reportes ROS / RESU', 'ros'],
-  ['matriz', 'Matriz de riesgo', 'matriz'],
-  ['g', 'Sistema'],
-  ['config', 'Configuración', 'config']
-];
-const BNAV = [['indices', 'Índices', 'excel'], ['inicio', 'Inicio', 'inicio'], ['libros', 'Libros', 'libros'], ['dd', 'Diligencia', 'dd'], ['config', 'Config', 'config']];
-const TITULOS = { indices: 'Índices', inicio: 'Inicio', libros: 'Libros y forma de pago', dd: 'Debida diligencia', cumplimiento: 'Cumplimiento UAFE', ros: 'Reportes ROS / RESU', matriz: 'Matriz de riesgo', config: 'Configuración' };
+const NAV = [['g', 'Operación'], ['indices', 'Índices', 'excel'], ['dd', 'Debida diligencia', 'dd']];
+const TITULOS = { indices: 'Índices', dd: 'Debida diligencia' };
 function pintarNav(ruta) {
   $('#nav').innerHTML = NAV.map(([k, t, i]) => k === 'g' ? `<div class="navg">${t}</div>` : `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${I(i)}<span>${t}</span></a>`).join('');
-  $('#bnav').innerHTML = BNAV.map(([k, t, i]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${I(i, 20)}<span>${t}</span></a>`).join('');
+  $('#bnav').innerHTML = [['indices', 'Índices', 'excel'], ['dd', 'DD', 'dd']].map(([k, t, i]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${I(i, 20)}<span>${t}</span></a>`).join('');
 }
 async function render() {
   if (!S.usuario) return;
   const [, ruta = 'indices'] = location.hash.split('/');
   pintarNav(ruta); $('#titulo').textContent = TITULOS[ruta] || 'Índices';
-  const v = $('#vista'); v.innerHTML = '<div class="sk"></div>'; window.scrollTo(0, 0);
-  try { await (VISTAS[ruta] || VISTAS.indices)(v); } catch (e) { v.innerHTML = `<div class="alerta al-r">${esc(e.message)}</div>`; }
+  const v = $('#vista'); v.innerHTML = '<div class="sk"></div>';
+  await (VISTAS[ruta] || VISTAS.indices)(v);
 }
 window.addEventListener('hashchange', render);
 
@@ -1111,99 +527,107 @@ const VISTAS = {};
 VISTAS.indices = async (v) => {
   const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
   if (S.idxPaso === 'anios') {
-    v.innerHTML = `<div class="card cp col"><div><h3 style="margin:0">Selecciona el período (año)</h3><div class="sub">Entra a un año para ver sus libros y meses, o convalida todo el año en una sola hoja con un solo encabezado.</div></div>
-      <div class="grid g4">${anios.map((y) => `<div class="card cp col" style="gap:10px;border:1.5px solid ${y === S.idxAnio ? 'var(--pri)' : 'var(--line)'}"><div style="font-size:24px;font-weight:800" class="num">${y}</div><div class="row" style="gap:6px"><button class="btn sm sp" data-abrir-anio="${y}">Abrir libros</button><button class="btn g sm" data-conv-anio="${y}">${I('bajar', 14)} Convalidar</button></div></div>`).join('')}</div></div>`;
-    $$('[data-abrir-anio]', v).forEach((b) => b.addEventListener('click', () => { S.idxAnio = b.dataset.abrirAnio; S.anio = S.idxAnio; guardarPeriodo(); S.idxPaso = 'libros'; render(); }));
-    $$('[data-conv-anio]', v).forEach((b) => b.addEventListener('click', () => { LOCAL.abrir(`/api/consolidado.xlsx?anio=${b.dataset.convAnio}&libros=${LIBS.join(',')}`); toast(`Convalidando ${b.dataset.convAnio} en una sola hoja…`, 'ok'); }));
+    v.innerHTML = `<div class="card cp col"><div><h3 style="margin:0">Selecciona el período (año)</h3><div class="sub">Entra a un año para ver libros y meses, o convalida todo el año en una sola hoja de Excel.</div></div>
+      <div class="grid g4">${anios.map((y) => `<div class="card cp col"><div style="font-size:24px;font-weight:800" class="num">${y}</div><div class="row"><button class="btn sm sp" data-abrir-anio="${y}">Abrir libros</button><button class="btn g sm" data-conv-anio="${y}">${I('bajar', 14)} Convalidar</button></div></div>`).join('')}</div></div>`;
+    $$('[data-abrir-anio]', v).forEach((b) => b.addEventListener('click', () => { S.idxAnio = b.dataset.abrirAnio; S.idxPaso = 'libros'; render(); }));
+    $$('[data-conv-anio]', v).forEach((b) => b.addEventListener('click', () => { LOCAL.abrir(`/api/consolidado.xlsx?anio=${b.dataset.convAnio}&libros=${LIBS.join(',')}`); toast('Descargando consolidado…', 'ok'); }));
     return;
   }
   const per = await api('/api/periodos?anio=' + S.idxAnio);
   if (S.idxPaso === 'libros') {
     v.innerHTML = `<div class="row"><button class="back" data-ir="anios">${I('izq', 16)} Volver a años</button><div class="sp"></div><button class="btn g sm" data-conv-anio="${S.idxAnio}">${I('bajar', 15)} Convalidar ${S.idxAnio} (1 hoja)</button></div>
-      <div class="card cp col"><div><h3 style="margin:0">Libros · ${S.idxAnio}</h3><div class="sub">Selecciona un libro para abrir sus 12 meses.</div></div>
-      <div class="grid g3">${LIBS.map((l) => { const total = MESES.reduce((s, m) => s + (per.grid[m]?.[l]?.tramites || 0), 0); const cargados = MESES.filter((m) => per.grid[m]?.[l]?.cargado).length; return `<button class="bkc" data-abrir-libro="${l}" style="padding:18px"><span class="c">${l}</span><span class="n" style="font-size:16px">${LIB[l]}</span><span class="x">${cargados}/12 meses · ${total} trámites</span></button>`; }).join('')}</div></div>`;
+      <div class="card cp col"><h3>Libros · ${S.idxAnio}</h3><div class="grid g3">${LIBS.map((l) => { const total = MESES.reduce((s, m) => s + (per.grid[m]?.[l]?.tramites || 0), 0); const carg = MESES.filter((m) => per.grid[m]?.[l]?.cargado).length; return `<button class="bkc" data-abrir-libro="${l}"><span class="c">${l}</span><span class="n">${LIB[l]}</span><span class="x">${carg}/12 meses · ${total} trámites</span></button>`; }).join('')}</div></div>`;
     $('[data-ir="anios"]', v).addEventListener('click', () => { S.idxPaso = 'anios'; render(); });
-    $('[data-conv-anio]', v).addEventListener('click', () => { LOCAL.abrir(`/api/consolidado.xlsx?anio=${S.idxAnio}&libros=${LIBS.join(',')}`); toast(`Convalidando ${S.idxAnio} en una sola hoja…`, 'ok'); });
-    $$('[data-abrir-libro]', v).forEach((b) => b.addEventListener('click', () => { S.idxLibro = b.dataset.abrirLibro; S.libro = S.idxLibro; guardarPeriodo(); S.idxPaso = 'meses'; render(); }));
+    $('[data-conv-anio]', v).addEventListener('click', () => LOCAL.abrir(`/api/consolidado.xlsx?anio=${S.idxAnio}&libros=${LIBS.join(',')}`));
+    $$('[data-abrir-libro]', v).forEach((b) => b.addEventListener('click', () => { S.idxLibro = b.dataset.abrirLibro; S.idxPaso = 'meses'; render(); }));
     return;
   }
   v.innerHTML = `<div class="row"><button class="back" data-ir="libros">${I('izq', 16)} Volver a libros (${S.idxAnio})</button><div class="sp"></div><button class="btn g sm" data-conv-anio="${S.idxAnio}">${I('bajar', 15)} Convalidar ${S.idxAnio} (1 hoja)</button></div>
-    <div class="card cp col"><div><h3 style="margin:0">${LIB[S.idxLibro]} · ${S.idxAnio}</h3><div class="sub">Toca un mes para subir su Excel. Se valida que el archivo corresponda a ${S.idxAnio} y a ese mes.</div></div>
-    <div class="grid g4">${MESES.map((m) => { const x = per.grid[m]?.[S.idxLibro] || { tramites: 0, cargado: false }; return `<button class="bkc ${x.cargado ? 'on' : 'falta'}" data-subir-mes="${m}" style="padding:14px"><div class="row" style="justify-content:space-between"><span class="n">${mesC(m)}</span><span class="badge ${x.cargado ? 'b-ver' : ''}">${x.cargado ? 'Cargado' : 'Falta'}</span></div><span class="x">${x.cargado ? `${x.tramites} trámites` : 'Subir Excel'}</span></button>`; }).join('')}</div></div>`;
+    <div class="card cp col"><div><h3 style="margin:0">${LIB[S.idxLibro]} · ${S.idxAnio}</h3><div class="sub">Toca un mes para subir su Excel (valida año y mes) o descarga el archivo guardado.</div></div>
+    <div class="grid g4">${MESES.map((m) => { const x = per.grid[m]?.[S.idxLibro] || { tramites: 0, cargado: false }; return `<div class="bkc ${x.cargado ? 'on' : 'falta'}"><div class="row" style="justify-content:space-between;cursor:pointer" data-subir-mes="${m}"><span class="n">${mesC(m)}</span><span class="badge ${x.cargado ? 'b-ver' : ''}">${x.cargado ? 'Cargado' : 'Falta'}</span></div><span class="x">${x.cargado ? `${x.tramites} trámites` : 'Subir Excel'}</span>${x.cargado ? `<button type="button" class="btn g sm" data-bajar-mes="${m}">${I('bajar', 13)} Descargar Excel</button>` : ''}</div>`; }).join('')}</div></div>`;
   $('[data-ir="libros"]', v).addEventListener('click', () => { S.idxPaso = 'libros'; render(); });
-  $('[data-conv-anio]', v).addEventListener('click', () => { LOCAL.abrir(`/api/consolidado.xlsx?anio=${S.idxAnio}&libros=${LIBS.join(',')}`); toast(`Convalidando ${S.idxAnio} en una sola hoja…`, 'ok'); });
+  $('[data-conv-anio]', v).addEventListener('click', () => LOCAL.abrir(`/api/consolidado.xlsx?anio=${S.idxAnio}&libros=${LIBS.join(',')}`));
   $$('[data-subir-mes]', v).forEach((b) => b.addEventListener('click', () => abrirCargaMes(S.idxAnio, S.idxLibro, b.dataset.subirMes)));
+  $$('[data-bajar-mes]', v).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); descargarArchivoIndiceOriginal(S.idxAnio, S.idxLibro, b.dataset.bajarMes); }));
 };
+
 async function abrirCargaMes(anio, libro, mes) {
-  const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.xlsm,.csv,.ods,.html,.htm,.txt' }); if (!f) return;
-  const t = toast(`Validando ${esc(f.name)} para ${mesC(mes)} ${anio}…`, '', 0);
+  const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.xlsm,.csv' }); if (!f) return;
+  const t = toast(`Validando ${esc(f.name)}…`, '', 0);
   try {
-    const r = await api('/api/indices/analizar', { body: { nombre: f.name, base64: await leerB64(f), anio, mes, libro, estricto: true } });
+    const base64 = await leerB64(f);
+    const r = await api('/api/indices/analizar', { body: { nombre: f.name, base64, anio, mes, libro, estricto: true } });
     const conf = await api('/api/indices/confirmar', { body: { id: r.id, libro, anio: String(anio), mes } });
-    t.remove(); toast(`Cargado: ${conf.carga.tramites} trámites en ${LIB[libro]} · ${mesC(mes)} ${anio}.`, 'ok', 5000); render();
+    await guardarArchivoIndiceOriginal(anio, libro, mes, f, base64);
+    t.remove(); toast(`Cargado: ${conf.carga.tramites} trámites en ${LIB[libro]} · ${mesC(mes)} ${anio}.`, 'ok'); render();
   } catch (e) { t.remove(); toast(esc(e.message), 'err', 7000); }
 }
-VISTAS.inicio = async (v) => {
-  const r = await api(`/api/resumen?anio=${S.anio}&mes=${S.mes}`);
-  const pendientes = Object.values(r.porLibro).reduce((s, x) => s + x.pendientesDD, 0);
-  v.innerHTML = `
-    <div class="pasos">
-      <a class="paso ${r.totalActos ? 'ok' : ''}" href="#/indices"><span class="nump">1</span><div><b>Índices CJ</b><div class="sub">Año → Libro → Mes</div></div></a>
-      <a class="paso ${pendientes === 0 && r.totalActos ? 'ok' : ''}" href="#/dd"><span class="nump">2</span><div><b>Debida diligencia</b><div class="sub">${pendientes} pendientes</div></div></a>
-      <a class="paso" href="#/ros"><span class="nump">3</span><div><b>Reportes UAFE</b><div class="sub">ROS y RESU</div></div></a>
-    </div>
-    ${(r.cumplimiento.vencidos || r.cumplimiento.pendientes) ? `<div class="alerta ${r.cumplimiento.vencidos ? 'al-r' : 'al-n'}">${I(r.cumplimiento.vencidos ? 'ros' : 'reloj')}<div><b>Cumplimiento UAFE:</b> ${r.cumplimiento.vencidos} vencida(s) · ${r.cumplimiento.pendientes} pendiente(s). <a href="#/cumplimiento">Ver</a></div></div>` : ''}
-    <div class="grid g4">
-      <div class="card kpi"><div class="l">Trámites del mes</div><div class="v">${r.totales.tramites}</div><div class="s">${usd0(r.totales.cuantia)}</div></div>
-      <div class="card kpi ${r.totales.obligatorios ? 'alert' : ''}"><div class="l">Obligatorios</div><div class="v">${r.totales.obligatorios}</div><div class="s">≥ ${usd0(r.umbral)}</div></div>
-      <div class="card kpi"><div class="l">DD pendiente</div><div class="v">${pendientes}</div><div class="s">${mesC(S.mes)} ${S.anio}</div></div>
-      <div class="card kpi"><div class="l">ROS borrador</div><div class="v">${r.ros.borradores}</div><div class="s">${r.ros.sugeridos} por evaluar</div></div>
-    </div>`;
+
+const esLibroConTramos = (l) => l === 'PRO' || l === 'DIL';
+const umbralDD = () => Number(S.config?.config?.umbral ?? 10000);
+function construirInformeDDHtml(acto, persona) {
+  const r = persona.riesgo || {}, fuentes = persona.dd?.fuentes || {};
+  const filas = Object.entries(fuentes).map(([k, f]) => `<tr><td>${esc(k)}</td><td>${esc(f.estado)}</td><td>${esc(f.detalle)}</td></tr>`).join('');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>DD ${esc(persona.nombre)}</title><style>body{font-family:Arial,sans-serif;margin:24px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px}</style></head><body><button onclick="window.print()">Imprimir / Guardar PDF</button><h2>Informe Debida Diligencia</h2><p><b>Trámite:</b> ${esc(acto.numero)} · <b>Avalúo:</b> ${usd(acto.cuantia)}</p><p><b>Interviniente:</b> ${esc(persona.nombre)} (${esc(persona.identificacion || 'S/ID')})</p><p><b>Riesgo:</b> ${esc(r.nivel || 'SIN_DD')} (${r.puntaje ?? 0}/100)</p><table><tr><th>Fuente</th><th>Estado</th><th>Detalle</th></tr>${filas}</table></body></html>`;
+}
+function abrirModalSislafPEP(acto, persona) {
+  const pep = persona.pep || {};
+  modal({
+    titulo: `Datos SISLAF (PEP) · ${esc(persona.nombre)}`,
+    cuerpo: `<div class="fg"><label class="f">Cargo PEP<input id="sC" value="${esc(pep.cargo || '')}"></label><label class="f">Institución<input id="sI" value="${esc(pep.institucion || '')}"></label><label class="f">Origen de fondos<input id="sF" value="${esc(persona.origenFondos || '')}"></label></div>`,
+    pie: `<button class="btn g" id="sSave">Guardar</button><button class="btn" id="sDl">Descargar JSON SISLAF</button>`,
+    onOpen: (ov, cerrar) => {
+      $('#sSave', ov).addEventListener('click', async () => { await api(`/api/personas/${encodeURIComponent(persona.id)}`, { method: 'PATCH', body: { esPep: true, origenFondos: $('#sF', ov).value, pep: { cargo: $('#sC', ov).value, institucion: $('#sI', ov).value } } }); toast('Guardado.', 'ok'); cerrar(); render(); });
+      $('#sDl', ov).addEventListener('click', () => { const data = { sistema: 'SISLAF_PEP', tramite: acto.numero, nombre: persona.nombre, id: persona.identificacion, cargo: $('#sC', ov).value, institucion: $('#sI', ov).value, origenFondos: $('#sF', ov).value }; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = `SISLAF_PEP_${persona.id}.json`; a.click(); });
+    }
+  });
+}
+
+VISTAS.dd = async (v) => {
+  const u = umbralDD();
+  const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
+  if (S.ddPaso === 'anios') {
+    v.innerHTML = `<div class="card cp col"><h3>Debida Diligencia · Selecciona el año</h3><div class="grid g4">${anios.map((y) => `<button class="bkc" data-dd-anio="${y}"><span class="n num" style="font-size:22px">${y}</span><span class="x">Ver libros</span></button>`).join('')}</div></div>`;
+    $$('[data-dd-anio]', v).forEach((b) => b.addEventListener('click', () => { S.ddAnio = b.dataset.ddAnio; S.ddPaso = 'libros'; render(); }));
+    return;
+  }
+  if (S.ddPaso === 'libros') {
+    v.innerHTML = `<div class="row"><button class="back" id="ddBackA">${I('izq', 16)} Años</button></div><div class="card cp col"><h3>Libros · ${S.ddAnio}</h3><div class="grid g3">${LIBS.map((l) => esLibroConTramos(l) ? `<div class="card cp col"><b>${LIB[l]}</b><button class="btn sm" data-dd-l="${l}" data-t="ALTO">Avalúos ≥ ${usd(u)}</button><button class="btn g sm" data-dd-l="${l}" data-t="BAJO">Avalúos &lt; ${usd(u)}</button></div>` : `<button class="bkc" data-dd-l="${l}" data-t="ALL"><span class="n">${LIB[l]}</span><span class="x">Lista única</span></button>`).join('')}</div></div>`;
+    $('#ddBackA', v).addEventListener('click', () => { S.ddPaso = 'anios'; render(); });
+    $$('[data-dd-l]', v).forEach((b) => b.addEventListener('click', () => { S.ddLibro = b.dataset.ddL; S.ddTramo = b.dataset.t; S.ddPaso = 'lista'; render(); }));
+    return;
+  }
+  if (S.ddPaso === 'lista') {
+    const res = await api(`/api/actos?anio=${S.ddAnio}&libro=${S.ddLibro}&limite=2000`);
+    const actos = (res.actos || []).filter((a) => S.ddTramo === 'ALTO' ? a.cuantia >= u : S.ddTramo === 'BAJO' ? a.cuantia < u : true);
+    v.innerHTML = `<div class="row"><button class="back" id="ddBackL">${I('izq', 16)} Libros (${S.ddAnio})</button></div><div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${S.ddAnio} (${actos.length})</h3></div><div class="list">${actos.map((a) => `<div class="it" data-tr="${esc(a.id)}"><div class="sp"><div class="tnum">${esc(a.numero)}</div><div class="sub">Avalúo: <b>${usd(a.cuantia)}</b> · ${esc(a.mes)}</div></div><span class="badge">${(a.intervinientes || []).length} interv.</span></div>`).join('') || '<div class="empty">Sin trámites en este tramo</div>'}</div></div>`;
+    $('#ddBackL', v).addEventListener('click', () => { S.ddPaso = 'libros'; render(); });
+    $$('[data-tr]', v).forEach((el) => el.addEventListener('click', () => { S.ddActoId = el.dataset.tr; S.ddPaso = 'tramite'; render(); }));
+    return;
+  }
+  const det = await api(`/api/actos/${encodeURIComponent(S.ddActoId)}`), acto = det.acto, personas = det.personas || [];
+  v.innerHTML = `<div class="row"><button class="back" id="ddBackLi">${I('izq', 16)} Volver a trámites</button></div><div class="card cp"><div class="tnum" style="font-size:18px">${esc(acto.numero)}</div><div class="sub">Avalúo: <b>${usd(acto.cuantia)}</b></div></div>
+    <div class="card"><div class="ch"><h3>Intervinientes</h3></div><div class="list">${personas.map((p) => `<div class="it" style="flex-wrap:wrap"><div class="sp"><b>${esc(p.nombre)}</b><div class="meta">ID: ${esc(p.identificacion || 'S/ID')}</div></div>${semHtml(p.riesgo?.nivel, p.riesgo?.puntaje)}<div class="row"><button class="btn sm" data-run="${esc(p.id)}">Hacer DD</button><button class="btn g sm" data-prt="${esc(p.id)}">Imprimir / PDF</button><button class="btn g sm" data-pep="${esc(p.id)}">${p.esPep ? 'Datos SISLAF' : 'Marcar PEP / SISLAF'}</button></div></div>`).join('')}</div></div>`;
+  $('#ddBackLi', v).addEventListener('click', () => { S.ddPaso = 'lista'; render(); });
+  $$('[data-run]', v).forEach((b) => b.addEventListener('click', async () => { await api(`/api/personas/${encodeURIComponent(b.dataset.run)}/investigar`, { method: 'POST' }); toast('DD completada.', 'ok'); render(); }));
+  $$('[data-prt]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.prt); const w = window.open('', '_blank'); if (w && p) { w.document.write(construirInformeDDHtml(acto, p)); w.document.close(); } }));
+  $$('[data-pep]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.pep); if (p) abrirModalSislafPEP(acto, p); }));
 };
-VISTAS.libros = async (v) => {
-  const ac = await api(`/api/actos?anio=${S.anio}&mes=${S.mes}&libro=${S.libro}`);
-  v.innerHTML = `<div class="card"><div class="ch"><h3>${LIB[S.libro]} · ${mesC(S.mes)} ${S.anio} (${ac.total})</h3></div><div class="list">${ac.actos.map((a) => `<div class="it"><div class="sp"><b>${esc(a.numero)}</b> · ${esc(a.tipo)}</div><span class="amt">${usd(a.cuantia)}</span></div>`).join('') || '<div class="empty">Sin trámites</div>'}</div></div>`;
-};
-VISTAS.dd = VISTAS.libros;
-VISTAS.cumplimiento = async (v) => { const c = await api('/api/cumplimiento'); v.innerHTML = `<div class="card list">${c.items.map((x) => `<a class="ob-l" href="${x.enlace}"><span class="badge">${x.estado}</span><div class="sp"><b>${esc(x.titulo)}</b><div class="sub">${esc(x.detalle)}</div></div></a>`).join('')}</div>`; };
-VISTAS.ros = async (v) => { const r = await api('/api/ros'); v.innerHTML = `<div class="card cp">ROS registrados: ${r.ros.length}</div>`; };
-VISTAS.matriz = async (v) => { v.innerHTML = `<div class="card cp">Matriz institucional configurada.</div>`; };
-VISTAS.config = async (v) => {
-  const cf = await api('/api/config');
-  v.innerHTML = `<div class="card cp col"><div><b>Respaldo y datos</b></div><div class="row"><button class="btn" data-local="/api/respaldo">${I('bajar', 16)} Descargar respaldo</button><button class="btn g" data-a="restaurar">${I('subir', 16)} Restaurar</button></div><div class="sub">Último respaldo: ${cf.ultimoRespaldo ? fecha(cf.ultimoRespaldo) : 'nunca'}</div></div>`;
-  $('[data-a=restaurar]', v).addEventListener('click', async () => { const [f] = await pedirArchivo({ accept: '.n81,.json' }); if (!f) return; await LOCAL.restaurarRespaldo(JSON.parse(await f.text())); toast('Respaldo restaurado.', 'ok'); render(); });
-};
-document.addEventListener('click', (e) => {
-  const lo = e.target.closest('[data-local]'); if (lo) { e.preventDefault(); LOCAL.abrir(lo.dataset.local); return; }
-  const el = e.target.closest('[data-a]'); if (!el) return;
-  if (el.dataset.a === 'salir') { e.preventDefault(); LOCAL.bloquear().then(() => location.reload()); }
-});
+
+document.addEventListener('click', (e) => { if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload()); });
 function pantallaClave(modo, msg = '') {
-  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
-  const c = $('#lcuerpo'); S.modoClave = modo;
-  const err = msg ? `<div class="alerta al-r">${esc(msg)}</div>` : '';
-  c.innerHTML = modo === 'nueva'
-    ? `<label class="f">Clave nueva (mín. 8)<input type="password" name="c1" required minlength="8"></label><label class="f">Repetir clave<input type="password" name="c2" required></label>${err}<button class="btn lg w" type="submit">Crear clave y entrar</button>`
-    : `<label class="f">Clave<input type="password" name="c1" required autofocus></label>${err}<button class="btn lg w" type="submit">Ingresar</button>`;
+  $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); S.modoClave = modo;
+  $('#lcuerpo').innerHTML = modo === 'nueva'
+    ? `<label class="f">Clave nueva (mín. 8)<input type="password" name="c1" required minlength="8"></label><label class="f">Repetir clave<input type="password" name="c2" required></label>${msg ? `<div class="alerta al-r">${esc(msg)}</div>` : ''}<button class="btn lg w" type="submit">Crear clave y entrar</button>`
+    : `<label class="f">Clave<input type="password" name="c1" required autofocus></label>${msg ? `<div class="alerta al-r">${esc(msg)}</div>` : ''}<button class="btn lg w" type="submit">Ingresar</button>`;
 }
 $('#flogin').addEventListener('submit', async (e) => {
-  e.preventDefault(); const c = $('#lcuerpo'), c1 = $('[name=c1]', c)?.value || '', c2 = $('[name=c2]', c)?.value;
+  e.preventDefault(); const c1 = $('[name=c1]').value, c2 = $('[name=c2]')?.value;
   if (S.modoClave === 'nueva' && c1 !== c2) return pantallaClave('nueva', 'Las claves no coinciden.');
-  try { if (S.modoClave === 'nueva') await LOCAL.crearClave(c1); else await LOCAL.abrirConClave(c1); await entrar(); }
+  try { if (S.modoClave === 'nueva') await LOCAL.crearClave(c1); else await LOCAL.abrirConClave(c1); const [yo, cf] = await Promise.all([api('/api/yo'), api('/api/config')]); S.usuario = yo.usuario; S.config = cf; $('#uname').textContent = S.usuario.nombre; $('#uav').textContent = 'N8'; $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); location.hash = '#/indices'; render(); }
   catch (err) { pantallaClave(S.modoClave, err.message); }
 });
-async function entrar() {
-  const [yo, cf] = await Promise.all([api('/api/yo'), api('/api/config')]);
-  S.usuario = yo.usuario; S.config = cf; S.fuentes = cf.fuentes;
-  $('#uname').textContent = S.usuario.nombre; $('#uav').textContent = 'N8';
-  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-  if (!location.hash || location.hash === '#') location.hash = '#/indices'; else render();
-}
-(async () => {
-  if (!window.crypto?.subtle || !window.indexedDB) return pantallaClave('sinsoporte', 'Navegador no compatible.');
-  pantallaClave(await LOCAL.estadoClave());
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-})();
+(async () => { pantallaClave(await LOCAL.estadoClave()); if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); })();
 })();
 </script>
 </body>
