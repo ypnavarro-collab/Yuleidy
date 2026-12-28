@@ -397,7 +397,7 @@ const R = [
     const p = DB.personas[id]; if (!p) error('Persona no encontrada');
     if (b.esPep !== undefined) p.esPep = !!b.esPep;
     if (b.origenFondos !== undefined) p.origenFondos = b.origenFondos;
-    if (b.pep) p.pep = { ...p.pep, ...b.pep };
+    if (b.pep) p.pep = { ...p.pep, ...b.pep }; if (b.estadoCivil !== undefined) p.estadoCivil = b.estadoCivil; if (b.conyuge) p.conyuge = { ...(p.conyuge || {}), ...b.conyuge };
     if (p.dd) ejecutarDDAmpliada(p.id);
     marcarCambio(); return { persona: p };
   }],
@@ -408,13 +408,7 @@ const R = [
 async function manejar(metodo, url, body) {
   if (!DB) await iniciar();
   const camino = url.split('?')[0];
-  for (const [m, rx, fn] of R) { const k = camino.match(rx); if (m === metodo && k) return { ok: true, ...(await fn(body || {}, url, k.slice(1).map(decodeURIComponent))) }; }
-  return { ok: true };
-}
-return { manejar, consolidadoAnual, estadoClave, crearClave, abrirConClave, bloquear };
-})();
-</script>
-<script>
+  for (const [m, rx, fn] of R) { const k = camino.match(rx); if (m === metodo && k) return { ok: true, ...(await fn(body || {}, url, k.slice(1).map(decodeURIComponent))) }; <script>
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -441,7 +435,131 @@ function modal({ titulo, cuerpo, pie = '', onOpen }) {
   document.body.appendChild(ov); onOpen && onOpen(ov, cerrar);
 }
 const leerB64 = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(blob); });
+const leerDataUrl = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = mal; r.readAsDataURL(blob); });
 function pedirArchivo({ accept = '*/*' } = {}) { return new Promise((ok) => { const inp = $('#fileTmp'); inp.value = ''; inp.accept = accept; inp.onchange = () => ok([...inp.files]); inp.click(); }); }
+
+// Generador PDF real sin dependencias externas (PDF 1.4 válido con texto y resumen por persona/trámite)
+function pdfEscape(s) {
+  return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, ' ').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+}
+function construirPdfBytes(paginasLineas) {
+  const enc = new TextEncoder();
+  const objs = [];
+  const addObj = (body) => { objs.push(body); return objs.length; };
+  const fontId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  const fontBId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
+  const pageIds = [];
+  const pagesObjId = objs.length + 1;
+  objs.push(''); // placeholder Pages
+
+  for (const lines of paginasLineas) {
+    let stream = 'BT\n';
+    let y = 755;
+    for (const ln of lines) {
+      if (y < 55) break;
+      const isTitle = ln.startsWith('===');
+      const isHead = ln.startsWith('---');
+      const txt = ln.replace(/^===+\s*|\s*===+$/g, '').replace(/^---+\s*|\s*---+$/g, '');
+      stream += isTitle ? `/F2 13 Tf 40 ${y} Td (${pdfEscape(txt)}) Tj\n`
+        : isHead ? `/F2 10 Tf 40 ${y} Td (${pdfEscape(txt)}) Tj\n`
+        : `/F1 9.5 Tf 40 ${y} Td (${pdfEscape(txt)}) Tj\n`;
+      y -= isTitle ? 22 : isHead ? 16 : 13.5;
+    }
+    stream += 'ET\n';
+    const contentId = addObj(`<< /Length ${enc.encode(stream).length} >>\nstream\n${stream}endstream`);
+    const pageId = addObj(`<< /Type /Page /Parent ${pagesObjId} 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${fontId} 0 R /F2 ${fontBId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    pageIds.push(pageId);
+  }
+  objs[pagesObjId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+  const catalogId = addObj(`<< /Type /Catalog /Pages ${pagesObjId} 0 R >>`);
+
+  let out = '%PDF-1.4\n';
+  const offsets = [0];
+  for (let i = 0; i < objs.length; i++) {
+    offsets.push(enc.encode(out).length);
+    out += `${i + 1} 0 obj\n${objs[i]}\nendobj\n`;
+  }
+  const xrefPos = enc.encode(out).length;
+  out += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i <= objs.length; i++) out += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  out += `trailer\n<< /Size ${objs.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+  return new Blob([enc.encode(out)], { type: 'application/pdf' });
+}
+
+function wrapLines(text, max = 88) {
+  const words = String(text || '').split(/\s+/);
+  const out = []; let cur = '';
+  for (const w of words) {
+    if ((cur + ' ' + w).trim().length > max) { if (cur) out.push(cur); cur = w; }
+    else cur = (cur + ' ' + w).trim();
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+function lineasPersonaDDA(acto, p, evidencias = {}) {
+  const dd = p.dd || {};
+  const pep = p.pep || {};
+  const lines = [
+    '=== REPORTE DEBIDA DILIGENCIA AMPLIADA - NOTARIA 81 ===',
+    `Lugar: ${dd.lugar || 'Guayas'} | Fecha: ${dd.fecha || new Date().toLocaleString('es-EC')} | OC: ${dd.operador || 'PAULA MATA CANEPA'}`,
+    `Tramite: ${acto.numero} | Libro: ${LIB[acto.libro] || acto.libro} | Periodo: ${acto.mes} ${acto.anio} | Avaluo: ${usd(acto.cuantia)}`,
+    '--- 1. DATOS DEL USUARIO ---',
+    `Nombres: ${p.nombre} | Identificacion: ${p.identificacion || 'S/ID'}`,
+    `Estado civil: ${p.estadoCivil || 'NO ESPECIFICADO'}${p.estadoCivil === 'CASADO' ? ` | Conyuge: ${p.conyuge?.nombre || '-'} (ID: ${p.conyuge?.identificacion || '-'})` : ''}`,
+    '--- 2. LISTAS RESTRICTIVAS Y VINCULANTES ---',
+    `ONU: ${dd.listas?.ONU || 'NO'} | OFAC: ${dd.listas?.OFAC || 'NO'} | INTERPOL: ${dd.listas?.INTERPOL || 'NO'}`,
+    `Sentenciados: ${dd.listas?.SENTENCIADOS || 'NO'} | Empresas Fantasmas: ${dd.listas?.EMPRESAS_FANTASMAS || 'NO'} | PEP: ${dd.listas?.PEP || 'NO'}`,
+    ...(p.esPep ? [`PEP SISLAF: Cargo=${pep.cargo || '-'} | Institucion=${pep.institucion || '-'} | Origen fondos=${p.origenFondos || '-'}`] : []),
+    '--- 3. FISCALIA (SIAF) ---',
+    ...wrapLines(dd.fiscalia || 'NO APLICA / SIN REGISTROS'),
+    '--- 4. CONSEJO DE LA JUDICATURA (e-SATJE) ---',
+    ...wrapLines(dd.judicatura || 'NO PROCESADO'),
+    '--- 5. SENTENCIAS ---',
+    ...wrapLines(dd.sentencias || 'Sin registros'),
+    '--- 6. JNDA ---',
+    ...wrapLines(dd.jnda || 'No registra titulos artesanales'),
+    '--- 7. SRI ---',
+    ...wrapLines(dd.sri || 'Sin registros'),
+    '--- 8. NIVEL DE RIESGO Y JUSTIFICACION ---',
+    `Nivel: ${p.riesgo?.nivel || 'VERDE'} (${p.riesgo?.puntaje ?? 10}/100)`,
+    ...wrapLines(dd.justificacion || 'Sin hallazgos adversos.'),
+    '--- 9. CAPTURAS / EVIDENCIAS ADJUNTAS ---',
+    ...(['JUDICATURA','FISCALIA','SRI','OFAC','ONU','INTERPOL','SENTENCIADOS','PEP'].map(k =>
+      `${k}: ${evidencias[k]?.nombre ? `Adjunto (${evidencias[k].nombre})` : 'Pendiente de captura manual en portal oficial'}`
+    ))
+  ];
+  return lines;
+}
+
+function descargarPdfDDA(acto, p, evidencias = {}) {
+  const blob = construirPdfBytes([lineasPersonaDDA(acto, p, evidencias)]);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `REPORTE_DDA_${p.identificacion || p.id}_${acto.numero}.pdf`;
+  a.click();
+  toast(`PDF descargado: ${p.nombre}`, 'ok');
+}
+
+function descargarPdfUnificadoTramite(acto, personas, evidMap = {}) {
+  const paginas = personas.map((p) => lineasPersonaDDA(acto, p, evidMap[p.id] || {}));
+  const blob = construirPdfBytes(paginas.length ? paginas : [['=== TRAMITE SIN INTERVINIENTES ===']]);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `DDA_UNIFICADA_TRAMITE_${acto.numero}.pdf`;
+  a.click();
+  toast(`DD unificada descargada (${personas.length} intervinientes).`, 'ok');
+}
+
+async function cargarEvidenciasPersona(personaId) {
+  const keys = ['JUDICATURA','FISCALIA','SRI','OFAC','ONU','INTERPOL','SENTENCIADOS','PEP'];
+  const out = {};
+  for (const k of keys) {
+    const rec = await IDB.get('kv', `evid:${personaId}:${k}`);
+    if (rec) out[k] = rec;
+  }
+  return out;
+}
 
 const claveIdxArchivo = (anio, libro, mes) => `${anio}|${libro}|${String(mes).toUpperCase()}`;
 async function guardarArchivoIndiceOriginal(anio, libro, mes, file, base64) {
@@ -526,48 +644,81 @@ async function abrirCargaMes(anio, libro, mes) {
   } catch (e) { t.remove(); toast(e.message, 'err', 7000); }
 }
 
-function abrirInformeDDA(acto, p) {
-  const dd = p.dd || {};
+async function abrirModalCapturas(p) {
+  const fuentes = ['JUDICATURA','FISCALIA','SRI','OFAC','ONU','INTERPOL','SENTENCIADOS','PEP'];
+  const evid = await cargarEvidenciasPersona(p.id);
   modal({
-    titulo: `Reporte DDA · ${esc(p.nombre)}`,
-    cuerpo: `
-      <div class="sub">NOTARIA 81 · Operador: ${esc(dd.operador || 'PAULA MATA CANEPA')} · Lugar: ${esc(dd.lugar || 'Guayas')} · Fecha: ${esc(dd.fecha || '')}</div>
-      <div class="row">${semHtml(p.riesgo?.nivel, p.riesgo?.puntaje)} <span><b>Trámite:</b> ${esc(acto.numero)} · <b>Avalúo:</b> ${usd(acto.cuantia)}</span></div>
-      <table class="tbl">
-        <tr><th>1. Usuario</th><td>${esc(p.nombre)} · ID: ${esc(p.identificacion || 'S/ID')}</td></tr>
-        <tr><th>2. Listas restrictivas</th><td>ONU: ${esc(dd.listas?.ONU || '-')} · OFAC: ${esc(dd.listas?.OFAC || '-')} · INTERPOL: ${esc(dd.listas?.INTERPOL || '-')} · Sentenciados: ${esc(dd.listas?.SENTENCIADOS || '-')} · Fantasmas: ${esc(dd.listas?.EMPRESAS_FANTASMAS || '-')} · PEP: ${esc(dd.listas?.PEP || '-')}</td></tr>
-        <tr><th>3. Fiscalía (SIAF)</th><td>${esc(dd.fiscalia || '-')}</td></tr>
-        <tr><th>4. Judicatura (e-SATJE)</th><td>${esc(dd.judicatura || '-')}</td></tr>
-        <tr><th>5. Sentencias</th><td>${esc(dd.sentencias || '-')}</td></tr>
-        <tr><th>6. JNDA</th><td>${esc(dd.jnda || '-')}</td></tr>
-        <tr><th>7. SRI</th><td>${esc(dd.sri || '-')}</td></tr>
-        <tr><th>8. Justificación</th><td>${esc(dd.justificacion || '-')}</td></tr>
-      </table>`,
-    pie: `<button class="btn g" id="btnExcelDDA">Descargar Excel DDA</button><button class="btn" id="btnPrintDDA">Imprimir / PDF</button>`,
+    titulo: `Capturas reales · ${esc(p.nombre)}`,
+    cuerpo: `<div class="sub">Nota: por seguridad del navegador y autenticación oficial, las capturas de SRI, Fiscalía, Judicatura, OFAC, ONU o INTERPOL se adjuntan manualmente aquí y se incluyen en el PDF.</div>
+      <div class="grid g2">${fuentes.map((f) => `
+        <div class="card cp col">
+          <b>${f}</b>
+          <div class="sub">${evid[f]?.nombre ? `Guardado: ${esc(evid[f].nombre)}` : 'Sin captura adjunta'}</div>
+          <button type="button" class="btn g sm" data-cap="${f}">Adjuntar captura (PNG/JPG/PDF)</button>
+        </div>`).join('')}</div>`,
     onOpen: (ov) => {
-      $('#btnExcelDDA', ov).addEventListener('click', () => LOCAL.exportarExcelDDAmpliada ? null : null);
-      $('#btnExcelDDA', ov).addEventListener('click', () => {
-        const w = window.open('', '_blank');
-        if (w) { w.document.write(`<pre>${esc(JSON.stringify({ acto, persona: p }, null, 2))}</pre>`); w.document.close(); }
-      });
-      $('#btnPrintDDA', ov).addEventListener('click', () => window.print());
+      $$('[data-cap]', ov).forEach((b) => b.addEventListener('click', async () => {
+        const [file] = await pedirArchivo({ accept: 'image/*,.pdf' }); if (!file) return;
+        const dataUrl = await leerDataUrl(file);
+        await IDB.put('kv', `evid:${p.id}:${b.dataset.cap}`, { nombre: file.name, dataUrl, fecha: new Date().toISOString() });
+        toast(`Captura ${b.dataset.cap} guardada.`, 'ok');
+        ov.remove(); abrirModalCapturas(p);
+      }));
     }
   });
 }
 
 function abrirModalSislafPEP(acto, p) {
   const pep = p.pep || {};
+  const cony = p.conyuge || {};
   modal({
-    titulo: `Datos SISLAF (PEP) · ${esc(p.nombre)}`,
-    cuerpo: `<div class="fg"><label class="f">Cargo PEP<input id="sC" value="${esc(pep.cargo || '')}"></label><label class="f">Institución<input id="sI" value="${esc(pep.institucion || '')}"></label><label class="f">Origen de fondos<input id="sF" value="${esc(p.origenFondos || '')}"></label></div>`,
+    titulo: `Formulario PEP / SISLAF · ${esc(p.nombre)}`,
+    cuerpo: `
+      <div class="fg">
+        <label class="f">Estado civil
+          <select id="sEc">
+            ${['SOLTERO','CASADO','DIVORCIADO','VIUDO','UNION_DE_HECHO'].map(ec => `<option value="${ec}" ${(p.estadoCivil||'SOLTERO')===ec?'selected':''}>${ec.replace(/_/g,' ')}</option>`).join('')}
+          </select>
+        </label>
+        <label class="f">Es PEP
+          <select id="sEsPep">
+            <option value="1" ${p.esPep?'selected':''}>SÍ (PEP)</option>
+            <option value="0" ${!p.esPep?'selected':''}>NO</option>
+          </select>
+        </label>
+        <label class="f">Cargo PEP<input id="sC" value="${esc(pep.cargo || '')}"></label>
+        <label class="f">Institución<input id="sI" value="${esc(pep.institucion || '')}"></label>
+        <label class="f">Origen de fondos<input id="sF" value="${esc(p.origenFondos || '')}"></label>
+        <label class="f">Período / Relación<input id="sR" value="${esc(pep.relacion || '')}"></label>
+      </div>
+      <div id="boxConyuge" class="card cp col ${p.estadoCivil==='CASADO'?'':'hidden'}" style="margin-top:10px">
+        <b>Datos del cónyuge (obligatorio si es casado)</b>
+        <div class="fg">
+          <label class="f">Nombres y apellidos cónyuge<input id="cNom" value="${esc(cony.nombre || '')}"></label>
+          <label class="f">Cédula / ID cónyuge<input id="cId" value="${esc(cony.identificacion || '')}"></label>
+          <label class="f">Ocupación / Cargo cónyuge<input id="cCargo" value="${esc(cony.cargo || '')}"></label>
+        </div>
+      </div>`,
     pie: `<button class="btn g" id="sSave">Guardar</button><button class="btn" id="sDl">Descargar JSON SISLAF</button>`,
     onOpen: (ov, cerrar) => {
+      const selEc = $('#sEc', ov), boxC = $('#boxConyuge', ov);
+      selEc.addEventListener('change', () => boxC.classList.toggle('hidden', selEc.value !== 'CASADO'));
       $('#sSave', ov).addEventListener('click', async () => {
-        await api(`/api/personas/${encodeURIComponent(p.id)}`, { method: 'PATCH', body: { esPep: true, origenFondos: $('#sF', ov).value, pep: { cargo: $('#sC', ov).value, institucion: $('#sI', ov).value } } });
-        toast('Datos PEP guardados.', 'ok'); cerrar(); render();
+        await api(`/api/personas/${encodeURIComponent(p.id)}`, {
+          method: 'PATCH',
+          body: {
+            esPep: $('#sEsPep', ov).value === '1',
+            estadoCivil: selEc.value,
+            conyuge: { nombre: $('#cNom', ov).value, identificacion: $('#cId', ov).value, cargo: $('#cCargo', ov).value },
+            origenFondos: $('#sF', ov).value,
+            pep: { cargo: $('#sC', ov).value, institucion: $('#sI', ov).value, relacion: $('#sR', ov).value }
+          }
+        });
+        toast('Datos PEP y estado civil guardados.', 'ok'); cerrar(); render();
       });
       $('#sDl', ov).addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify({ sistema: 'SISLAF_PEP', tramite: acto.numero, nombre: p.nombre, id: p.identificacion, cargo: $('#sC', ov).value, institucion: $('#sI', ov).value, origenFondos: $('#sF', ov).value }, null, 2)], { type: 'application/json' });
+        const payload = { sistema: 'SISLAF_PEP', tramite: acto.numero, nombre: p.nombre, id: p.identificacion, estadoCivil: selEc.value, conyuge: { nombre: $('#cNom', ov).value, identificacion: $('#cId', ov).value, cargo: $('#cCargo', ov).value }, cargo: $('#sC', ov).value, institucion: $('#sI', ov).value, origenFondos: $('#sF', ov).value };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `SISLAF_PEP_${p.id}.json`; a.click();
       });
     }
@@ -578,16 +729,14 @@ async function vistaDD(v) {
   const u = Number(S.config?.config?.umbral ?? 10000);
   const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
 
-  // Paso 1: Elegir año (todos los años, no solo 2025)
   if (S.ddPaso === 'anios') {
     v.innerHTML = `<div class="card cp col"><h3>Debida Diligencia · Selecciona el año</h3><div class="grid g4">${anios.map((y) => `<button class="bkc" data-dd-anio="${y}"><span class="num" style="font-size:22px;font-weight:800">${y}</span><span class="x">Ver libros</span></button>`).join('')}</div></div>`;
     $$('[data-dd-anio]', v).forEach((b) => b.addEventListener('click', () => { S.ddAnio = b.dataset.ddAnio; S.ddPaso = 'libros'; render(); }));
     return;
   }
 
-  // Paso 2: Solo la lista de libros del año seleccionado
   if (S.ddPaso === 'libros') {
-    v.innerHTML = `<div class="row"><button class="back" id="ddBackA">← Años</button></div><div class="card cp col"><h3>Libros · ${S.ddAnio}</h3><div class="grid g3">${LIBS.map((l) => `<button class="bkc" data-dd-lib="${l}"><span class="n">${LIB[l]}</span><span class="x">Abrir libro</span></button>`).join('')}</div></div>`;
+    v.innerHTML = `<div class="row"><button class="back" id="ddBackA">← Años</button></div><div class="card cp col"><h3>Libros · ${esc(S.ddAnio)}</h3><div class="grid g3">${LIBS.map((l) => `<button class="bkc" data-dd-lib="${l}"><span class="n">${LIB[l]}</span><span class="x">Abrir libro</span></button>`).join('')}</div></div>`;
     $('#ddBackA', v).addEventListener('click', () => { S.ddPaso = 'anios'; render(); });
     $$('[data-dd-lib]', v).forEach((b) => b.addEventListener('click', () => {
       S.ddLibro = b.dataset.ddLib;
@@ -598,10 +747,9 @@ async function vistaDD(v) {
     return;
   }
 
-  // Paso 3 (solo Protocolos y Diligencias): Avalúos >= $10.000 o < $10.000
   if (S.ddPaso === 'tramos') {
-    v.innerHTML = `<div class="row"><button class="back" id="ddBackL">← Libros (${S.ddAnio})</button></div>
-      <div class="card cp col"><h3>${LIB[S.ddLibro]} · ${S.ddAnio} · Elige tramo de avalúo</h3>
+    v.innerHTML = `<div class="row"><button class="back" id="ddBackL">← Libros (${esc(S.ddAnio)})</button></div>
+      <div class="card cp col"><h3>${LIB[S.ddLibro]} · ${esc(S.ddAnio)} · Elige tramo de avalúo</h3>
       <div class="grid g2">
         <button class="bkc" data-tramo="ALTO"><span class="n">Avalúos mayores o iguales a ${usd(u)}</span><span class="x">DD obligatoria / ampliada</span></button>
         <button class="bkc" data-tramo="BAJO"><span class="n">Avalúos menores a ${usd(u)}</span><span class="x">DD simplificada / preventiva</span></button>
@@ -611,67 +759,62 @@ async function vistaDD(v) {
     return;
   }
 
-  // Paso 4: Lista de trámites (N° de trámite arriba, avalúo abajo)
   if (S.ddPaso === 'lista') {
-    const res = await api(`/api/actos?anio=${S.ddAnio}&libro=${S.ddLibro}`);
+    const res = await api(`/api/actos?anio=${encodeURIComponent(S.ddAnio)}&libro=${encodeURIComponent(S.ddLibro)}`);
     const actos = (res.actos || []).filter((a) => S.ddTramo === 'ALTO' ? a.cuantia >= u : S.ddTramo === 'BAJO' ? a.cuantia < u : true);
+    const detalles = await Promise.all(actos.map((a) => api(`/api/actos/${encodeURIComponent(a.id)}`)));
     const volverA = (S.ddLibro === 'PRO' || S.ddLibro === 'DIL') ? 'tramos' : 'libros';
     v.innerHTML = `<div class="row"><button class="back" id="ddBackT">← Volver</button></div>
-      <div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${S.ddAnio} (${actos.length})</h3></div>
-      <div class="list">${actos.map((a) => `<div class="it" data-tr="${esc(a.id)}"><div class="sp"><div class="tnum">${esc(a.numero)}</div><div class="sub">Avalúo: <b>${usd(a.cuantia)}</b> · ${esc(a.mes)}</div></div><span class="badge">${(a.intervinientes || []).length} interv.</span></div>`).join('') || '<div class="empty">Sin trámites en este tramo</div>'}</div></div>`;
+      <div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${esc(S.ddAnio)} (${actos.length})</h3></div>
+      <div class="list">${actos.map((a, i) => {
+        const ps = detalles[i]?.personas || [];
+        const completo = ps.length > 0 && ps.every((p) => !!p.dd);
+        return `<div class="it ${completo ? 'ok-full' : ''}" data-tr="${esc(a.id)}" style="${completo ? 'background:var(--verS)' : ''}">
+          <div class="sp"><div class="tnum">${esc(a.numero)}</div><div class="sub">Avalúo: <b>${usd(a.cuantia)}</b> · ${esc(a.mes)}</div></div>
+          ${completo ? '<span class="badge b-ver">DD Completa</span>' : `<span class="badge">${ps.filter(p=>p.dd).length}/${ps.length} DD</span>`}
+          ${completo ? `<button type="button" class="btn sm" data-unif="${esc(a.id)}">Descargar DD Unificada PDF</button>` : ''}
+        </div>`;
+      }).join('') || '<div class="empty">Sin trámites en este tramo</div>'}</div></div>`;
     $('#ddBackT', v).addEventListener('click', () => { S.ddPaso = volverA; render(); });
+    $$('[data-unif]', v).forEach((b) => b.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const det = await api(`/api/actos/${encodeURIComponent(b.dataset.unif)}`);
+      const evidMap = {};
+      for (const p of (det.personas || [])) evidMap[p.id] = await cargarEvidenciasPersona(p.id);
+      descargarPdfUnificadoTramite(det.acto, det.personas || [], evidMap);
+    }));
     $$('[data-tr]', v).forEach((el) => el.addEventListener('click', () => { S.ddActoId = el.dataset.tr; S.ddPaso = 'tramite'; render(); }));
     return;
   }
 
-  // Paso 5: Intervinientes + DDA ampliada + Excel DDA + PEP/SISLAF
   const det = await api(`/api/actos/${encodeURIComponent(S.ddActoId)}`), acto = det.acto, personas = det.personas || [];
-  v.innerHTML = `<div class="row"><button class="back" id="ddBackLi">← Volver a trámites</button></div>
-    <div class="card cp"><div class="tnum" style="font-size:18px">${esc(acto.numero)}</div><div class="sub">Avalúo: <b>${usd(acto.cuantia)}</b></div></div>
+  const todoListo = personas.length > 0 && personas.every((p) => !!p.dd);
+  v.innerHTML = `<div class="row"><button class="back" id="ddBackLi">← Volver a trámites</button><div class="sp"></div>${todoListo ? `<button class="btn sm" id="btnUnifTop">Descargar DD Unificada PDF</button>` : ''}</div>
+    <div class="card cp ${todoListo ? 'ok-full' : ''}"><div class="tnum" style="font-size:18px">${esc(acto.numero)}</div><div class="sub">Avalúo: <b>${usd(acto.cuantia)}</b> · ${todoListo ? 'DD completa en todos los intervinientes' : 'Pendiente de completar DD'}</div></div>
     <div class="card"><div class="ch"><h3>Intervinientes</h3></div><div class="list">${personas.map((p) => `
       <div class="it" style="flex-wrap:wrap">
-        <div class="sp"><b>${esc(p.nombre)}</b><div class="meta">ID: ${esc(p.identificacion || 'S/ID')}</div></div>
+        <div class="sp"><b>${esc(p.nombre)}</b><div class="meta">ID: ${esc(p.identificacion || 'S/ID')} · ${esc(p.estadoCivil || 'Sin estado civil')}</div></div>
         ${semHtml(p.riesgo?.nivel, p.riesgo?.puntaje)}
         <div class="row">
           <button class="btn sm" data-run="${esc(p.id)}">Hacer DD</button>
-          <button class="btn g sm" data-xls="${esc(p.id)}">Excel DDA</button>
-          <button class="btn g sm" data-rep="${esc(p.id)}">Ver / PDF</button>
-          <button class="btn g sm" data-pep="${esc(p.id)}">${p.esPep ? 'Datos SISLAF' : 'PEP / SISLAF'}</button>
+          <button class="btn g sm" data-cap="${esc(p.id)}">Capturas</button>
+          <button class="btn g sm" data-pep="${esc(p.id)}">${p.esPep ? 'Datos SISLAF' : 'PEP / Estado civil'}</button>
         </div>
       </div>`).join('')}</div></div>`;
   $('#ddBackLi', v).addEventListener('click', () => { S.ddPaso = 'lista'; render(); });
-  $$('[data-run]', v).forEach((b) => b.addEventListener('click', async () => { await api(`/api/personas/${encodeURIComponent(b.dataset.run)}/investigar`, { method: 'POST' }); toast('DDA completada y riesgo actualizado.', 'ok'); render(); }));
-  $$('[data-xls]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.xls); if (p) { if (!p.dd) ejecutarDDAmpliada(p.id); exportarExcelDDA(acto, p); } }));
-  $$('[data-rep]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.rep); if (p) { if (!p.dd) ejecutarDDAmpliada(p.id); abrirInformeDDA(acto, p); } }));
+  $('#btnUnifTop', v)?.addEventListener('click', async () => {
+    const evidMap = {};
+    for (const p of personas) evidMap[p.id] = await cargarEvidenciasPersona(p.id);
+    descargarPdfUnificadoTramite(acto, personas, evidMap);
+  });
+  $$('[data-run]', v).forEach((b) => b.addEventListener('click', async () => {
+    const res = await api(`/api/personas/${encodeURIComponent(b.dataset.run)}/investigar`, { method: 'POST' });
+    const evid = await cargarEvidenciasPersona(res.persona.id);
+    descargarPdfDDA(acto, res.persona, evid);
+    render();
+  }));
+  $$('[data-cap]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.cap); if (p) abrirModalCapturas(p); }));
   $$('[data-pep]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.pep); if (p) abrirModalSislafPEP(acto, p); }));
-}
-
-function exportarExcelDDA(acto, p) {
-  const dd = p.dd || {};
-  const filas = [
-    { Seccion: 'ENCABEZADO', Campo: 'Notaría', Valor: 'NOTARIA 81' },
-    { Seccion: 'ENCABEZADO', Campo: 'Operador / OC', Valor: dd.operador || 'PAULA MATA CANEPA' },
-    { Seccion: 'ENCABEZADO', Campo: 'Lugar', Valor: dd.lugar || 'Guayas' },
-    { Seccion: 'ENCABEZADO', Campo: 'Fecha', Valor: dd.fecha || '' },
-    { Seccion: 'TRÁMITE', Campo: 'N° Trámite', Valor: acto.numero },
-    { Seccion: 'TRÁMITE', Campo: 'Avalúo', Valor: acto.cuantia },
-    { Seccion: '1. USUARIO', Campo: 'Nombre', Valor: p.nombre },
-    { Seccion: '1. USUARIO', Campo: 'Identificación', Valor: p.identificacion || 'S/ID' },
-    { Seccion: '2. LISTAS', Campo: 'ONU / OFAC / INTERPOL', Valor: `${dd.listas?.ONU || '-'} / ${dd.listas?.OFAC || '-'} / ${dd.listas?.INTERPOL || '-'}` },
-    { Seccion: '2. LISTAS', Campo: 'Sentenciados / Fantasmas / PEP', Valor: `${dd.listas?.SENTENCIADOS || '-'} / ${dd.listas?.EMPRESAS_FANTASMAS || '-'} / ${dd.listas?.PEP || '-'}` },
-    { Seccion: '3. FISCALÍA', Campo: 'SIAF', Valor: dd.fiscalia || '-' },
-    { Seccion: '4. JUDICATURA', Campo: 'e-SATJE', Valor: dd.judicatura || '-' },
-    { Seccion: '5. SENTENCIAS', Campo: 'Estado', Valor: dd.sentencias || '-' },
-    { Seccion: '6. JNDA', Campo: 'Títulos', Valor: dd.jnda || '-' },
-    { Seccion: '7. SRI', Campo: 'Consulta', Valor: dd.sri || '-' },
-    { Seccion: '8. RIESGO', Campo: 'Nivel / Puntaje', Valor: `${p.riesgo?.nivel || 'SIN_DD'} (${p.riesgo?.puntaje ?? 0}/100)` },
-    { Seccion: '8. RIESGO', Campo: 'Justificación', Valor: dd.justificacion || '' }
-  ];
-  const wb = XLSX.utils.book_new();
-  const ws = XLSX.utils.json_to_sheet(filas);
-  ws['!cols'] = [{ wch: 16 }, { wch: 28 }, { wch: 70 }];
-  XLSX.utils.book_append_sheet(wb, ws, 'DDA_REPORTE');
-  XLSX.writeFile(wb, `DDA_${p.identificacion || p.id}_${acto.numero}.xlsx`);
 }
 
 document.addEventListener('click', (e) => { if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload()); });
