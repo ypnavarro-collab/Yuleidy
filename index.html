@@ -652,6 +652,155 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
   return { totalActos: actos.length, totalPersonas: evalPersonas, filas };
 }
 
+
+function parsearRiaTexto(txt, nombre = 'RIA_2025') {
+  const lineas = String(txt || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const zonas = {};
+  let totalReg = 0;
+  for (const ln of lineas) {
+    const mCanton = ln.match(/\b(GUAYAQUIL|SAMBORONDON|DAULE|DURAN|QUITO|CUENCA|MANTA|MACHALA|AMBATO|LOJA|SANTO DOMINGO|PORTOVIEJO|ESMERALDAS|TULCAN|HUAQUILLAS|EXTRANJERO|INTERNACIONAL|OFFSHORE)\b/i);
+    if (mCanton) {
+      const z = mCanton[1].toUpperCase();
+      zonas[z] = (zonas[z] || 0) + 1;
+      totalReg++;
+    } else if (/[;,|\t]/.test(ln)) {
+      const cols = ln.split(/[;,|\t]/).map((c) => c.trim()).filter(Boolean);
+      const z = (cols.find((c) => /(CANTON|PROVINCIA|PAIS|ZONA|CIUDAD|UBICACION|LUGAR|JURISDICCION)/i.test(c) === false && /[A-Za-zÁÉÍÓÚÑ]{3,}/.test(c) && !/^(TRAMITE|ACTO|NUMERO|FECHA|VALOR|CUANTIA)$/i.test(norm(c))) || '').toUpperCase();
+      if (z) { zonas[z] = (zonas[z] || 0) + 1; totalReg++; }
+    }
+  }
+  const topZonas = Object.entries(zonas).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const sensibles = Object.entries(zonas).filter(([k]) => /(HUAQUILLAS|TULCAN|ESMERALDAS|EXTRANJERO|INTERNACIONAL|OFFSHORE|FRONTERA|PARAISO)/i.test(k)).reduce((s, [, n]) => s + n, 0);
+  return { nombre, totalReg, zonas, topZonas, sensibles };
+}
+
+function calcularMatrizMacro2025(op = {}) {
+  const anio = String(op.anio || '2025');
+  const umbral = Number(DB.config?.umbral ?? 10000);
+  const pesos = DB.config?.matriz?.pesos || { cliente: 35, acto: 30, canal: 15, geografia: 20 };
+  const efectGlobal = Math.max(0, Math.min(100, Number(op.efectividadGlobal ?? 82)));
+  const canalProxy = op.canalProxy || {
+    urgentesPct: Number(op.urgentesPct ?? 12),
+    tercerosPct: Number(op.tercerosPct ?? 18),
+    efectivoPct: Number(op.efectivoPct ?? 10),
+    nota: 'Proxy macro oficial: proporción de trámites urgentes/terceros/medios menos trazables'
+  };
+
+  const actosAnio = Object.values(DB.actos || {}).filter((a) => String(a.anio) === anio);
+  const totalActos = actosAnio.length;
+  const personasIds = new Set();
+  let actosUmbral = 0, sumaCuantia = 0, actosSensibles = 0;
+  actosAnio.forEach((a) => {
+    const c = Number(a.cuantia || 0);
+    sumaCuantia += c;
+    if (c >= umbral) actosUmbral++;
+    if (/COMPRAVENTA|DONACION|HIPOTECA|CESION|FIDEICOMISO|PODER|MANDATO/i.test(String(a.tipo || ''))) actosSensibles++;
+    (a.intervinientes || []).forEach((i) => { if (i.personaId) personasIds.add(i.personaId); });
+  });
+
+  const personasAnio = [...personasIds].map((id) => DB.personas?.[id]).filter(Boolean);
+  const totalPersonas = personasAnio.length;
+  const conDD = personasAnio.filter((p) => !!p.dd).length;
+  const pepCount = personasAnio.filter((p) => !!p.esPep).length;
+  const matchesCount = personasAnio.filter((p) => evaluarListasPersona(p).length > 0).length;
+
+  // Factor 1: Cliente (Índices + DD)
+  const ratioPep = totalPersonas ? pepCount / totalPersonas : 0;
+  const ratioMatch = totalPersonas ? matchesCount / totalPersonas : 0;
+  const ratioSinDD = totalPersonas ? (totalPersonas - conDD) / totalPersonas : 1;
+  const f1Score = Math.min(100, Math.round(20 + ratioPep * 180 + ratioMatch * 240 + ratioSinDD * 25));
+  const p1 = Math.max(1, Math.min(5, Math.round(f1Score / 20) || 2));
+  const i1 = matchesCount > 0 ? 5 : pepCount > 0 ? 4 : 3;
+
+  // Factor 2: Producto o servicio (Índices: cuantías y actos)
+  const ratioUmbral = totalActos ? actosUmbral / totalActos : 0;
+  const ratioSens = totalActos ? actosSensibles / totalActos : 0;
+  const f2Score = Math.min(100, Math.round(18 + ratioUmbral * 190 + ratioSens * 90));
+  const p2 = Math.max(1, Math.min(5, Math.round(f2Score / 20) || 2));
+  const i2 = ratioUmbral >= 0.25 ? 4 : 3;
+
+  // Factor 3: Canal de distribución (Proxy macro oficial)
+  const canalInd = ((canalProxy.urgentesPct || 0) + (canalProxy.tercerosPct || 0) + (canalProxy.efectivoPct || 0)) / 100;
+  const f3Score = Math.min(100, Math.round(15 + canalInd * 120));
+  const p3 = Math.max(1, Math.min(5, Math.round(f3Score / 20) || 2));
+  const i3 = canalInd >= 0.45 ? 4 : 3;
+
+  // Factor 4: Zona geográfica (Reporte RIA)
+  const ria = DB.riaAnual?.[anio] || null;
+  const riaTotal = ria?.totalReg || 0;
+  const riaSens = ria?.sensibles || 0;
+  const ratioGeo = riaTotal ? riaSens / riaTotal : 0;
+  const f4Score = riaTotal ? Math.min(100, Math.round(15 + ratioGeo * 220 + (ria.topZonas?.length ? 8 : 0))) : 25;
+  const p4 = Math.max(1, Math.min(5, Math.round(f4Score / 20) || 2));
+  const i4 = ratioGeo >= 0.15 ? 4 : 3;
+
+  const filas = [
+    { factor: 'Cliente', fuente: 'Índices + DD', cobertura: `${conDD}/${totalPersonas} DD · ${pepCount} PEP · ${matchesCount} listas`, score: f1Score, peso: pesos.cliente ?? 35 },
+    { factor: 'Producto o servicio', fuente: 'Índices (cuantías/actos)', cobertura: `${actosUmbral}/${totalActos} ≥ ${umbral} · ${actosSensibles} sensibles`, score: f2Score, peso: pesos.acto ?? 30 },
+    { factor: 'Canal de distribución', fuente: 'Proxy macro oficial', cobertura: `Urg ${canalProxy.urgentesPct}% · Terc ${canalProxy.tercerosPct}% · Efec ${canalProxy.efectivoPct}%`, score: f3Score, peso: pesos.canal ?? 15 },
+    { factor: 'Zona geográfica', fuente: riaTotal ? `RIA (${ria.nombre})` : 'Sin RIA cargado', cobertura: riaTotal ? `${riaTotal} reg · ${riaSens} sensibles` : 'Pendiente subir RIA 2025', score: f4Score, peso: pesos.geografia ?? 20 }
+  ].map((x, idx) => {
+    const prob = [p1, p2, p3, p4][idx];
+    const imp = [i1, i2, i3, i4][idx];
+    const inherente = prob * imp;
+    const residual = Number((inherente * (1 - efectGlobal / 100)).toFixed(2));
+    return {
+      id: `MACRO-${anio}-${idx + 1}`,
+      fecha: new Date().toISOString().slice(0, 10),
+      factor: x.factor,
+      origen: x.fuente,
+      riesgo: `${x.factor} (${x.cobertura}) · Score ${x.score}/100`,
+      control: `Efectividad macro ${efectGlobal}%`,
+      responsable: DB.config?.notaria?.oficial || 'PAULA MATA CANEPA',
+      periodicidad: 'Anual (Macro)',
+      probabilidad: prob,
+      impacto: imp,
+      inherente,
+      efectividad: efectGlobal,
+      residual,
+      peso: x.peso,
+      score: x.score
+    };
+  });
+
+  const puntajeGlobal = Math.round(
+    (f1Score * (pesos.cliente ?? 35) + f2Score * (pesos.acto ?? 30) + f3Score * (pesos.canal ?? 15) + f4Score * (pesos.geografia ?? 20)) / 100
+  );
+  const umbrales = DB.config?.matriz?.umbrales || { verdeMax: 34, naranjaMax: 64 };
+  const nivelGlobal = puntajeGlobal <= umbrales.verdeMax ? 'VERDE' : puntajeGlobal <= umbrales.naranjaMax ? 'NARANJA' : 'ROJO';
+
+  return {
+    anio, totalActos, totalPersonas, conDD, pepCount, matchesCount, actosUmbral, sumaCuantia,
+    efectividadGlobal: efectGlobal, canalProxy, ria, puntajeGlobal, nivelGlobal, filas
+  };
+}
+
+  ['GET', /^\/api\/ria\/([^/]+)$/, (b, u, [anio]) => ({ ria: DB.riaAnual?.[anio] || null })],
+  ['POST', /^\/api\/ria\/([^/]+)$/, async (b, u, [anio]) => {
+    DB.riaAnual = DB.riaAnual || {};
+    const parsed = parsearRiaTexto(b.texto || '', b.nombre || `RIA_${anio}`);
+    DB.riaAnual[anio] = { ...parsed, fechaCarga: ahora(), hashSha256: await sha256Hex((b.texto || '').slice(0, 5000) + parsed.totalReg) };
+    await registrarBitacora('RIA_CARGADO', `${anio} · ${parsed.nombre} · ${parsed.totalReg} reg`);
+    return { ria: DB.riaAnual[anio] };
+  }],
+  ['POST', /^\/api\/matriz\/macro-2025$/, async (b) => {
+    const anio = String(b?.anio || '2025');
+    const r = calcularMatrizMacro2025({ ...b, anio });
+    DB.matricesAnuales = DB.matricesAnuales || {};
+    DB.matricesAnuales[anio] = {
+      modo: 'vigente',
+      anio,
+      macro: true,
+      puntajeGlobal: r.puntajeGlobal,
+      nivelGlobal: r.nivelGlobal,
+      efectividadGlobal: r.efectividadGlobal,
+      canalProxy: r.canalProxy,
+      filas: r.filas,
+      calculadoEn: ahora()
+    };
+    await registrarBitacora('MATRIZ_MACRO_2025', `${anio} · ${r.nivelGlobal} (${r.puntajeGlobal}/100) · ${r.totalActos} actos`);
+    return r;
+  }],
 const R = [
   ['GET', /^\/api\/integral$/, () => ({
     supervisiones: DB.supervisiones || [],
@@ -1492,6 +1641,25 @@ async function vistaMatriz(v) {
 
   v.innerHTML = `
     <div class="card cp col">
+      <div class="card cp col" style="background:var(--sf2);border-color:var(--line2)">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h3 style="margin:0">Motor Macro 2025 (Sin carga manual por cliente)</h3>
+            <div class="sub">F1 Cliente (Índices + DD) · F2 Producto/Acto (Índices) · F3 Canal (Proxy oficial) · F4 Geografía (Reporte RIA)</div>
+          </div>
+          <div class="row">
+            <button class="btn g sm" id="btnSubRia">Subir Reporte RIA 2025</button>
+            <button class="btn sm" id="btnCalcMacro2025">Generar Matriz Macro 2025</button>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="f">Canal: Urgentes (%)<input id="mUrg" type="number" min="0" max="100" value="${esc(actual.canalProxy?.urgentesPct ?? 12)}"></label>
+          <label class="f">Canal: Terceros (%)<input id="mTer" type="number" min="0" max="100" value="${esc(actual.canalProxy?.tercerosPct ?? 18)}"></label>
+          <label class="f">Canal: Efectivo/No trazable (%)<input id="mEfe" type="number" min="0" max="100" value="${esc(actual.canalProxy?.efectivoPct ?? 10)}"></label>
+          <label class="f">Efectividad global (%)<input id="mEfG" type="number" min="0" max="100" value="${esc(actual.efectividadGlobal ?? 82)}"></label>
+        </div>
+        <div class="sub" id="riaEstado">Cargando estado RIA…</div>
+      </div>
       <div class="row" style="justify-content:space-between">
         <div>
           <h3 style="margin:0">Matriz de Riesgo por Año</h3>
@@ -1536,6 +1704,49 @@ async function vistaMatriz(v) {
     </div>`;
 
   $('#selMatAnio', v).addEventListener('change', (e) => { S.matrizAnio = e.target.value; render(); });
+  api('/api/ria/2025').then((r) => {
+    const el = $('#riaEstado', v);
+    if (!el) return;
+    el.innerHTML = r.ria
+      ? `RIA 2025 activo: <b>${esc(r.ria.nombre)}</b> · ${r.ria.totalReg} registros · ${r.ria.sensibles} zonas sensibles · Top: ${r.ria.topZonas.slice(0,3).map(([z,n])=>`${z} (${n})`).join(', ') || '-'}`
+      : 'RIA 2025: <b>no cargado</b> (puedes subirlo o generar el macro con base en Índices + DD + proxy de canal).';
+  });
+  $('#btnSubRia', v)?.addEventListener('click', async () => {
+    const [f] = await pedirArchivo({ accept: '.csv,.txt,.xlsx,.xls' }); if (!f) return;
+    const t = toast('Procesando Reporte RIA…', '', 0);
+    try {
+      let texto = '';
+      if (/\.(xlsx|xls)$/i.test(f.name) && window.XLSX) {
+        const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        texto = XLSX.utils.sheet_to_csv(ws);
+      } else {
+        texto = await f.text();
+      }
+      const r = await api('/api/ria/2025', { body: { nombre: f.name, texto } });
+      t.remove();
+      toast(`RIA 2025 cargado: ${r.ria.totalReg} registros.`, 'ok');
+      render();
+    } catch (e) { t.remove(); toast(e.message, 'err'); }
+  });
+  $('#btnCalcMacro2025', v)?.addEventListener('click', async () => {
+    const t = toast('Calculando Matriz Macro 2025…', '', 0);
+    try {
+      const r = await api('/api/matriz/macro-2025', {
+        body: {
+          anio: '2025',
+          urgentesPct: Number($('#mUrg', v)?.value ?? 12),
+          tercerosPct: Number($('#mTer', v)?.value ?? 18),
+          efectivoPct: Number($('#mEfe', v)?.value ?? 10),
+          efectividadGlobal: Number($('#mEfG', v)?.value ?? 82)
+        }
+      });
+      t.remove();
+      S.matrizAnio = '2025';
+      toast(`Macro 2025 listo: ${r.nivelGlobal} (${r.puntajeGlobal}/100) · ${r.totalActos} trámites.`, 'ok');
+      render();
+    } catch (e) { t.remove(); toast(e.message, 'err'); }
+  });
   $('#btnSubHist', v)?.addEventListener('click', async () => {
     const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.csv' }); if (!f) return;
     const base64 = await leerB64(f);
