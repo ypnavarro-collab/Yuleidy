@@ -268,7 +268,12 @@ const bdVacia = () => ({
   manuales: [], // { id, version, titulo, fechaAprobacion, estado, hashSha256, archivoNombre, lecturas: [] }
   capacitaciones: [], // { id, colaborador, cargo, tema, entidad, horas, fecha, vence, certificadoNombre }
   bitacora: [], // { id, fecha, operador, accion, detalle, hashPrevio, hash }
-  matricesAnuales: {} // { '2025': { modo: 'historico', archivoNombre, fechaSubida, hashSha256 }, '2026': { modo: 'vigente', filas: [] } }
+  matricesAnuales: {}, // { '2025': { modo: 'historico', archivoNombre, fechaSubida, hashSha256 }, '2026': { modo: 'vigente', filas: [] } }
+  empleados: [], // Art. 21-22 Conozca a su empleado
+  proveedores: [], // Art. 23-24 Conozca a su proveedor
+  reportesUafe: [], // Art. 27 RESU, NO RESU, ROS, NO ROS, RIA (custodia 10 años)
+  iaoc: [], // Art. 31.7.3 Informe Anual del Oficial de Cumplimiento
+  expansionesGeo: [] // Art. 9.1 Informe de Expansión Geográfica
 });
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
@@ -501,7 +506,11 @@ const R = [
     const p = DB.personas[id]; if (!p) error('Persona no encontrada');
     if (b.esPep !== undefined) p.esPep = !!b.esPep;
     if (b.origenFondos !== undefined) p.origenFondos = b.origenFondos;
-    if (b.pep) p.pep = { ...p.pep, ...b.pep }; if (b.estadoCivil !== undefined) p.estadoCivil = b.estadoCivil; if (b.conyuge) p.conyuge = { ...(p.conyuge || {}), ...b.conyuge };
+    if (b.pep) p.pep = { ...p.pep, ...b.pep };
+    if (b.estadoCivil !== undefined) p.estadoCivil = b.estadoCivil;
+    if (b.conyuge) p.conyuge = { ...(p.conyuge || {}), ...b.conyuge };
+    if (b.beneficiarioFinal) p.beneficiarioFinal = { ...(p.beneficiarioFinal || {}), ...b.beneficiarioFinal };
+    if (b.ddReforzada) p.ddReforzada = { ...(p.ddReforzada || {}), ...b.ddReforzada };
     if (p.dd) ejecutarDDAmpliada(p.id);
     marcarCambio(); return { persona: p };
   }],
@@ -627,6 +636,47 @@ const R = [
     DB.matricesAnuales[anio] = cur;
     await registrarBitacora('MATRIZ_FILA_AGREGADA', `${anio} · ${fila.factor} · ${fila.riesgo}`);
     return { matriz: cur };
+  }],
+  ['GET', /^\/api\/empleados$/, () => ({ empleados: DB.empleados || [] })],
+  ['POST', /^\/api\/empleados$/, async (b) => {
+    const emp = { id: nuevoId('EMP'), fechaRegistro: ahora(), ...b };
+    DB.empleados = DB.empleados || [];
+    DB.empleados.unshift(emp);
+    await registrarBitacora('EMPLEADO_REGISTRADO', `${emp.nombres} · ${emp.cargo || ''}`);
+    return { empleado: emp };
+  }],
+  ['GET', /^\/api\/proveedores$/, () => ({ proveedores: DB.proveedores || [] })],
+  ['POST', /^\/api\/proveedores$/, async (b) => {
+    const prov = { id: nuevoId('PRV'), fechaRegistro: ahora(), ...b };
+    DB.proveedores = DB.proveedores || [];
+    DB.proveedores.unshift(prov);
+    await registrarBitacora('PROVEEDOR_REGISTRADO', `${prov.nombre} · ${prov.tipo || 'NATURAL'}`);
+    return { proveedor: prov };
+  }],
+  ['GET', /^\/api\/reportes-uafe$/, () => ({ reportes: DB.reportesUafe || [] })],
+  ['POST', /^\/api\/reportes-uafe$/, async (b) => {
+    const fechaEnvio = b.fechaEnvio || new Date().toISOString().slice(0, 10);
+    const custHasta = new Date(new Date(fechaEnvio + 'T00:00:00').setFullYear(new Date(fechaEnvio + 'T00:00:00').getFullYear() + 10)).toISOString().slice(0, 10);
+    const rep = { id: nuevoId('REP'), fechaRegistro: ahora(), custodiaHasta: custHasta, ...b };
+    DB.reportesUafe = DB.reportesUafe || [];
+    DB.reportesUafe.unshift(rep);
+    await registrarBitacora('REPORTE_UAFE_REGISTRADO', `${rep.tipo} · ${rep.periodo || ''} · acuse ${rep.acuse || 'pendiente'}`);
+    return { reporte: rep };
+  }],
+  ['GET', /^\/api\/iaoc$/, () => ({ informes: DB.iaoc || [], expansiones: DB.expansionesGeo || [] })],
+  ['POST', /^\/api\/iaoc$/, async (b) => {
+    const inf = { id: nuevoId('IAOC'), fechaRegistro: ahora(), ...b };
+    DB.iaoc = DB.iaoc || [];
+    DB.iaoc.unshift(inf);
+    await registrarBitacora('IAOC_REGISTRADO', `Año ${inf.anio} · ${inf.estado || 'BORRADOR'}`);
+    return { informe: inf };
+  }],
+  ['POST', /^\/api\/expansion-geo$/, async (b) => {
+    const exp = { id: nuevoId('GEO'), fechaRegistro: ahora(), ...b };
+    DB.expansionesGeo = DB.expansionesGeo || [];
+    DB.expansionesGeo.unshift(exp);
+    await registrarBitacora('EXPANSION_GEO_REGISTRADA', `${exp.zona || ''} · ${exp.nivelRiesgo || ''}`);
+    return { expansion: exp };
   }],
   ['POST', /^\/api\/capacitaciones$/, async (b) => {
     const c = { id: nuevoId('CAP'), ...b };
@@ -913,6 +963,38 @@ async function abrirModalCapturas(p) {
         ov.remove(); abrirModalCapturas(p);
       }));
     }
+  });
+}
+
+function abrirModalBeneficiarioFinal(acto, p) {
+  const bf = p.beneficiarioFinal || {};
+  const ddr = p.ddReforzada || {};
+  modal({
+    titulo: `Beneficiario Final y DD Reforzada · ${esc(p.nombre)}`,
+    cuerpo: `
+      <div class="sub">Art. 19–20 Res. UAFE-DG-2026-0017: estructura accionaria/control, alta gerencia, familiares (4to consanguinidad / 2do afinidad) y aprobación del representante legal.</div>
+      <div class="fg">
+        <label class="f">Tipo persona<select id="bfTipo"><option value="NATURAL" ${(bf.tipo||'NATURAL')==='NATURAL'?'selected':''}>Natural</option><option value="JURIDICA" ${bf.tipo==='JURIDICA'?'selected':''}>Jurídica / Fideicomiso</option></select></label>
+        <label class="f">Beneficiario Final / Controlante<input id="bfNom" value="${esc(bf.controlante || '')}"></label>
+        <label class="f">% Participación / Control<input id="bfPct" type="number" min="0" max="100" value="${esc(bf.porcentaje ?? '')}"></label>
+        <label class="f">Alta gerencia / Potestades<input id="bfGer" value="${esc(bf.altaGerencia || '')}"></label>
+      </div>
+      <div class="fg" style="margin-top:8px">
+        <label class="f">DDR: Origen/destino fondos verificados<input id="ddrFondos" value="${esc(ddr.origenDestino || '')}"></label>
+        <label class="f">DDR: Familiares (4to consang. / 2do afinidad)<input id="ddrFam" value="${esc(ddr.familiares || '')}"></label>
+        <label class="f">DDR: Aprobación Rep. Legal / OC<input id="ddrApr" value="${esc(ddr.aprobacion || '')}"></label>
+      </div>`,
+    pie: `<button class="btn" id="bfSave">Guardar BF y DDR</button>`,
+    onOpen: (ov, cerrar) => $('#bfSave', ov).addEventListener('click', async () => {
+      await api(`/api/personas/${encodeURIComponent(p.id)}`, {
+        method: 'PATCH',
+        body: {
+          beneficiarioFinal: { tipo: $('#bfTipo', ov).value, controlante: $('#bfNom', ov).value, porcentaje: $('#bfPct', ov).value, altaGerencia: $('#bfGer', ov).value },
+          ddReforzada: { origenDestino: $('#ddrFondos', ov).value, familiares: $('#ddrFam', ov).value, aprobacion: $('#ddrApr', ov).value }
+        }
+      });
+      toast('Beneficiario Final y DD Reforzada guardados.', 'ok'); cerrar(); render();
+    })
   });
 }
 
@@ -1217,20 +1299,63 @@ async function vistaMatriz(v) {
 }
 
 async function vistaAlertas(v) {
-  const res = await api('/api/alertas');
+  const [res, resRep, resIaoc] = await Promise.all([api('/api/alertas'), api('/api/reportes-uafe'), api('/api/iaoc')]);
   const alertas = res.alertas || [];
-  v.innerHTML = `<div class="card"><div class="ch"><h3>Bandeja de Alertas y Reportes (${alertas.length})</h3><button class="btn g sm" id="btnExpAlertas">Exportar resumen JSON</button></div>
-    <div class="list">${alertas.map((a) => `
-      <div class="it" style="flex-wrap:wrap">
-        <div class="sp">
-          <b>[${esc(a.tipo)}] ${esc(a.detalle)}</b>
-          <div class="sub">Estado: <b>${esc(a.estado)}</b> · ${esc(a.fecha.slice(0, 16))} ${a.resolucion ? '· Res: ' + esc(a.resolucion) : ''}</div>
-        </div>
-        <div class="row">
-          <button class="btn g sm" data-al-nota="${esc(a.id)}">Nota OC</button>
-          <button class="btn sm" data-al-cerrar="${esc(a.id)}">Resolver / Escalar</button>
-        </div>
-      </div>`).join('') || '<div class="empty">Sin alertas registradas</div>'}</div></div>`;
+  const reportes = resRep.reportes || [];
+  const expansiones = resIaoc.expansiones || [];
+  v.innerHTML = `
+    <div class="card"><div class="ch"><h3>Bandeja de Alertas (${alertas.length})</h3><button class="btn g sm" id="btnExpAlertas">Exportar resumen JSON</button></div>
+      <div class="list">${alertas.map((a) => `
+        <div class="it" style="flex-wrap:wrap">
+          <div class="sp">
+            <b>[${esc(a.tipo)}] ${esc(a.detalle)}</b>
+            <div class="sub">Estado: <b>${esc(a.estado)}</b> · ${esc(a.fecha.slice(0, 16))} ${a.resolucion ? '· Res: ' + esc(a.resolucion) : ''}</div>
+          </div>
+          <div class="row">
+            <button class="btn g sm" data-al-nota="${esc(a.id)}">Nota OC</button>
+            <button class="btn sm" data-al-cerrar="${esc(a.id)}">Resolver / Escalar</button>
+          </div>
+        </div>`).join('') || '<div class="empty">Sin alertas registradas</div>'}</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Reportes SISLAFT · RESU / NO RESU / ROS / NO ROS / RIA (Custodia 10 años)</h3><button class="btn sm" id="btnAddRep">+ Registrar reporte</button></div>
+      <div class="list">${reportes.map((r) => `
+        <div class="it" style="flex-wrap:wrap">
+          <div class="sp"><b>${esc(r.tipo)} · ${esc(r.periodo || '')}</b><div class="sub">Envío: ${esc(r.fechaEnvio || '-')} · Acuse: ${esc(r.acuse || 'Pendiente')} · Custodia hasta: <b>${esc(r.custodiaHasta || '-')}</b></div></div>
+          <span class="badge b-ver">10 años</span>
+        </div>`).join('') || '<div class="empty">Sin reportes registrados</div>'}</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Informes de Expansión Geográfica (Art. 9.1)</h3><button class="btn g sm" id="btnAddGeo">+ Nuevo informe</button></div>
+      <div class="list">${expansiones.map((e) => `
+        <div class="it"><div class="sp"><b>${esc(e.zona)}</b><div class="sub">Riesgo: ${esc(e.nivelRiesgo)} · ${esc(e.sustento || '')}</div></div></div>`).join('') || '<div class="empty">Sin informes de expansión geográfica</div>'}</div>
+    </div>`;
+  $('#btnAddRep', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar reporte UAFE / SISLAFT (Art. 27)',
+      cuerpo: `<div class="fg">
+        <label class="f">Tipo<select id="rpTipo"><option>RESU</option><option>NO RESU</option><option>ROS</option><option>NO ROS</option><option>RIA</option></select></label>
+        <label class="f">Período (ej. 2026-11)<input id="rpPer" placeholder="2026-11"></label>
+        <label class="f">Fecha envío<input id="rpFec" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
+        <label class="f">N° Acuse / Oficio<input id="rpAcu"></label>
+      </div>`,
+      pie: `<button class="btn" id="rpSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#rpSave', ov).addEventListener('click', async () => {
+        await api('/api/reportes-uafe', { body: { tipo: $('#rpTipo', ov).value, periodo: $('#rpPer', ov).value, fechaEnvio: $('#rpFec', ov).value, acuse: $('#rpAcu', ov).value } });
+        toast('Reporte custodiado por 10 años.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+  $('#btnAddGeo', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Informe de Expansión Geográfica (Art. 9.1)',
+      cuerpo: `<div class="fg"><label class="f">Zona / Cantón / País<input id="gzZona"></label><label class="f">Nivel de riesgo<select id="gzNiv"><option>BAJO</option><option>MEDIO</option><option>ALTO</option></select></label></div><label class="f">Sustento técnico<textarea id="gzSus" rows="3"></textarea></label>`,
+      pie: `<button class="btn" id="gzSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#gzSave', ov).addEventListener('click', async () => {
+        await api('/api/expansion-geo', { body: { zona: $('#gzZona', ov).value, nivelRiesgo: $('#gzNiv', ov).value, sustento: $('#gzSus', ov).value } });
+        toast('Informe guardado.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+
   $('#btnExpAlertas', v).addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), total: alertas.length, alertas: alertas.map(x => ({ id: x.id, tipo: x.tipo, estado: x.estado, fecha: x.fecha })) }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'RESUMEN_ALERTAS_N81.json'; a.click();
@@ -1256,7 +1381,7 @@ async function vistaAlertas(v) {
 }
 
 async function vistaManualCapacitaciones(v) {
-  const g = await api('/api/gobernanza');
+  const [g, iaocRes, empRes, provRes] = await Promise.all([api('/api/gobernanza'), api('/api/iaoc'), api('/api/empleados'), api('/api/proveedores')]);
   const hoyIso = new Date().toISOString().slice(0, 10);
   v.innerHTML = `
     <div class="card"><div class="ch"><h3>Manual de Prevención PLA/FT</h3><button class="btn sm" id="btnNewMan">Nueva versión</button></div>
@@ -1272,6 +1397,18 @@ async function vistaManualCapacitaciones(v) {
         const venc = c.vence && c.vence < hoyIso;
         return `<div class="it"><div class="sp"><b>${esc(c.colaborador)}</b> · ${esc(c.tema)}<div class="sub">${esc(c.entidad||'')} · ${esc(c.horas||0)}h · Vence: ${esc(c.vence||'-')}</div></div><span class="badge ${venc?'b-rojo':'b-ver'}">${venc?'Vencida':'Vigente'}</span></div>`;
       }).join('') || '<div class="empty">Sin capacitaciones registradas</div>'}</div>
+    </div>`;
+    <div class="card"><div class="ch"><h3>Informe Anual del Oficial de Cumplimiento · IAOC (Art. 31.7.3)</h3><button class="btn sm" id="btnNewIaoc">+ Registrar IAOC</button></div>
+      <div class="list">${(iaocRes.informes || []).map((inf) => `
+        <div class="it"><div class="sp"><b>IAOC ${esc(inf.anio)} · ${esc(inf.estado || 'PRESENTADO')}</b><div class="sub">Declaración/Firma: ${esc(inf.firma || 'Pendiente')} · Resumen: ${esc(inf.resumen || '')}</div></div><button type="button" class="btn g sm" data-iaoc-xls="${esc(inf.id)}">Exportar XLS</button></div>`).join('') || '<div class="empty">Sin informes IAOC registrados</div>'}</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Conozca a su Empleado (Art. 21–22 · Act. anual / cambios 15 días)</h3><button class="btn sm" id="btnNewEmp">+ Registrar empleado</button></div>
+      <div class="list">${(empRes.empleados || []).map((e) => `
+        <div class="it"><div class="sp"><b>${esc(e.nombres)}</b> · ${esc(e.cargo || '')}<div class="sub">ID: ${esc(e.identificacion || '-')} · Listas: ${esc(e.listas || 'Verificadas')} · PEP fam: ${esc(e.pepFamiliar || 'NO')}</div></div></div>`).join('') || '<div class="empty">Sin empleados registrados</div>'}</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Conozca a su Proveedor (Art. 23–24 · Act. anual)</h3><button class="btn sm" id="btnNewProv">+ Registrar proveedor</button></div>
+      <div class="list">${(provRes.proveedores || []).map((p) => `
+        <div class="it"><div class="sp"><b>${esc(p.nombre)}</b> · ${esc(p.tipo || 'NATURAL')}<div class="sub">RUC/ID: ${esc(p.ruc || '-')} · Actividad: ${esc(p.actividad || '-')} · Listas: ${esc(p.listas || 'Verificadas')}</div></div></div>`).join('') || '<div class="empty">Sin proveedores registrados</div>'}</div>
     </div>`;
   $('#btnNewMan', v).addEventListener('click', () => {
     modal({
@@ -1289,6 +1426,47 @@ async function vistaManualCapacitaciones(v) {
     if (!colaborador) return;
     api(`/api/manuales/${encodeURIComponent(b.dataset.lec)}/lectura`, { body: { colaborador } }).then(() => { toast('Lectura registrada.', 'ok'); render(); });
   }));
+  $('#btnNewIaoc', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar IAOC (Informe Anual del OC)',
+      cuerpo: `<div class="fg"><label class="f">Año<input id="iAnio" value="${new Date().getFullYear()}"></label><label class="f">Estado<select id="iEst"><option>PRESENTADO</option><option>BORRADOR</option></select></label><label class="f">Declaración / Firma electrónica<input id="iFir" placeholder="Firmado electrónicamente"></label></div><label class="f">Resumen de gestión y hallazgos<textarea id="iRes" rows="3"></textarea></label>`,
+      pie: `<button class="btn" id="iSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#iSave', ov).addEventListener('click', async () => {
+        await api('/api/iaoc', { body: { anio: $('#iAnio', ov).value, estado: $('#iEst', ov).value, firma: $('#iFir', ov).value, resumen: $('#iRes', ov).value } });
+        toast('IAOC guardado.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+  $$('[data-iaoc-xls]', v).forEach((b) => b.addEventListener('click', () => {
+    const inf = (iaocRes.informes || []).find((x) => x.id === b.dataset.iaocXls);
+    if (!inf || !window.XLSX) return;
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([inf]), `IAOC_${inf.anio}`);
+    XLSX.writeFile(wb, `IAOC_Notaria81_${inf.anio}.xlsx`);
+  }));
+  $('#btnNewEmp', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Conozca a su Empleado (Art. 21–22)',
+      cuerpo: `<div class="fg"><label class="f">Nombres y apellidos<input id="eNom"></label><label class="f">Cédula/ID<input id="eId"></label><label class="f">Cargo<input id="eCar"></label><label class="f">Familiar/Socio PEP<select id="ePep"><option>NO</option><option>SÍ</option></select></label><label class="f">Listas (ONU/OFAC/INTERPOL/Judicatura)<input id="eLis" value="Verificadas"></label></div>`,
+      pie: `<button class="btn" id="eSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#eSave', ov).addEventListener('click', async () => {
+        await api('/api/empleados', { body: { nombres: $('#eNom', ov).value, identificacion: $('#eId', ov).value, cargo: $('#eCar', ov).value, pepFamiliar: $('#ePep', ov).value, listas: $('#eLis', ov).value } });
+        toast('Empleado guardado.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+  $('#btnNewProv', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Conozca a su Proveedor (Art. 23–24)',
+      cuerpo: `<div class="fg"><label class="f">Nombre / Razón social<input id="pNom"></label><label class="f">Tipo<select id="pTip"><option>NATURAL</option><option>JURIDICA</option></select></label><label class="f">RUC / ID<input id="pRuc"></label><label class="f">Actividad económica<input id="pAct"></label><label class="f">Listas obligatorias<input id="pLis" value="Verificadas"></label></div>`,
+      pie: `<button class="btn" id="pSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#pSave', ov).addEventListener('click', async () => {
+        await api('/api/proveedores', { body: { nombre: $('#pNom', ov).value, tipo: $('#pTip', ov).value, ruc: $('#pRuc', ov).value, actividad: $('#pAct', ov).value, listas: $('#pLis', ov).value } });
+        toast('Proveedor guardado.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+
   $('#btnNewCap', v).addEventListener('click', () => {
     modal({
       titulo: 'Registrar capacitación PLA/FT',
@@ -1378,6 +1556,7 @@ async function vistaDD(v) {
           <button class="btn g sm" data-hom="${esc(p.id)}">Homónimos (${(p.dd?.coincidenciasListas||[]).length})</button>
           <button class="btn g sm" data-cap="${esc(p.id)}">Capturas</button>
           <button class="btn g sm" data-pep="${esc(p.id)}">${p.esPep ? 'Datos SISLAF' : 'PEP / Estado civil'}</button>
+          <button class="btn g sm" data-bf="${esc(p.id)}">Beneficiario Final / DDR</button>
         </div>
       </div>`).join('')}</div></div>`;
   $('#ddBackLi', v).addEventListener('click', () => { S.ddPaso = 'lista'; render(); });
@@ -1394,6 +1573,7 @@ async function vistaDD(v) {
   }));
   $$('[data-cap]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.cap); if (p) abrirModalCapturas(p); }));
   $$('[data-pep]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.pep); if (p) abrirModalSislafPEP(acto, p); }));
+  $$('[data-bf]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.bf); if (p) abrirModalBeneficiarioFinal(acto, p); }));
   $$('[data-hom]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.hom); if (p) abrirModalHomónimos(p, acto); }));
 }
 
