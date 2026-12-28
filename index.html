@@ -94,7 +94,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
   .top{padding:10px 14px}.user span{display:none}
   #vista{padding:14px 12px 84px}
   .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}
-  .bnav{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0}
   .bnav a.on{color:var(--pri)}
 }
@@ -117,7 +117,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
   <div class="main">
     <header class="top">
       <h2 id="titulo">Índices</h2>
-      <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn t sm" data-a="salir">Salir</button></div>
+      <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn g sm" data-a="respaldo">Respaldo</button><button class="btn g sm" data-a="bitacora">Bitácora</button><button class="btn t sm" data-a="salir">Salir</button></div>
     </header>
     <main id="vista"></main>
   </div>
@@ -250,8 +250,24 @@ function analizarIndice(b64, nombreArchivo, op = {}) {
 
 let DB = null, tGuardar = null;
 const bdVacia = () => ({
-  config: { notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', oficial: 'PAULA MATA CANEPA' }, umbral: 10000 },
-  actos: {}, personas: {}, cargas: []
+  config: {
+    notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', oficial: 'PAULA MATA CANEPA' },
+    umbral: 10000,
+    vigenciaListasDias: 30,
+    matriz: {
+      version: '2026.1',
+      pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 },
+      umbrales: { verdeMax: 34, naranjaMax: 64 },
+      overrideListaRealRojo: true
+    }
+  },
+  actos: {}, personas: {}, cargas: [],
+  listas: {}, // fuente -> { fuente, fechaCorte, hashSha256, registros: [{ nombre, id, tipo }] }
+  alertas: [], // { id, fecha, tipo, severidad, estado, actoId, personaId, detalle, notas: [], resolucion }
+  excepciones: [], // { id, fecha, actoId, personaId, nivel, motivo, operador }
+  manuales: [], // { id, version, titulo, fechaAprobacion, estado, hashSha256, archivoNombre, lecturas: [] }
+  capacitaciones: [], // { id, colaborador, cargo, tema, entidad, horas, fecha, vence, certificadoNombre }
+  bitacora: [] // { id, fecha, operador, accion, detalle, hashPrevio, hash }
 });
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
@@ -299,28 +315,45 @@ function confirmarImportacion(an) {
     DB.actos[id] = { id, libro: an.libro, numero: String(r.numero), anio: String(an.anio), mes: an.mes, fecha: r.fecha || '', tipo: r.tipo, cuantia: Number(r.cuantia) || 0, intervinientes: ivs, origen: an.archivo };
   });
   const carga = { id: nuevoId('C'), fecha: ahora(), archivo: an.archivo, libro: an.libro, anio: String(an.anio), mes: an.mes, tramites: an.registros.length };
-  DB.cargas.unshift(carga); marcarCambio(); return carga;
+  DB.cargas.unshift(carga);
+  const umbral = Number(DB.config?.umbral ?? 10000);
+  an.registros.forEach((r) => {
+    const id = `${an.libro}-${norm(r.numero).replace(/\s+/g,'')}`;
+    if ((Number(r.cuantia) || 0) >= umbral) {
+      crearAlertaSiNoExiste({ tipo: 'MONTO', severidad: 'NARANJA', actoId: id, detalle: `Trámite ${r.numero} con cuantía $${Number(r.cuantia).toFixed(2)} ≥ umbral $${umbral}.` });
+    }
+  });
+  marcarCambio(); return carga;
 }
 function ejecutarDDAmpliada(personaId) {
   const p = DB.personas[personaId]; if (!p) error('Persona no encontrada');
+  const actoRef = Object.values(DB.actos).find((a) => (p.actos || []).includes(a.id)) || { numero: '-', cuantia: 0, tipo: '' };
+  const ev = calcularRiesgoMatriz(actoRef, p);
   const esPep = !!p.esPep;
-  const pts = esPep ? 40 : 10;
-  const nivel = pts >= 65 ? 'ROJO' : pts >= 35 ? 'NARANJA' : 'VERDE';
+  const porFuente = (f) => ev.matches.some((m) => m.fuente === f && p.descartesListas?.[m.fuente + ':' + m.nombreLista] === 'ALERTA_REAL') ? 'COINCIDENCIA' : (ev.matches.some((m) => m.fuente === f) ? 'HOMONIMO' : 'NO');
   p.dd = {
     fecha: new Date().toLocaleString('es-EC'),
     operador: DB.config.notaria.oficial || 'PAULA MATA CANEPA',
     lugar: 'Guayas',
-    listas: { ONU: 'NO', OFAC: 'NO', INTERPOL: 'NO', SENTENCIADOS: 'NO', EMPRESAS_FANTASMAS: 'NO', PEP: esPep ? 'SÍ' : 'NO' },
+    listas: {
+      ONU: porFuente('ONU'), OFAC: porFuente('OFAC'), INTERPOL: porFuente('INTERPOL'),
+      SENTENCIADOS: porFuente('SENTENCIADOS'), EMPRESAS_FANTASMAS: porFuente('FANTASMAS'), PEP: esPep ? 'SÍ' : 'NO'
+    },
+    coincidenciasListas: ev.matches,
     fiscalia: 'NO APLICA / SIN REGISTROS (SIAF)',
     judicatura: 'NO PROCESADO (e-SATJE)',
     sentencias: 'No se encontraron registros en Sentencias',
     jnda: 'No registra títulos artesanales',
     sri: p.identificacion ? `Consulta RUC/ID ${p.identificacion}001 verificada` : 'Sin identificación',
-    justificacion: esPep
-      ? 'Persona Expuesta Políticamente (PEP): requiere recolección de datos SISLAF y debida diligencia reforzada.'
-      : 'Sin coincidencias en listas ONU, OFAC, INTERPOL, Sentenciados, Empresas Fantasmas ni PEP. Perfil de riesgo BAJO.'
+    justificacion: ev.matches.length
+      ? `Se detectaron ${ev.matches.length} coincidencia(s) en listas cargadas. Revisar descarte de homónimos y matriz ${ev.versionMatriz}.`
+      : (esPep
+        ? 'Persona Expuesta Políticamente (PEP): requiere recolección de datos SISLAF y debida diligencia reforzada.'
+        : 'Sin coincidencias en listas ONU, OFAC, INTERPOL, Sentenciados, Empresas Fantasmas ni PEP. Perfil de riesgo BAJO.')
   };
-  p.riesgo = { nivel, puntaje: pts };
+  p.riesgo = { nivel: ev.nivel, puntaje: ev.puntaje, versionMatriz: ev.versionMatriz, desglose: ev.desglose };
+  if (esPep) crearAlertaSiNoExiste({ tipo: 'PEP', severidad: 'NARANJA', actoId: actoRef.id || '', personaId: p.id, detalle: `Interviniente PEP: ${p.nombre}.` });
+  if (ev.nivel === 'ROJO') crearAlertaSiNoExiste({ tipo: 'LISTAS', severidad: 'ROJO', actoId: actoRef.id || '', personaId: p.id, detalle: `Riesgo ALTO (ROJO) en ${p.nombre}.` });
   marcarCambio();
   return p;
 }
@@ -367,6 +400,76 @@ function consolidadoAnual(anio) {
   XLSX.writeFile(wb, `Convalidado_Indices_${anio}_UnaHoja.xlsx`);
 }
 
+
+function sha256Hex(str) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str ?? '')))
+    .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join(''));
+}
+async function registrarBitacora(accion, detalle = '') {
+  if (!DB) return;
+  const prev = DB.bitacora.length ? DB.bitacora[0].hash : 'GENESIS';
+  const fecha = ahora();
+  const operador = DB.config?.notaria?.oficial || 'PAULA MATA CANEPA';
+  const hash = await sha256Hex(`${prev}|${fecha}|${operador}|${accion}|${detalle}`);
+  DB.bitacora.unshift({ id: nuevoId('B'), fecha, operador, accion, detalle, hashPrevio: prev, hash });
+  if (DB.bitacora.length > 500) DB.bitacora.length = 500;
+  marcarCambio();
+}
+function crearAlertaSiNoExiste({ tipo, severidad = 'NARANJA', actoId = '', personaId = '', detalle = '' }) {
+  if (!DB.alertas) DB.alertas = [];
+  const existe = DB.alertas.some((a) => a.estado !== 'DESCARTADA' && a.tipo === tipo && a.actoId === actoId && a.personaId === personaId);
+  if (existe) return null;
+  const al = { id: nuevoId('AL'), fecha: ahora(), tipo, severidad, estado: 'ABIERTA', actoId, personaId, detalle, notas: [], resolucion: '' };
+  DB.alertas.unshift(al);
+  return al;
+}
+function evaluarListasPersona(p) {
+  const listas = DB.listas || {};
+  const matches = [];
+  const pNom = norm(p.nombre);
+  const pId = limpiarId(p.identificacion);
+  for (const [fuente, lst] of Object.entries(listas)) {
+    for (const r of (lst.registros || [])) {
+      const rId = limpiarId(r.id);
+      const rNom = norm(r.nombre);
+      if (pId && rId && pId === rId) {
+        matches.push({ fuente, tipo: 'EXACTA_ID', nombreLista: r.nombre, idLista: r.id, corte: lst.fechaCorte, hash: lst.hashSha256 });
+      } else if (pNom && rNom && (pNom === rNom || (pNom.length > 8 && rNom.includes(pNom)) || (rNom.length > 8 && pNom.includes(rNom)))) {
+        matches.push({ fuente, tipo: 'HOMONIMO', nombreLista: r.nombre, idLista: r.id, corte: lst.fechaCorte, hash: lst.hashSha256 });
+      }
+    }
+  }
+  return matches;
+}
+function calcularRiesgoMatriz(acto, p) {
+  const m = DB.config?.matriz || { pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 }, overrideListaRealRojo: true };
+  const umbral = Number(DB.config?.umbral ?? 10000);
+  const matches = evaluarListasPersona(p);
+  const tieneAlertaReal = matches.some((x) => p.descartesListas?.[x.fuente + ':' + x.nombreLista] === 'ALERTA_REAL');
+  const tieneExactaSinDescarte = matches.some((x) => x.tipo === 'EXACTA_ID' && !p.descartesListas?.[x.fuente + ':' + x.nombreLista]);
+  let fCliente = p.esPep ? 85 : 15;
+  if (matches.length) fCliente = Math.max(fCliente, 55);
+  const cuantia = Number(acto?.cuantia || 0);
+  let fActo = cuantia >= umbral * 5 ? 85 : cuantia >= umbral ? 55 : 20;
+  let fCanal = (acto?.tipo || '').toUpperCase().includes('PODER') ? 45 : 20;
+  let fGeo = 20;
+  const pts = Math.round(
+    (fCliente * (m.pesos.cliente || 35) + fActo * (m.pesos.acto || 30) + fCanal * (m.pesos.canal || 15) + fGeo * (m.pesos.geografia || 20)) / 100
+  );
+  let nivel = pts <= (m.umbrales?.verdeMax ?? 34) ? 'VERDE' : pts <= (m.umbrales?.naranjaMax ?? 64) ? 'NARANJA' : 'ROJO';
+  if (m.overrideListaRealRojo && (tieneAlertaReal || tieneExactaSinDescarte)) nivel = 'ROJO';
+  return { nivel, puntaje: Math.min(100, pts), versionMatriz: m.version || '2026.1', desglose: { fCliente, fActo, fCanal, fGeo }, matches };
+}
+function exportarBovedaCifrada() {
+  if (!DB || !CR.actual()) error('Bóveda bloqueada');
+  const payload = JSON.stringify({ app: 'NOTARIA81_PLA', version: 1, exportado: ahora(), db: DB });
+  const blob = new Blob([payload], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RESPALDO_N81_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
 const trabajos = new Map();
 const R = [
   ['GET', /^\/api\/yo$/, () => ({ usuario: { nombre: DB.config.notaria.oficial || 'PAULA MATA CANEPA' } })],
@@ -403,7 +506,86 @@ const R = [
   }],
   ['POST', /^\/api\/personas\/([^/]+)\/investigar$/, (b, u, [id]) => ({ persona: ejecutarDDAmpliada(id) })],
   ['POST', /^\/api\/indices\/analizar$/, (b) => { const an = analizarIndice(b.base64, b.nombre, b), id = nuevoId('A'); trabajos.set(id, an); return { id, analisis: an }; }],
-  ['POST', /^\/api\/indices\/confirmar$/, (b) => { const an = trabajos.get(b.id); if (!an) error('Análisis expirado'); return { carga: confirmarImportacion(an) }; }]
+  ['POST', /^\/api\/indices\/confirmar$/, (b) => { const an = trabajos.get(b.id); if (!an) error('Análisis expirado'); return { carga: confirmarImportacion(an) }; }],
+  ['PATCH', /^\/api\/config\/matriz$/, async (b) => {
+    if (b.umbral != null) DB.config.umbral = Number(b.umbral) || 10000;
+    if (b.vigenciaListasDias != null) DB.config.vigenciaListasDias = Number(b.vigenciaListasDias) || 30;
+    if (b.matriz) DB.config.matriz = { ...DB.config.matriz, ...b.matriz, pesos: { ...(DB.config.matriz?.pesos || {}), ...(b.matriz.pesos || {}) }, umbrales: { ...(DB.config.matriz?.umbrales || {}), ...(b.matriz.umbrales || {}) } };
+    await registrarBitacora('MATRIZ_ACTUALIZADA', `Versión ${DB.config.matriz.version}, umbral $${DB.config.umbral}`);
+    return { config: DB.config };
+  }],
+  ['POST', /^\/api\/matriz\/recalcular$/, async () => {
+    let n = 0;
+    Object.values(DB.personas).forEach((p) => { if (p.dd) { ejecutarDDAmpliada(p.id); n++; } });
+    await registrarBitacora('MATRIZ_RECALCULADA', `${n} personas recalculadas`);
+    return { recalculadas: n };
+  }],
+  ['POST', /^\/api\/excepciones$/, async (b) => {
+    const ex = { id: nuevoId('EX'), fecha: ahora(), operador: DB.config.notaria.oficial || 'PAULA MATA CANEPA', ...b };
+    DB.excepciones.unshift(ex);
+    await registrarBitacora('EXCEPCION_APROBADA', `Trámite ${b.actoId || ''} · ${b.motivo}`);
+    return { excepcion: ex };
+  }],
+  ['GET', /^\/api\/listas$/, () => ({ listas: DB.listas || {}, vigenciaDias: DB.config?.vigenciaListasDias ?? 30 })],
+  ['POST', /^\/api\/listas\/cargar$/, async (b) => {
+    const fuente = String(b.fuente || 'ONU').toUpperCase();
+    const fechaCorte = String(b.fechaCorte || new Date().toISOString().slice(0, 10));
+    const registros = Array.isArray(b.registros) ? b.registros : [];
+    const hashSha256 = await sha256Hex(JSON.stringify({ fuente, fechaCorte, registros }));
+    DB.listas[fuente] = { fuente, fechaCorte, hashSha256, total: registros.length, registros };
+    await registrarBitacora('LISTA_CARGADA', `${fuente} · corte ${fechaCorte} · ${registros.length} reg · hash ${hashSha256.slice(0, 12)}`);
+    return { lista: DB.listas[fuente] };
+  }],
+  ['POST', /^\/api\/personas\/([^/]+)\/descartar-lista$/, async (b, u, [id]) => {
+    const p = DB.personas[id]; if (!p) error('Persona no encontrada');
+    if (!b.sustento || String(b.sustento).trim().length < 8) error('Ingresa un sustento de descarte (mín. 8 caracteres).');
+    p.descartesListas = p.descartesListas || {};
+    p.descartesListas[b.clave] = b.decision; // FALSO_POSITIVO | ALERTA_REAL
+    if (b.decision === 'ALERTA_REAL') crearAlertaSiNoExiste({ tipo: 'LISTAS', severidad: 'ROJO', personaId: p.id, detalle: `Alerta real en lista ${b.clave}: ${b.sustento}` });
+    ejecutarDDAmpliada(p.id);
+    await registrarBitacora('DESCARTE_LISTA', `${p.nombre} · ${b.clave} -> ${b.decision}`);
+    return { persona: p };
+  }],
+  ['GET', /^\/api\/alertas$/, () => ({ alertas: DB.alertas || [] })],
+  ['PATCH', /^\/api\/alertas\/([^/]+)$/, async (b, u, [id]) => {
+    const al = (DB.alertas || []).find((x) => x.id === id); if (!al) error('Alerta no encontrada');
+    if (b.nota) al.notas.push({ fecha: ahora(), operador: DB.config.notaria.oficial, texto: b.nota });
+    if (b.estado) {
+      if ((b.estado === 'DESCARTADA' || b.estado === 'ESCALADA_ROS' || b.estado === 'RES') && (!b.resolucion || String(b.resolucion).trim().length < 8)) {
+        error('La justificación de cierre/escalamiento debe tener al menos 8 caracteres.');
+      }
+      al.estado = b.estado;
+      if (b.resolucion) al.resolucion = b.resolucion;
+    }
+    await registrarBitacora('ALERTA_ACTUALIZADA', `${id} -> ${al.estado}`);
+    return { alerta: al };
+  }],
+  ['GET', /^\/api\/gobernanza$/, () => ({
+    manuales: DB.manuales || [],
+    capacitaciones: DB.capacitaciones || [],
+    bitacora: DB.bitacora || [],
+    excepciones: DB.excepciones || []
+  })],
+  ['POST', /^\/api\/manuales$/, async (b) => {
+    const hashSha256 = await sha256Hex(`${b.version}|${b.titulo}|${b.archivoNombre || ''}|${Date.now()}`);
+    if (b.estado === 'Vigente') (DB.manuales || []).forEach((m) => { if (m.estado === 'Vigente') m.estado = 'Histórico'; });
+    const m = { id: nuevoId('M'), version: b.version, titulo: b.titulo, fechaAprobacion: b.fechaAprobacion || new Date().toISOString().slice(0, 10), estado: b.estado || 'Vigente', archivoNombre: b.archivoNombre || '', hashSha256, lecturas: [] };
+    DB.manuales.unshift(m);
+    await registrarBitacora('MANUAL_REGISTRADO', `${m.version} · ${m.estado}`);
+    return { manual: m };
+  }],
+  ['POST', /^\/api\/manuales\/([^/]+)\/lectura$/, async (b, u, [id]) => {
+    const m = (DB.manuales || []).find((x) => x.id === id); if (!m) error('Manual no encontrado');
+    m.lecturas.push({ colaborador: b.colaborador, cargo: b.cargo || '', fecha: ahora() });
+    await registrarBitacora('MANUAL_LECTURA', `${m.version} · ${b.colaborador}`);
+    return { manual: m };
+  }],
+  ['POST', /^\/api\/capacitaciones$/, async (b) => {
+    const c = { id: nuevoId('CAP'), ...b };
+    DB.capacitaciones.unshift(c);
+    await registrarBitacora('CAPACITACION_REGISTRADA', `${c.colaborador} · ${c.tema}`);
+    return { capacitacion: c };
+  }]
 ];
 async function manejar(metodo, url, body) {
   if (!DB) await iniciar();
@@ -414,7 +596,7 @@ async function manejar(metodo, url, body) {
   }
   error('Ruta no encontrada: ' + metodo + ' ' + camino);
 }
-return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarExcelDDAmpliada };
+return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarExcelDDAmpliada, exportarBovedaCifrada };
 })();
 </script>
 <script>
@@ -584,17 +766,25 @@ async function descargarArchivoIndiceOriginal(anio, libro, mes) {
 }
 
 function pintarNav(ruta) {
-  const items = [['indices', 'Índices'], ['dd', 'Debida diligencia']];
-  $('#nav').innerHTML = `<div class="navg">Operación</div>` + items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
+  const items = [
+    ['indices', 'Índices'],
+    ['dd', 'Debida diligencia'],
+    ['matriz', 'Matriz de riesgo'],
+    ['alertas', 'Alertas'],
+    ['manual-capacitaciones', 'Manual y cap.']
+  ];
+  $('#nav').innerHTML = `<div class="navg">Cumplimiento PLA/FT</div>` + items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
   $('#bnav').innerHTML = items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
 }
 async function render() {
   if (!S.usuario) return;
   const [, ruta = 'indices'] = location.hash.split('/');
   pintarNav(ruta);
-  $('#titulo').textContent = ruta === 'dd' ? 'Debida diligencia' : 'Índices';
+  const titulos = { indices: 'Índices', dd: 'Debida diligencia', matriz: 'Matriz de riesgo', alertas: 'Alertas y reportes', 'manual-capacitaciones': 'Manual y capacitaciones' };
+  $('#titulo').textContent = titulos[ruta] || 'Índices';
   const v = $('#vista'); v.innerHTML = '<div class="sk"></div>';
-  await (ruta === 'dd' ? vistaDD : vistaIndices)(v);
+  const vistas = { indices: vistaIndices, dd: vistaDD, matriz: vistaMatriz, alertas: vistaAlertas, 'manual-capacitaciones': vistaManualCapacitaciones };
+  await (vistas[ruta] || vistaIndices)(v);
 }
 window.addEventListener('hashchange', render);
 
@@ -734,12 +924,231 @@ function abrirModalSislafPEP(acto, p) {
   });
 }
 
+
+async function abrirModalListas() {
+  const res = await api('/api/listas');
+  const listas = res.listas || {};
+  const vig = Number(res.vigenciaDias ?? 30);
+  const fuentes = ['ONU','OFAC','INTERPOL','SENTENCIADOS','FANTASMAS','PEP'];
+  const hoyMs = Date.now();
+  modal({
+    titulo: 'Listas restrictivas y PEP · Vigencia y hash',
+    cuerpo: `<div class="sub">Vigencia configurada: <b>${vig} días</b>. Carga CSV/JSON con columnas/campos <code>nombre</code> e <code>identificacion</code>.</div>
+      <div class="grid g2">${fuentes.map((f) => {
+        const l = listas[f];
+        const dias = l?.fechaCorte ? Math.floor((hoyMs - new Date(l.fechaCorte + 'T00:00:00').getTime()) / 86400000) : null;
+        const vencida = dias != null && dias > vig;
+        return `<div class="card cp col">
+          <div class="row" style="justify-content:space-between"><b>${f}</b><span class="badge ${!l ? '' : vencida ? 'b-rojo' : 'b-ver'}">${!l ? 'Sin cargar' : vencida ? `Vencida (${dias}d)` : `Vigente (${dias}d)`}</span></div>
+          <div class="sub">Corte: ${esc(l?.fechaCorte || '-')} · Reg: ${l?.total ?? 0}</div>
+          <div class="mono sub" style="word-break:break-all">SHA-256: ${esc((l?.hashSha256 || '').slice(0, 24) || '-')}</div>
+          <button type="button" class="btn g sm" data-cargar-lista="${f}">Cargar lista ${f}</button>
+        </div>`;
+      }).join('')}</div>`,
+    onOpen: (ov) => {
+      $$('[data-cargar-lista]', ov).forEach((b) => b.addEventListener('click', async () => {
+        const [file] = await pedirArchivo({ accept: '.csv,.json,.txt' }); if (!file) return;
+        const txt = await file.text();
+        let registros = [];
+        try {
+          const parsed = JSON.parse(txt);
+          registros = Array.isArray(parsed) ? parsed : (parsed.registros || []);
+        } catch (_) {
+          registros = txt.split(/\r?\n/).slice(1).map((ln) => {
+            const [nombre = '', id = '', tipo = ''] = ln.split(/[,;\t]/).map((s) => s.trim());
+            return { nombre, id, tipo };
+          }).filter((r) => r.nombre || r.id);
+        }
+        const fechaCorte = prompt('Fecha de corte de la lista (YYYY-MM-DD):', new Date().toISOString().slice(0, 10)) || new Date().toISOString().slice(0, 10);
+        await api('/api/listas/cargar', { body: { fuente: b.dataset.cargarLista, fechaCorte, registros } });
+        toast(`Lista ${b.dataset.cargarLista} cargada (${registros.length} registros).`, 'ok');
+        ov.remove(); abrirModalListas();
+      }));
+    }
+  });
+}
+
+async function abrirModalHomónimos(p, acto) {
+  const matches = p.dd?.coincidenciasListas || [];
+  if (!matches.length) return toast('Sin coincidencias de listas para este interviniente.', 'ok');
+  modal({
+    titulo: `Homónimos y coincidencias · ${esc(p.nombre)}`,
+    cuerpo: matches.map((m) => {
+      const clave = m.fuente + ':' + m.nombreLista;
+      const estado = p.descartesListas?.[clave] || 'PENDIENTE';
+      return `<div class="card cp col">
+        <div class="row" style="justify-content:space-between"><b>${esc(m.fuente)} · ${esc(m.tipo)}</b><span class="badge ${estado==='ALERTA_REAL'?'b-rojo':estado==='FALSO_POSITIVO'?'b-ver':'b-nar'}">${esc(estado)}</span></div>
+        <div class="sub">Lista: ${esc(m.nombreLista)} (ID: ${esc(m.idLista || '-')}) · Corte: ${esc(m.corte || '-')}</div>
+        <label class="f">Sustento de descarte / decisión<input id="sus_${esc(clave)}" placeholder="Ej. Fecha de nacimiento y cédula no coinciden"></label>
+        <div class="row">
+          <button type="button" class="btn g sm" data-fp="${esc(clave)}">Marcar FALSO POSITIVO</button>
+          <button type="button" class="btn sm" style="background:var(--rojo);border-color:var(--rojo)" data-ar="${esc(clave)}">Marcar ALERTA REAL</button>
+        </div>
+      </div>`;
+    }).join(''),
+    onOpen: (ov, cerrar) => {
+      const decidir = async (clave, decision) => {
+        const inp = [...ov.querySelectorAll('input')].find((i) => i.id === 'sus_' + clave);
+        try {
+          await api(`/api/personas/${encodeURIComponent(p.id)}/descartar-lista`, { body: { clave, decision, sustento: inp?.value || '' } });
+          toast(`Decisión ${decision} registrada.`, 'ok'); cerrar(); render();
+        } catch (e) { toast(e.message, 'err'); }
+      };
+      $$('[data-fp]', ov).forEach((b) => b.addEventListener('click', () => decidir(b.dataset.fp, 'FALSO_POSITIVO')));
+      $$('[data-ar]', ov).forEach((b) => b.addEventListener('click', () => decidir(b.dataset.ar, 'ALERTA_REAL')));
+    }
+  });
+}
+
+async function vistaMatriz(v) {
+  const cf = S.config?.config || {};
+  const m = cf.matriz || { version: '2026.1', pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 }, overrideListaRealRojo: true };
+  v.innerHTML = `<div class="card cp col">
+    <h3>Parametrización de Matriz de Riesgo</h3>
+    <div class="fg">
+      <label class="f">Versión<input id="mVer" value="${esc(m.version || '2026.1')}"></label>
+      <label class="f">Umbral cuantía ($)<input id="mUmb" type="number" value="${esc(cf.umbral ?? 10000)}"></label>
+      <label class="f">Vigencia listas (días)<input id="mVig" type="number" value="${esc(cf.vigenciaListasDias ?? 30)}"></label>
+      <label class="f">Peso Cliente/PEP (%)<input id="pCli" type="number" value="${esc(m.pesos?.cliente ?? 35)}"></label>
+      <label class="f">Peso Acto/Cuantía (%)<input id="pAct" type="number" value="${esc(m.pesos?.acto ?? 30)}"></label>
+      <label class="f">Peso Canal (%)<input id="pCan" type="number" value="${esc(m.pesos?.canal ?? 15)}"></label>
+      <label class="f">Peso Geografía (%)<input id="pGeo" type="number" value="${esc(m.pesos?.geografia ?? 20)}"></label>
+      <label class="f">VERDE hasta<input id="uVer" type="number" value="${esc(m.umbrales?.verdeMax ?? 34)}"></label>
+      <label class="f">NARANJA hasta<input id="uNar" type="number" value="${esc(m.umbrales?.naranjaMax ?? 64)}"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="btnSaveMat">Guardar matriz</button>
+      <button class="btn g" id="btnRecalcMat">Recalcular DD existentes</button>
+      <button class="btn g" id="btnExcepcion">Registrar excepción / aprobación</button>
+    </div>
+  </div>`;
+  $('#btnSaveMat', v).addEventListener('click', async () => {
+    const res = await api('/api/config/matriz', {
+      method: 'PATCH',
+      body: {
+        umbral: Number($('#mUmb', v).value),
+        vigenciaListasDias: Number($('#mVig', v).value),
+        matriz: {
+          version: $('#mVer', v).value,
+          pesos: { cliente: Number($('#pCli', v).value), acto: Number($('#pAct', v).value), canal: Number($('#pCan', v).value), geografia: Number($('#pGeo', v).value) },
+          umbrales: { verdeMax: Number($('#uVer', v).value), naranjaMax: Number($('#uNar', v).value) }
+        }
+      }
+    });
+    S.config = res; toast('Matriz guardada.', 'ok');
+  });
+  $('#btnRecalcMat', v).addEventListener('click', async () => {
+    const r = await api('/api/matriz/recalcular', { method: 'POST' });
+    toast(`Recalculadas ${r.recalculadas} personas.`, 'ok');
+  });
+  $('#btnExcepcion', v).addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar excepción / aprobación de riesgo',
+      cuerpo: `<label class="f">N° Trámite / ID<input id="exActo"></label><label class="f">Nivel (NARANJA / ROJO)<select id="exNiv"><option>NARANJA</option><option>ROJO</option></select></label><label class="f">Motivo y sustento del OC<textarea id="exMot" rows="3"></textarea></label>`,
+      pie: `<button class="btn" id="exSave">Guardar excepción</button>`,
+      onOpen: (ov, cerrar) => $('#exSave', ov).addEventListener('click', async () => {
+        const motivo = $('#exMot', ov).value.trim();
+        if (motivo.length < 8) return toast('Ingresa un motivo de al menos 8 caracteres.', 'err');
+        await api('/api/excepciones', { body: { actoId: $('#exActo', ov).value.trim(), nivel: $('#exNiv', ov).value, motivo } });
+        toast('Excepción registrada en bitácora.', 'ok'); cerrar();
+      })
+    });
+  });
+}
+
+async function vistaAlertas(v) {
+  const res = await api('/api/alertas');
+  const alertas = res.alertas || [];
+  v.innerHTML = `<div class="card"><div class="ch"><h3>Bandeja de Alertas y Reportes (${alertas.length})</h3><button class="btn g sm" id="btnExpAlertas">Exportar resumen JSON</button></div>
+    <div class="list">${alertas.map((a) => `
+      <div class="it" style="flex-wrap:wrap">
+        <div class="sp">
+          <b>[${esc(a.tipo)}] ${esc(a.detalle)}</b>
+          <div class="sub">Estado: <b>${esc(a.estado)}</b> · ${esc(a.fecha.slice(0, 16))} ${a.resolucion ? '· Res: ' + esc(a.resolucion) : ''}</div>
+        </div>
+        <div class="row">
+          <button class="btn g sm" data-al-nota="${esc(a.id)}">Nota OC</button>
+          <button class="btn sm" data-al-cerrar="${esc(a.id)}">Resolver / Escalar</button>
+        </div>
+      </div>`).join('') || '<div class="empty">Sin alertas registradas</div>'}</div></div>`;
+  $('#btnExpAlertas', v).addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), total: alertas.length, alertas: alertas.map(x => ({ id: x.id, tipo: x.tipo, estado: x.estado, fecha: x.fecha })) }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'RESUMEN_ALERTAS_N81.json'; a.click();
+  });
+  $$('[data-al-nota]', v).forEach((b) => b.addEventListener('click', () => {
+    const nota = prompt('Nota de análisis del Oficial de Cumplimiento:');
+    if (!nota) return;
+    api(`/api/alertas/${encodeURIComponent(b.dataset.alNota)}`, { method: 'PATCH', body: { nota } }).then(() => { toast('Nota guardada.', 'ok'); render(); });
+  }));
+  $$('[data-al-cerrar]', v).forEach((b) => b.addEventListener('click', () => {
+    modal({
+      titulo: 'Resolver o escalar alerta',
+      cuerpo: `<label class="f">Estado final<select id="alEst"><option value="EN_ANALISIS">EN_ANALISIS</option><option value="DESCARTADA">DESCARTADA</option><option value="ESCALADA_ROS">ESCALADA_ROS</option><option value="RES">RES</option></select></label><label class="f">Justificación (mín. 8 caracteres)<textarea id="alRes" rows="3"></textarea></label>`,
+      pie: `<button class="btn" id="alOk">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#alOk', ov).addEventListener('click', async () => {
+        try {
+          await api(`/api/alertas/${encodeURIComponent(b.dataset.alCerrar)}`, { method: 'PATCH', body: { estado: $('#alEst', ov).value, resolucion: $('#alRes', ov).value } });
+          toast('Alerta actualizada.', 'ok'); cerrar(); render();
+        } catch (e) { toast(e.message, 'err'); }
+      })
+    });
+  }));
+}
+
+async function vistaManualCapacitaciones(v) {
+  const g = await api('/api/gobernanza');
+  const hoyIso = new Date().toISOString().slice(0, 10);
+  v.innerHTML = `
+    <div class="card"><div class="ch"><h3>Manual de Prevención PLA/FT</h3><button class="btn sm" id="btnNewMan">Nueva versión</button></div>
+      <div class="list">${(g.manuales || []).map((m) => `
+        <div class="it" style="flex-wrap:wrap">
+          <div class="sp"><b>v${esc(m.version)} · ${esc(m.titulo)}</b><div class="sub">Aprobado: ${esc(m.fechaAprobacion)} · Lecturas: ${(m.lecturas||[]).length} · SHA-256: <span class="mono">${esc((m.hashSha256||'').slice(0,16))}</span></div></div>
+          <span class="badge ${m.estado==='Vigente'?'b-ver':''}">${esc(m.estado)}</span>
+          <button class="btn g sm" data-lec="${esc(m.id)}">Registrar lectura</button>
+        </div>`).join('') || '<div class="empty">Sin manuales registrados</div>'}</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Capacitaciones PLA/FT del personal</h3><button class="btn sm" id="btnNewCap">Registrar capacitación</button></div>
+      <div class="list">${(g.capacitaciones || []).map((c) => {
+        const venc = c.vence && c.vence < hoyIso;
+        return `<div class="it"><div class="sp"><b>${esc(c.colaborador)}</b> · ${esc(c.tema)}<div class="sub">${esc(c.entidad||'')} · ${esc(c.horas||0)}h · Vence: ${esc(c.vence||'-')}</div></div><span class="badge ${venc?'b-rojo':'b-ver'}">${venc?'Vencida':'Vigente'}</span></div>`;
+      }).join('') || '<div class="empty">Sin capacitaciones registradas</div>'}</div>
+    </div>`;
+  $('#btnNewMan', v).addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar versión de Manual de Prevención',
+      cuerpo: `<div class="fg"><label class="f">Versión<input id="mV" value="2026.1"></label><label class="f">Título<input id="mT" value="Manual PLA/FT Notaría 81 (Decreto 298)"></label><label class="f">Fecha aprobación<input id="mF" type="date" value="${hoyIso}"></label><label class="f">Estado<select id="mE"><option>Vigente</option><option>Histórico</option></select></label></div>`,
+      pie: `<button class="btn" id="mSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#mSave', ov).addEventListener('click', async () => {
+        await api('/api/manuales', { body: { version: $('#mV', ov).value, titulo: $('#mT', ov).value, fechaAprobacion: $('#mF', ov).value, estado: $('#mE', ov).value } });
+        toast('Manual guardado.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+  $$('[data-lec]', v).forEach((b) => b.addEventListener('click', () => {
+    const colaborador = prompt('Nombre del funcionario que leyó el manual:');
+    if (!colaborador) return;
+    api(`/api/manuales/${encodeURIComponent(b.dataset.lec)}/lectura`, { body: { colaborador } }).then(() => { toast('Lectura registrada.', 'ok'); render(); });
+  }));
+  $('#btnNewCap', v).addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar capacitación PLA/FT',
+      cuerpo: `<div class="fg"><label class="f">Colaborador<input id="cCol"></label><label class="f">Tema<input id="cTem" value="Prevención LA/FT y PEP"></label><label class="f">Entidad<input id="cEnt" value="UAFE / Interna"></label><label class="f">Horas<input id="cHor" type="number" value="4"></label><label class="f">Fecha<input id="cFec" type="date" value="${hoyIso}"></label><label class="f">Vencimiento<input id="cVen" type="date"></label></div>`,
+      pie: `<button class="btn" id="cSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#cSave', ov).addEventListener('click', async () => {
+        await api('/api/capacitaciones', { body: { colaborador: $('#cCol', ov).value, tema: $('#cTem', ov).value, entidad: $('#cEnt', ov).value, horas: Number($('#cHor', ov).value), fecha: $('#cFec', ov).value, vence: $('#cVen', ov).value } });
+        toast('Capacitación registrada.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+}
+
 async function vistaDD(v) {
   const u = Number(S.config?.config?.umbral ?? 10000);
   const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
 
   if (S.ddPaso === 'anios') {
-    v.innerHTML = `<div class="card cp col"><h3>Debida Diligencia · Selecciona el año</h3><div class="grid g4">${anios.map((y) => `<button class="bkc" data-dd-anio="${y}"><span class="num" style="font-size:22px;font-weight:800">${y}</span><span class="x">Ver libros</span></button>`).join('')}</div></div>`;
+    v.innerHTML = `<div class="row"><button class="btn g sm" id="btnListasVig">Listas restrictivas y vigencia</button></div><div class="card cp col"><h3>Debida Diligencia · Selecciona el año</h3><div class="grid g4">${anios.map((y) => `<button class="bkc" data-dd-anio="${y}"><span class="num" style="font-size:22px;font-weight:800">${y}</span><span class="x">Ver libros</span></button>`).join('')}</div></div>`;
+    $('#btnListasVig', v)?.addEventListener('click', abrirModalListas);
     $$('[data-dd-anio]', v).forEach((b) => b.addEventListener('click', () => { S.ddAnio = b.dataset.ddAnio; S.ddPaso = 'libros'; render(); }));
     return;
   }
@@ -806,6 +1215,7 @@ async function vistaDD(v) {
         ${semHtml(p.riesgo?.nivel, p.riesgo?.puntaje)}
         <div class="row">
           <button class="btn sm" data-run="${esc(p.id)}">Hacer DD</button>
+          <button class="btn g sm" data-hom="${esc(p.id)}">Homónimos (${(p.dd?.coincidenciasListas||[]).length})</button>
           <button class="btn g sm" data-cap="${esc(p.id)}">Capturas</button>
           <button class="btn g sm" data-pep="${esc(p.id)}">${p.esPep ? 'Datos SISLAF' : 'PEP / Estado civil'}</button>
         </div>
@@ -824,9 +1234,18 @@ async function vistaDD(v) {
   }));
   $$('[data-cap]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.cap); if (p) abrirModalCapturas(p); }));
   $$('[data-pep]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.pep); if (p) abrirModalSislafPEP(acto, p); }));
+  $$('[data-hom]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.hom); if (p) abrirModalHomónimos(p, acto); }));
 }
 
-document.addEventListener('click', (e) => { if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload()); });
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload());
+  if (e.target.closest('[data-a="respaldo"]')) { try { LOCAL.exportarBovedaCifrada(); toast('Respaldo descargado.', 'ok'); } catch (err) { toast(err.message, 'err'); } }
+  if (e.target.closest('[data-a="bitacora"]')) {
+    const g = await api('/api/gobernanza');
+    const rows = (g.bitacora || []).slice(0, 80).map(b => `<tr><td class="mono">${esc(b.fecha.slice(0,19))}</td><td>${esc(b.accion)}</td><td>${esc(b.detalle)}</td><td class="mono">${esc(b.hash.slice(0,12))}</td></tr>`).join('');
+    modal({ titulo: 'Bitácora de auditoría (hash encadenado)', cuerpo: `<table class="tbl"><thead><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th>Hash</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Sin eventos</td></tr>'}</tbody></table>` });
+  }
+});
 function pantallaClave(modo, msg = '') {
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); S.modoClave = modo;
   $('#lcuerpo').innerHTML = modo === 'nueva'
