@@ -1,4 +1,4 @@
-const VERSION = 'n81-v5.3.0';
+const VERSION = 'n81-v5.4.0';
 const BASICOS = ['./', 'index.html', 'manifest.webmanifest', 'vendor/xlsx.full.min.js', 'iconos/icon-192.png', 'iconos/icon-512.png'];
 
 self.addEventListener('install', (e) => {
