@@ -1,4 +1,4 @@
-const VERSION = 'n81-v5.2.0';
+const VERSION = 'n81-v5.3.0';
 const BASICOS = ['./', 'index.html', 'manifest.webmanifest', 'vendor/xlsx.full.min.js', 'iconos/icon-192.png', 'iconos/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -21,36 +21,14 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-
-  const primeroRed =
-    req.mode === 'navigate' ||
-    /\/(index\.html)?$/.test(url.pathname) ||
-    url.pathname.endsWith('sw.js');
-
+  const primeroRed = req.mode === 'navigate' || /\/(index\.html)?$/.test(url.pathname) || url.pathname.endsWith('sw.js');
   if (primeroRed) {
     e.respondWith(
       fetch(req, { cache: 'no-store' })
-        .then((r) => {
-          if (r.ok) {
-            const cp = r.clone();
-            caches.open(VERSION).then((c) => c.put(req, cp));
-          }
-          return r;
-        })
+        .then((r) => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then((c) => c.put(req, cp)); } return r; })
         .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html')))
     );
   } else {
-    e.respondWith(
-      caches.match(req).then((r) =>
-        r ||
-        fetch(req).then((x) => {
-          if (x.ok) {
-            const cp = x.clone();
-            caches.open(VERSION).then((c) => c.put(req, cp));
-          }
-          return x;
-        })
-      )
-    );
+    e.respondWith(caches.match(req).then((r) => r || fetch(req)));
   }
 });
