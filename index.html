@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230F4C81%27/%3E%3Cpath d=%27M24 32l6 6 11-12%27 fill=%27none%27 stroke=%27%237DD3FC%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<title>Notaría 81 · Prevención PLA/FT</title>
+<title>Notaría 81 · Prevención PLA/FT (v4 · UAFE 2026-0017)</title>
 <style>
 :root{
   --bg:#F4F6F9;--sf:#FFFFFF;--sf2:#F8FAFC;--ink:#0F172A;--ink2:#334155;--mut:#64748B;--line:#E2E8F0;--line2:#CBD5E1;
@@ -94,10 +94,12 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
   .top{padding:10px 14px}.user span{display:none}
   #vista{padding:14px 12px 84px}
   .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
+  .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0}
   .bnav a.on{color:var(--pri)}
 }
+
+@media print{body{background:#fff}.side,.top,.bnav,#toasts{display:none!important}.card{box-shadow:none;border:1px solid #cbd5e1}}
 </style>
 </head>
 <body>
@@ -117,7 +119,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
   <div class="main">
     <header class="top">
       <h2 id="titulo">Índices</h2>
-      <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn g sm" data-a="respaldo">Respaldo</button><button class="btn g sm" data-a="bitacora">Bitácora</button><button class="btn t sm" data-a="salir">Salir</button></div>
+      <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn g sm" data-a="respaldo">Respaldo</button><button class="btn g sm" data-a="restaurar">Restaurar</button><button class="btn g sm" data-a="bitacora">Bitácora</button><button class="btn t sm" data-a="salir">Salir</button></div>
     </header>
     <main id="vista"></main>
   </div>
@@ -273,7 +275,11 @@ const bdVacia = () => ({
   proveedores: [], // Art. 23-24 Conozca a su proveedor
   reportesUafe: [], // Art. 27 RESU, NO RESU, ROS, NO ROS, RIA (custodia 10 años)
   iaoc: [], // Art. 31.7.3 Informe Anual del Oficial de Cumplimiento
-  expansionesGeo: [] // Art. 9.1 Informe de Expansión Geográfica
+  expansionesGeo: [], // Art. 9.1 Informe de Expansión Geográfica
+  supervisiones: [], // Art. 28-30 Requerimientos extra-situ / in-situ y Planes de Acción
+  auditorias: [], // Art. 6 / 31 Auditorías PLA/FT/FP
+  abstencionesRos: [], // Art. 18 / 26 Abstenciones de DD y ROS inmediato
+  checklist2026: {} // Estado de controles clave Res. UAFE-DG-2026-0017
 });
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
@@ -475,9 +481,107 @@ function exportarBovedaCifrada() {
   a.download = `RESPALDO_N81_${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
 }
+async function importarBoveda(jsonText) {
+  if (!DB || !CR.actual()) error('Bóveda bloqueada');
+  const parsed = JSON.parse(jsonText);
+  if (parsed?.app !== 'NOTARIA81_PLA' || !parsed?.db) error('Archivo de respaldo inválido.');
+  DB = { ...bdVacia(), ...parsed.db, config: { ...bdVacia().config, ...(parsed.db.config || {}) } };
+  await registrarBitacora('RESPALDO_RESTAURADO', `Restaurado desde ${parsed.exportado || 'archivo'}`);
+  await guardar();
+}
+async function verificarCadenaBitacora() {
+  const list = [...(DB.bitacora || [])].reverse();
+  let prev = 'GENESIS';
+  for (let i = 0; i < list.length; i++) {
+    const b = list[i];
+    if (b.hashPrevio !== prev) return { ok: false, indice: i, motivo: 'Enlace hashPrevio roto' };
+    const esperado = await sha256Hex(`${prev}|${b.fecha}|${b.operador}|${b.accion}|${b.detalle}`);
+    if (b.hash !== esperado) return { ok: false, indice: i, motivo: 'Hash alterado' };
+    prev = b.hash;
+  }
+  return { ok: true, total: list.length };
+}
 
 const trabajos = new Map();
 const R = [
+  ['GET', /^\/api\/integral$/, () => ({
+    supervisiones: DB.supervisiones || [],
+    auditorias: DB.auditorias || [],
+    abstencionesRos: DB.abstencionesRos || [],
+    checklist2026: DB.checklist2026 || {},
+    empleados: DB.empleados || [],
+    proveedores: DB.proveedores || [],
+    reportesUafe: DB.reportesUafe || [],
+    iaoc: DB.iaoc || [],
+    expansionesGeo: DB.expansionesGeo || [],
+    capacitaciones: DB.capacitaciones || [],
+    manuales: DB.manuales || [],
+    alertas: DB.alertas || [],
+    actosCount: Object.keys(DB.actos || {}).length,
+    personasCount: Object.keys(DB.personas || {}).length
+  })],
+  ['POST', /^\/api\/supervisiones$/, async (b) => {
+    const item = { id: nuevoId('SUP'), fechaRegistro: ahora(), ...b };
+    DB.supervisiones = DB.supervisiones || [];
+    DB.supervisiones.unshift(item);
+    await registrarBitacora('SUPERVISION_REGISTRADA', `${item.tipo || 'EXTRA-SITU'} · ${item.estado || 'ABIERTO'}`);
+    return { item };
+  }],
+  ['DELETE', /^\/api\/supervisiones\/([^/]+)$/, async (b, u, [id]) => {
+    DB.supervisiones = (DB.supervisiones || []).filter((x) => x.id !== id);
+    await registrarBitacora('SUPERVISION_ELIMINADA', id);
+    return { ok: true };
+  }],
+  ['POST', /^\/api\/auditorias$/, async (b) => {
+    const item = { id: nuevoId('AUD'), fechaRegistro: ahora(), ...b };
+    DB.auditorias = DB.auditorias || [];
+    DB.auditorias.unshift(item);
+    await registrarBitacora('AUDITORIA_REGISTRADA', `${item.tipo || 'INTERNA'} · ${item.anio || ''}`);
+    return { item };
+  }],
+  ['POST', /^\/api\/abstenciones-ros$/, async (b) => {
+    const item = { id: nuevoId('ROS'), fechaRegistro: ahora(), ...b };
+    DB.abstencionesRos = DB.abstencionesRos || [];
+    DB.abstencionesRos.unshift(item);
+    crearAlertaSiNoExiste({ tipo: 'ROS_ABSTENCION', severidad: 'ROJO', detalle: `Abstención/ROS: ${item.motivo || item.persona || ''}` });
+    await registrarBitacora('ABSTENCION_ROS_REGISTRADA', `${item.persona || ''} · ${item.acuse || 'PENDIENTE'}`);
+    return { item };
+  }],
+  ['POST', /^\/api\/checklist-2026$/, async (b) => {
+    DB.checklist2026 = DB.checklist2026 || {};
+    DB.checklist2026[b.clave] = !!b.valor;
+    marcarCambio();
+    return { checklist2026: DB.checklist2026 };
+  }],
+  ['DELETE', /^\/api\/empleados\/([^/]+)$/, async (b, u, [id]) => {
+    DB.empleados = (DB.empleados || []).filter((x) => x.id !== id);
+    await registrarBitacora('EMPLEADO_ELIMINADO', id);
+    return { ok: true };
+  }],
+  ['DELETE', /^\/api\/proveedores\/([^/]+)$/, async (b, u, [id]) => {
+    DB.proveedores = (DB.proveedores || []).filter((x) => x.id !== id);
+    await registrarBitacora('PROVEEDOR_ELIMINADO', id);
+    return { ok: true };
+  }],
+  ['DELETE', /^\/api\/reportes-uafe\/([^/]+)$/, async (b, u, [id]) => {
+    DB.reportesUafe = (DB.reportesUafe || []).filter((x) => x.id !== id);
+    await registrarBitacora('REPORTE_UAFE_ELIMINADO', id);
+    return { ok: true };
+  }],
+  ['POST', /^\/api\/actos-manual$/, async (b) => {
+    const id = `${b.libro || 'PRO'}-M-${norm(b.numero).replace(/\s+/g,'')}`;
+    const ivs = (b.intervinientes || []).map((iv) => { const p = upsertPersona(iv, id); return { personaId: p.id, nombre: p.nombre, identificacion: p.identificacion }; });
+    DB.actos[id] = { id, libro: b.libro || 'PRO', numero: String(b.numero), anio: String(b.anio), mes: String(b.mes).toUpperCase(), fecha: b.fecha || '', tipo: b.tipo || 'ACTO NOTARIAL', cuantia: Number(b.cuantia) || 0, intervinientes: ivs, origen: 'MANUAL' };
+    await registrarBitacora('TRAMITE_MANUAL', `${b.numero} · ${b.libro} ${b.mes} ${b.anio}`);
+    return { acto: DB.actos[id] };
+  }],
+  ['POST', /^\/api\/dd-masiva$/, async (b) => {
+    const ids = Array.isArray(b.personaIds) ? b.personaIds : [];
+    let n = 0;
+    for (const pid of ids) { if (DB.personas[pid]) { ejecutarDDAmpliada(pid); n++; } }
+    await registrarBitacora('DD_MASIVA', `${n} intervinientes evaluados`);
+    return { procesadas: n };
+  }],
   ['GET', /^\/api\/yo$/, () => ({ usuario: { nombre: DB.config.notaria.oficial || 'PAULA MATA CANEPA' } })],
   ['GET', /^\/api\/config$/, () => ({ config: DB.config })],
   ['GET', /^\/api\/periodos$/, (b, u) => {
@@ -694,7 +798,7 @@ async function manejar(metodo, url, body) {
   }
   error('Ruta no encontrada: ' + metodo + ' ' + camino);
 }
-return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarExcelDDAmpliada, exportarBovedaCifrada };
+return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarExcelDDAmpliada, exportarBovedaCifrada, importarBoveda, verificarCadenaBitacora };
 })();
 </script>
 <script>
@@ -866,11 +970,12 @@ async function descargarArchivoIndiceOriginal(anio, libro, mes) {
 
 function pintarNav(ruta) {
   const items = [
+    ['dashboard', 'Panel 2026'],
     ['indices', 'Índices'],
     ['dd', 'Debida diligencia'],
-    ['matriz', 'Matriz de riesgo'],
-    ['alertas', 'Alertas'],
-    ['manual-capacitaciones', 'Manual y cap.']
+    ['matriz', 'Matriz riesgo'],
+    ['alertas', 'Alertas/ROS'],
+    ['manual-capacitaciones', 'Gobernanza']
   ];
   $('#nav').innerHTML = `<div class="navg">Cumplimiento PLA/FT</div>` + items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
   $('#bnav').innerHTML = items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
@@ -879,13 +984,59 @@ async function render() {
   if (!S.usuario) return;
   const [, ruta = 'indices'] = location.hash.split('/');
   pintarNav(ruta);
-  const titulos = { indices: 'Índices', dd: 'Debida diligencia', matriz: 'Matriz de riesgo', alertas: 'Alertas y reportes', 'manual-capacitaciones': 'Manual y capacitaciones' };
+  const titulos = { dashboard: 'Panel 2026-0017', indices: 'Índices', dd: 'Debida diligencia', matriz: 'Matriz de riesgo', alertas: 'Alertas y reportes', 'manual-capacitaciones': 'Gobernanza y supervisión' };
   $('#titulo').textContent = titulos[ruta] || 'Índices';
   const v = $('#vista'); v.innerHTML = '<div class="sk"></div>';
-  const vistas = { indices: vistaIndices, dd: vistaDD, matriz: vistaMatriz, alertas: vistaAlertas, 'manual-capacitaciones': vistaManualCapacitaciones };
+  const vistas = { dashboard: vistaDashboard, indices: vistaIndices, dd: vistaDD, matriz: vistaMatriz, alertas: vistaAlertas, 'manual-capacitaciones': vistaManualCapacitaciones };
   await (vistas[ruta] || vistaIndices)(v);
 }
 window.addEventListener('hashchange', render);
+
+
+async function vistaDashboard(v) {
+  const d = (await api('/api/integral'));
+  const checks = [
+    ['manual_sislaft', 'Manual PLA/FT/FP aprobado con firma electrónica y cargado en SISLAFT (30 días)'],
+    ['datos_15d', 'Actualización de datos básicos/registrales en máximo 15 días'],
+    ['matrices_riesgo', 'Matrices de riesgo (general e individual) y monitoreo continuo'],
+    ['beneficiario_final', 'Identificación de Beneficiario Final y DD Reforzada (4.º consang. / 2.º afinidad)'],
+    ['empleados_13p', 'Conozca a su Empleado (13 puntos, listas y cambios en 15 días)'],
+    ['proveedores_dd', 'Conozca a su Proveedor (expedientes y actualización anual)'],
+    ['custodia_10a', 'Custodia 10 años de RESU, NO RESU, ROS, NO ROS, RIA y expedientes'],
+    ['iaoc_anual', 'Informe Anual del Oficial de Cumplimiento (IAOC) y plan de capacitación']
+  ];
+  const okCount = checks.filter(([k]) => !!d.checklist2026?.[k]).length;
+  const alertasAbiertas = (d.alertas || []).filter(a => a.estado === 'ABIERTA' || a.estado === 'EN_ANALISIS').length;
+  v.innerHTML = `
+    <div class="grid g4">
+      <div class="card cp"><div class="sub">Trámites indexados</div><div class="num" style="font-size:26px;font-weight:800">${d.actosCount}</div><div class="sub">${d.personasCount} intervinientes</div></div>
+      <div class="card cp"><div class="sub">Alertas activas</div><div class="num" style="font-size:26px;font-weight:800;color:${alertasAbiertas?'var(--rojo)':'var(--ver)'}">${alertasAbiertas}</div><div class="sub">${(d.abstencionesRos||[]).length} abstenciones/ROS</div></div>
+      <div class="card cp"><div class="sub">Reportes custodia 10a</div><div class="num" style="font-size:26px;font-weight:800">${(d.reportesUafe||[]).length}</div><div class="sub">RESU/ROS/RIA</div></div>
+      <div class="card cp"><div class="sub">Checklist 2026-0017</div><div class="num" style="font-size:26px;font-weight:800">${okCount}/${checks.length}</div><div class="sub">Controles marcados</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card cp col">
+        <div class="row" style="justify-content:space-between"><h3 style="margin:0">Checklist Res. UAFE-DG-2026-0017</h3><button class="btn g sm" onclick="window.print()">Imprimir / PDF</button></div>
+        <div class="list">${checks.map(([k, lbl]) => `
+          <label class="it" style="padding:10px 6px"><input type="checkbox" data-chk="${k}" ${d.checklist2026?.[k]?'checked':''} style="width:auto;min-height:auto"><span class="sp">${esc(lbl)}</span></label>`).join('')}</div>
+      </div>
+      <div class="card cp col">
+        <h3 style="margin:0">Plazos críticos de referencia</h3>
+        <table class="tbl"><thead><tr><th>Concepto</th><th>Plazo</th></tr></thead><tbody>
+          <tr><td>Registro inicial / actualización Manual SISLAFT</td><td><b>30 días</b></td></tr>
+          <tr><td>Actualización datos básicos / cambios empleado</td><td><b>15 días</b></td></tr>
+          <tr><td>Extra-situ: entrega certificada (prórroga)</td><td><b>5 días</b> (+3 días)</td></tr>
+          <tr><td>Reemplazo información aprobada</td><td><b>15 días laborables</b></td></tr>
+          <tr><td>Plan de Acción / In-situ financiero</td><td><b>60 días</b> / <b>1–3 días</b></td></tr>
+          <tr><td>Custodia documental obligatoria</td><td><b>10 años</b></td></tr>
+        </tbody></table>
+      </div>
+    </div>`;
+  $$('[data-chk]', v).forEach(cb => cb.addEventListener('change', async () => {
+    await api('/api/checklist-2026', { body: { clave: cb.dataset.chk, valor: cb.checked } });
+    toast('Checklist actualizado.', 'ok');
+  }));
+}
 
 async function vistaIndices(v) {
   const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
@@ -1299,7 +1450,7 @@ async function vistaMatriz(v) {
 }
 
 async function vistaAlertas(v) {
-  const [res, resRep, resIaoc] = await Promise.all([api('/api/alertas'), api('/api/reportes-uafe'), api('/api/iaoc')]);
+  const [res, resRep, resIaoc, dIntegral] = await Promise.all([api('/api/alertas'), api('/api/reportes-uafe'), api('/api/iaoc'), api('/api/integral')]);
   const alertas = res.alertas || [];
   const reportes = resRep.reportes || [];
   const expansiones = resIaoc.expansiones || [];
@@ -1328,6 +1479,10 @@ async function vistaAlertas(v) {
       <div class="list">${expansiones.map((e) => `
         <div class="it"><div class="sp"><b>${esc(e.zona)}</b><div class="sub">Riesgo: ${esc(e.nivelRiesgo)} · ${esc(e.sustento || '')}</div></div></div>`).join('') || '<div class="empty">Sin informes de expansión geográfica</div>'}</div>
     </div>`;
+    <div class="card"><div class="ch"><h3>Abstenciones de DD y ROS Inmediato (Arts. 18 / 26)</h3><button class="btn sm" style="background:var(--rojo);border-color:var(--rojo)" id="btnAddRos">+ Registrar abstención/ROS</button></div>
+      <div class="list">${(dIntegral.abstencionesRos || []).map((r) => `
+        <div class="it"><div class="sp"><b>${esc(r.persona || 'Sin nombre')}</b> · Acuse: ${esc(r.acuse || 'PENDIENTE')}<div class="sub">${esc(r.motivo || '')}</div></div><span class="badge b-rojo">ROS</span></div>`).join('') || '<div class="empty">Sin registros de abstención/ROS</div>'}</div>
+    </div>`;
   $('#btnAddRep', v)?.addEventListener('click', () => {
     modal({
       titulo: 'Registrar reporte UAFE / SISLAFT (Art. 27)',
@@ -1341,6 +1496,17 @@ async function vistaAlertas(v) {
       onOpen: (ov, cerrar) => $('#rpSave', ov).addEventListener('click', async () => {
         await api('/api/reportes-uafe', { body: { tipo: $('#rpTipo', ov).value, periodo: $('#rpPer', ov).value, fechaEnvio: $('#rpFec', ov).value, acuse: $('#rpAcu', ov).value } });
         toast('Reporte custodiado por 10 años.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+  $('#btnAddRos', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar Abstención de DD y ROS Inmediato',
+      cuerpo: `<div class="fg"><label class="f">Persona / Interviniente<input id="rsPer"></label><label class="f">N° Acuse / Oficio SISLAFT<input id="rsAcu"></label></div><label class="f">Motivo reservado (no alertar al cliente)<textarea id="rsMot" rows="3"></textarea></label>`,
+      pie: `<button class="btn" id="rsSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#rsSave', ov).addEventListener('click', async () => {
+        await api('/api/abstenciones-ros', { body: { persona: $('#rsPer', ov).value, acuse: $('#rsAcu', ov).value, motivo: $('#rsMot', ov).value } });
+        toast('Abstención/ROS registrada.', 'ok'); cerrar(); render();
       })
     });
   });
@@ -1381,7 +1547,7 @@ async function vistaAlertas(v) {
 }
 
 async function vistaManualCapacitaciones(v) {
-  const [g, iaocRes, empRes, provRes] = await Promise.all([api('/api/gobernanza'), api('/api/iaoc'), api('/api/empleados'), api('/api/proveedores')]);
+  const [g, iaocRes, empRes, provRes, dIntegral] = await Promise.all([api('/api/gobernanza'), api('/api/iaoc'), api('/api/empleados'), api('/api/proveedores'), api('/api/integral')]);
   const hoyIso = new Date().toISOString().slice(0, 10);
   v.innerHTML = `
     <div class="card"><div class="ch"><h3>Manual de Prevención PLA/FT</h3><button class="btn sm" id="btnNewMan">Nueva versión</button></div>
@@ -1397,7 +1563,7 @@ async function vistaManualCapacitaciones(v) {
         const venc = c.vence && c.vence < hoyIso;
         return `<div class="it"><div class="sp"><b>${esc(c.colaborador)}</b> · ${esc(c.tema)}<div class="sub">${esc(c.entidad||'')} · ${esc(c.horas||0)}h · Vence: ${esc(c.vence||'-')}</div></div><span class="badge ${venc?'b-rojo':'b-ver'}">${venc?'Vencida':'Vigente'}</span></div>`;
       }).join('') || '<div class="empty">Sin capacitaciones registradas</div>'}</div>
-    </div>`;
+    </div>
     <div class="card"><div class="ch"><h3>Informe Anual del Oficial de Cumplimiento · IAOC (Art. 31.7.3)</h3><button class="btn sm" id="btnNewIaoc">+ Registrar IAOC</button></div>
       <div class="list">${(iaocRes.informes || []).map((inf) => `
         <div class="it"><div class="sp"><b>IAOC ${esc(inf.anio)} · ${esc(inf.estado || 'PRESENTADO')}</b><div class="sub">Declaración/Firma: ${esc(inf.firma || 'Pendiente')} · Resumen: ${esc(inf.resumen || '')}</div></div><button type="button" class="btn g sm" data-iaoc-xls="${esc(inf.id)}">Exportar XLS</button></div>`).join('') || '<div class="empty">Sin informes IAOC registrados</div>'}</div>
@@ -1409,6 +1575,14 @@ async function vistaManualCapacitaciones(v) {
     <div class="card"><div class="ch"><h3>Conozca a su Proveedor (Art. 23–24 · Act. anual)</h3><button class="btn sm" id="btnNewProv">+ Registrar proveedor</button></div>
       <div class="list">${(provRes.proveedores || []).map((p) => `
         <div class="it"><div class="sp"><b>${esc(p.nombre)}</b> · ${esc(p.tipo || 'NATURAL')}<div class="sub">RUC/ID: ${esc(p.ruc || '-')} · Actividad: ${esc(p.actividad || '-')} · Listas: ${esc(p.listas || 'Verificadas')}</div></div></div>`).join('') || '<div class="empty">Sin proveedores registrados</div>'}</div>
+    </div>`;
+    <div class="card"><div class="ch"><h3>Supervisión UAFE (Extra-situ / In-situ) y Planes de Acción</h3><button class="btn sm" id="btnNewSup">+ Registrar requerimiento</button></div>
+      <div class="list">${(dIntegral.supervisiones || []).map((s) => `
+        <div class="it"><div class="sp"><b>${esc(s.tipo || 'EXTRA-SITU')} · ${esc(s.estado || 'ABIERTO')}</b><div class="sub">Vence: ${esc(s.vence || '-')} · Plan acción (≤60d): ${esc(s.planAccion || '-')}</div></div><button class="btn g sm" data-del-sup="${esc(s.id)}">Eliminar</button></div>`).join('') || '<div class="empty">Sin requerimientos de supervisión</div>'}</div>
+    </div>
+    <div class="card"><div class="ch"><h3>Auditorías PLA/FT/FP (Internas / Externas)</h3><button class="btn g sm" id="btnNewAud">+ Registrar auditoría</button></div>
+      <div class="list">${(dIntegral.auditorias || []).map((a) => `
+        <div class="it"><div class="sp"><b>${esc(a.tipo || 'INTERNA')} · ${esc(a.anio || '')}</b><div class="sub">Auditor: ${esc(a.auditor || '-')} · Hallazgos: ${esc(a.hallazgos || '-')}</div></div></div>`).join('') || '<div class="empty">Sin auditorías registradas</div>'}</div>
     </div>`;
   $('#btnNewMan', v).addEventListener('click', () => {
     modal({
@@ -1467,6 +1641,29 @@ async function vistaManualCapacitaciones(v) {
     });
   });
 
+  $$('[data-del-sup]', v).forEach(b => b.addEventListener('click', async () => { await api(`/api/supervisiones/${encodeURIComponent(b.dataset.delSup)}`, { method: 'DELETE' }); render(); }));
+  $('#btnNewSup', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Requerimiento de Supervisión UAFE (Arts. 28–30)',
+      cuerpo: `<div class="fg"><label class="f">Tipo<select id="spTip"><option>EXTRA-SITU (5 días)</option><option>IN-SITU (1-3 días)</option><option>PLAN DE ACCIÓN (≤60 días)</option></select></label><label class="f">Estado<select id="spEst"><option>ABIERTO</option><option>EN_REVISION</option><option>CERRADO</option></select></label><label class="f">Fecha límite<input id="spVen" type="date"></label></div><label class="f">Plan de acción / observaciones<textarea id="spPla" rows="2"></textarea></label>`,
+      pie: `<button class="btn" id="spSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#spSave', ov).addEventListener('click', async () => {
+        await api('/api/supervisiones', { body: { tipo: $('#spTip', ov).value, estado: $('#spEst', ov).value, vence: $('#spVen', ov).value, planAccion: $('#spPla', ov).value } });
+        toast('Supervisión registrada.', 'ok'); cerrar(); render();
+      })
+    });
+  });
+  $('#btnNewAud', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar Auditoría PLA/FT/FP',
+      cuerpo: `<div class="fg"><label class="f">Tipo<select id="auTip"><option>INTERNA</option><option>EXTERNA</option></select></label><label class="f">Año<input id="auAni" value="${new Date().getFullYear()}"></label><label class="f">Auditor / Firma<input id="auAud"></label></div><label class="f">Hallazgos y recomendaciones<textarea id="auHal" rows="2"></textarea></label>`,
+      pie: `<button class="btn" id="auSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#auSave', ov).addEventListener('click', async () => {
+        await api('/api/auditorias', { body: { tipo: $('#auTip', ov).value, anio: $('#auAni', ov).value, auditor: $('#auAud', ov).value, hallazgos: $('#auHal', ov).value } });
+        toast('Auditoría registrada.', 'ok'); cerrar(); render();
+      })
+    });
+  });
   $('#btnNewCap', v).addEventListener('click', () => {
     modal({
       titulo: 'Registrar capacitación PLA/FT',
@@ -1521,7 +1718,7 @@ async function vistaDD(v) {
     const detalles = await Promise.all(actos.map((a) => api(`/api/actos/${encodeURIComponent(a.id)}`)));
     const volverA = (S.ddLibro === 'PRO' || S.ddLibro === 'DIL') ? 'tramos' : 'libros';
     v.innerHTML = `<div class="row"><button class="back" id="ddBackT">← Volver</button></div>
-      <div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${esc(S.ddAnio)} (${actos.length})</h3></div>
+      <div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${esc(S.ddAnio)} (${actos.length})</h3><div class="row"><input id="ddSearch" placeholder="Buscar trámite o interviniente..." style="width:240px;min-height:32px"><button class="btn g sm" id="btnAddActoManual">+ Trámite manual</button></div></div>
       <div class="list">${actos.map((a, i) => {
         const ps = detalles[i]?.personas || [];
         const completo = ps.length > 0 && ps.every((p) => !!p.dd);
@@ -1532,6 +1729,21 @@ async function vistaDD(v) {
         </div>`;
       }).join('') || '<div class="empty">Sin trámites en este tramo</div>'}</div></div>`;
     $('#ddBackT', v).addEventListener('click', () => { S.ddPaso = volverA; render(); });
+  $('#ddSearch', v)?.addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    $$('[data-tr]', v).forEach(el => { el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+  });
+  $('#btnAddActoManual', v)?.addEventListener('click', () => {
+    modal({
+      titulo: 'Registrar trámite manual',
+      cuerpo: `<div class="fg"><label class="f">N° Trámite<input id="amNum"></label><label class="f">Mes<select id="amMes">${MESES.map(m=>`<option ${m===MESES[hoy.getMonth()]?'selected':''}>${m}</option>`).join('')}</select></label><label class="f">Cuantía ($)<input id="amCua" type="number" value="0"></label><label class="f">Acto<input id="amTip" value="COMPRAVENTA"></label><label class="f">Interviniente (Nombre)<input id="amNom"></label><label class="f">Cédula/RUC<input id="amId"></label></div>`,
+      pie: `<button class="btn" id="amSave">Guardar</button>`,
+      onOpen: (ov, cerrar) => $('#amSave', ov).addEventListener('click', async () => {
+        await api('/api/actos-manual', { body: { libro: S.ddLibro, anio: S.ddAnio, numero: $('#amNum', ov).value, mes: $('#amMes', ov).value, cuantia: Number($('#amCua', ov).value), tipo: $('#amTip', ov).value, intervinientes: [{ nombre: $('#amNom', ov).value, identificacion: $('#amId', ov).value }] } });
+        toast('Trámite registrado.', 'ok'); cerrar(); render();
+      })
+    });
+  });
     $$('[data-unif]', v).forEach((b) => b.addEventListener('click', async (e) => {
       e.stopPropagation();
       const det = await api(`/api/actos/${encodeURIComponent(b.dataset.unif)}`);
@@ -1580,10 +1792,18 @@ async function vistaDD(v) {
 document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload());
   if (e.target.closest('[data-a="respaldo"]')) { try { LOCAL.exportarBovedaCifrada(); toast('Respaldo descargado.', 'ok'); } catch (err) { toast(err.message, 'err'); } }
+  if (e.target.closest('[data-a="restaurar"]')) {
+    const [f] = await pedirArchivo({ accept: '.json' }); if (!f) return;
+    try { await LOCAL.importarBoveda(await f.text()); toast('Respaldo restaurado.', 'ok'); render(); } catch (err) { toast(err.message, 'err', 6000); }
+  }
   if (e.target.closest('[data-a="bitacora"]')) {
     const g = await api('/api/gobernanza');
     const rows = (g.bitacora || []).slice(0, 80).map(b => `<tr><td class="mono">${esc(b.fecha.slice(0,19))}</td><td>${esc(b.accion)}</td><td>${esc(b.detalle)}</td><td class="mono">${esc(b.hash.slice(0,12))}</td></tr>`).join('');
-    modal({ titulo: 'Bitácora de auditoría (hash encadenado)', cuerpo: `<table class="tbl"><thead><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th>Hash</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Sin eventos</td></tr>'}</tbody></table>` });
+    const ver = await LOCAL.verificarCadenaBitacora();
+    modal({
+      titulo: `Bitácora de auditoría · Integridad: ${ver.ok ? 'VÁLIDA (' + ver.total + ')' : 'FALLO: ' + ver.motivo}`,
+      cuerpo: `<table class="tbl"><thead><tr><th>Fecha</th><th>Acción</th><th>Detalle</th><th>Hash</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Sin eventos</td></tr>'}</tbody></table>`
+    });
   }
 });
 function pantallaClave(modo, msg = '') {
