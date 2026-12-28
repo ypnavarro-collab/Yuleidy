@@ -263,14 +263,19 @@ const MATRICES_BASE_UAFE = {
   '2025': {
     modo: 'historico',
     anio: '2025',
-    archivoNombre: 'Matriz_Riesgos_PLA_FT_Notaria81_2025_Base.xlsx',
+    archivoNombre: 'Matriz de riesgos_institucional_2025.xlsx',
     fechaSubida: '2025-12-31T00:00:00.000Z',
-    hashSha256: 'base2025-uafe-dg-2026-0017',
-    notas: 'Base histórica 2025 pendiente de adjuntar Excel/índice real de la Notaría 81.',
+    hashSha256: 'inst2025-paula-mata-canepa-doanda',
+    notas: 'Matriz institucional 2025 (Riesgos Gestión Plus · Área Cumplimiento · PAULA MATA CANEPA).',
     filas: [
-      { id: 'M25-01', fecha: '2025-01-15', factor: 'Cliente', origen: 'Externo', riesgo: 'Interviniente con coincidencia real o potencial en listas ONU/OFAC/INTERPOL', control: 'Validación de listas vigente + descarte documentado de homónimos', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 2, impacto: 5, inherente: 10, efectividad: 80, residual: 2.0 },
-      { id: 'M25-02', fecha: '2025-01-15', factor: 'Cliente', origen: 'Externo', riesgo: 'Cliente PEP o familiar/vinculado sin declaración de origen de fondos', control: 'Formulario PEP SISLAF + verificación de cargo y entorno', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 3, impacto: 4, inherente: 12, efectividad: 70, residual: 3.6 },
-      { id: 'M25-03', fecha: '2025-01-15', factor: 'Producto o servicio', origen: 'Interno', riesgo: 'Trámite >= umbral (USD 10.000) o fraccionamiento en escrituras/protocolos', control: 'Alerta automática de cuantía + revisión de coherencia', responsable: 'Oficial de Cumplimiento', periodicidad: 'Mensual', probabilidad: 4, impacto: 4, inherente: 16, efectividad: 75, residual: 4.0 }
+      { id: 'R25-01', fecha: '2025-01-15', factor: 'Cliente', origen: 'Interno', riesgo: 'Errores u omisiones internas en verificación documental, actividad económica o actualización de información del cliente', control: 'DOANDA Compliance + Identificación Ciudadana + DD Normal/Ampliada + monitoreo mensual', responsable: 'Matrizadores / Oficial de Cumplimiento', periodicidad: 'Cada vez que se presente', probabilidad: 3, impacto: 3, inherente: 9, efectividad: 92, residual: 2.0 },
+      { id: 'R25-02', fecha: '2025-01-15', factor: 'Cliente', origen: 'Externo', riesgo: 'Ingreso de clientes con información falsa, inconsistente o no verificable para ocultar origen de fondos', control: 'DOANDA Compliance + biométrico + DD Ampliada + monitoreo actos alto riesgo', responsable: 'Oficial de Cumplimiento', periodicidad: 'Diaria', probabilidad: 4, impacto: 4, inherente: 16, efectividad: 85, residual: 6.0 },
+      { id: 'R25-03', fecha: '2025-01-15', factor: 'Producto o servicio', origen: 'Interno', riesgo: 'Fallas internas en ejecución del servicio, registro de operaciones o controles sobre el producto', control: 'Revisión documental previa cuantía + coherencia avalúo/capacidad + monitoreo mensual', responsable: 'Matrizadores / Oficial de Cumplimiento', periodicidad: 'Cada vez que se presente', probabilidad: 3, impacto: 3, inherente: 9, efectividad: 85, residual: 2.0 },
+      { id: 'R25-04', fecha: '2025-01-15', factor: 'Producto o servicio', origen: 'Externo', riesgo: 'Uso indebido del producto/servicio por terceros para canalizar fondos de origen ilícito', control: 'Verificación origen lícito en actos inmobiliarios/alto valor + DD reforzada', responsable: 'Oficial de Cumplimiento', periodicidad: 'Cada vez que se presente', probabilidad: 4, impacto: 4, inherente: 16, efectividad: 92, residual: 6.0 },
+      { id: 'R25-05', fecha: '2025-01-15', factor: 'Canal de distribución', origen: 'Interno', riesgo: 'Uso incorrecto o no autorizado del canal interno de atención o registro de operaciones', control: 'Registro obligatorio medio de pago + validación transferencias + revisión mensual', responsable: 'Matrizadores / Oficial de Cumplimiento', periodicidad: 'Cada vez que se presente', probabilidad: 1, impacto: 2, inherente: 2, efectividad: 85, residual: 2.0 },
+      { id: 'R25-06', fecha: '2025-01-15', factor: 'Canal de distribución', origen: 'Externo', riesgo: 'Intentos de fraude, suplantación o manipulación externa del canal de atención', control: 'Validación comprobantes transferencia + origen fondos terceros + revisión reforzada', responsable: 'Matrizadores / Oficial de Cumplimiento', periodicidad: 'Cada vez que se presente', probabilidad: 3, impacto: 3, inherente: 9, efectividad: 85, residual: 2.0 },
+      { id: 'R25-07', fecha: '2025-01-15', factor: 'Zona geográfica', origen: 'Interno', riesgo: 'Clasificación incorrecta de jurisdicciones o falta de actualización de listas de riesgo', control: 'Verificación domicilio (provincia/cantón) + coherencia jurisdicción + revisión mensual', responsable: 'Oficial de Cumplimiento', periodicidad: 'Cada vez que se presente', probabilidad: 1, impacto: 2, inherente: 2, efectividad: 85, residual: 2.0 },
+      { id: 'R25-08', fecha: '2025-01-15', factor: 'Zona geográfica', origen: 'Externo', riesgo: 'Ingreso de clientes o transacciones de jurisdicciones de alto riesgo o no cooperantes', control: 'Listas internacionales (OFAC, ONU, UE) + apostilla/documentos extranjeros + coherencia', responsable: 'Oficial de Cumplimiento', periodicidad: 'Diaria', probabilidad: 3, impacto: 3, inherente: 9, efectividad: 85, residual: 4.0 }
     ]
   },
   '2026': {
@@ -292,7 +297,7 @@ const MATRICES_BASE_UAFE = {
 
 const bdVacia = () => ({
   config: {
-    notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', canton: 'Guayaquil', provincia: 'Guayas', notario: '', registroNotario: '', oficial: 'PAULA MATA CANEPA', cedulaOficial: '', codigoUafe: '', correoOficial: '', telefonoOficial: '' },
+    notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', canton: 'Guayaquil', provincia: 'Guayas', notario: '', registroNotario: '', oficial: 'PAULA MATA CANEPA', area: 'Cumplimiento', cedulaOficial: '', codigoUafe: '', correoOficial: '', telefonoOficial: '' },
     umbral: 10000,
     vigenciaListasDias: 30,
     matriz: {
