@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -1485,7 +1484,7 @@ async function vistaAlertas(v) {
     <div class="card"><div class="ch"><h3>Informes de Expansión Geográfica (Art. 9.1)</h3><button class="btn g sm" id="btnAddGeo">+ Nuevo informe</button></div>
       <div class="list">${expansiones.map((e) => `
         <div class="it"><div class="sp"><b>${esc(e.zona)}</b><div class="sub">Riesgo: ${esc(e.nivelRiesgo)} · ${esc(e.sustento || '')}</div></div></div>`).join('') || '<div class="empty">Sin informes de expansión geográfica</div>'}</div>
-    </div>`;
+    </div>
     <div class="card"><div class="ch"><h3>Abstenciones de DD y ROS Inmediato (Arts. 18 / 26)</h3><button class="btn sm" style="background:var(--rojo);border-color:var(--rojo)" id="btnAddRos">+ Registrar abstención/ROS</button></div>
       <div class="list">${(dIntegral.abstencionesRos || []).map((r) => `
         <div class="it"><div class="sp"><b>${esc(r.persona || 'Sin nombre')}</b> · Acuse: ${esc(r.acuse || 'PENDIENTE')}<div class="sub">${esc(r.motivo || '')}</div></div><span class="badge b-rojo">ROS</span></div>`).join('') || '<div class="empty">Sin registros de abstención/ROS</div>'}</div>
@@ -1582,7 +1581,7 @@ async function vistaManualCapacitaciones(v) {
     <div class="card"><div class="ch"><h3>Conozca a su Proveedor (Art. 23–24 · Act. anual)</h3><button class="btn sm" id="btnNewProv">+ Registrar proveedor</button></div>
       <div class="list">${(provRes.proveedores || []).map((p) => `
         <div class="it"><div class="sp"><b>${esc(p.nombre)}</b> · ${esc(p.tipo || 'NATURAL')}<div class="sub">RUC/ID: ${esc(p.ruc || '-')} · Actividad: ${esc(p.actividad || '-')} · Listas: ${esc(p.listas || 'Verificadas')}</div></div></div>`).join('') || '<div class="empty">Sin proveedores registrados</div>'}</div>
-    </div>`;
+    </div>
     <div class="card"><div class="ch"><h3>Supervisión UAFE (Extra-situ / In-situ) y Planes de Acción</h3><button class="btn sm" id="btnNewSup">+ Registrar requerimiento</button></div>
       <div class="list">${(dIntegral.supervisiones || []).map((s) => `
         <div class="it"><div class="sp"><b>${esc(s.tipo || 'EXTRA-SITU')} · ${esc(s.estado || 'ABIERTO')}</b><div class="sub">Vence: ${esc(s.vence || '-')} · Plan acción (≤60d): ${esc(s.planAccion || '-')}</div></div><button class="btn g sm" data-del-sup="${esc(s.id)}">Eliminar</button></div>`).join('') || '<div class="empty">Sin requerimientos de supervisión</div>'}</div>
