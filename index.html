@@ -258,6 +258,38 @@ function analizarIndice(b64, nombreArchivo, op = {}) {
 }
 
 let DB = null, tGuardar = null;
+
+const MATRICES_BASE_UAFE = {
+  '2025': {
+    modo: 'historico',
+    anio: '2025',
+    archivoNombre: 'Matriz_Riesgos_PLA_FT_Notaria81_2025_Base.xlsx',
+    fechaSubida: '2025-12-31T00:00:00.000Z',
+    hashSha256: 'base2025-uafe-dg-2026-0017',
+    notas: 'Base histórica 2025 pendiente de adjuntar Excel/índice real de la Notaría 81.',
+    filas: [
+      { id: 'M25-01', fecha: '2025-01-15', factor: 'Cliente', origen: 'Externo', riesgo: 'Interviniente con coincidencia real o potencial en listas ONU/OFAC/INTERPOL', control: 'Validación de listas vigente + descarte documentado de homónimos', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 2, impacto: 5, inherente: 10, efectividad: 80, residual: 2.0 },
+      { id: 'M25-02', fecha: '2025-01-15', factor: 'Cliente', origen: 'Externo', riesgo: 'Cliente PEP o familiar/vinculado sin declaración de origen de fondos', control: 'Formulario PEP SISLAF + verificación de cargo y entorno', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 3, impacto: 4, inherente: 12, efectividad: 70, residual: 3.6 },
+      { id: 'M25-03', fecha: '2025-01-15', factor: 'Producto o servicio', origen: 'Interno', riesgo: 'Trámite >= umbral (USD 10.000) o fraccionamiento en escrituras/protocolos', control: 'Alerta automática de cuantía + revisión de coherencia', responsable: 'Oficial de Cumplimiento', periodicidad: 'Mensual', probabilidad: 4, impacto: 4, inherente: 16, efectividad: 75, residual: 4.0 }
+    ]
+  },
+  '2026': {
+    modo: 'vigente',
+    anio: '2026',
+    notas: 'Matriz vigente 2026 alineada a Resolución Nro. UAFE-DG-2026-0017.',
+    filas: [
+      { id: 'MR-01', fecha: '2026-01-10', factor: 'Cliente', origen: 'Externo', riesgo: 'Interviniente con coincidencia real o potencial en listas ONU/OFAC/INTERPOL', control: 'Validación de listas vigente + descarte documentado de homónimos', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 2, impacto: 5, inherente: 10, efectividad: 80, residual: 2.0 },
+      { id: 'MR-02', fecha: '2026-01-10', factor: 'Cliente', origen: 'Externo', riesgo: 'Cliente PEP o familiar/vinculado sin declaración de origen de fondos', control: 'Formulario PEP SISLAF + verificación de cargo y entorno', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 3, impacto: 4, inherente: 12, efectividad: 70, residual: 3.6 },
+      { id: 'MR-03', fecha: '2026-01-10', factor: 'Cliente', origen: 'Externo', riesgo: 'Estructura societaria opaca o falta de identificación de Beneficiario Final', control: 'Exigencia de cadena accionaria y acta de beneficiario final', responsable: 'Notario / Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 3, impacto: 4, inherente: 12, efectividad: 65, residual: 4.2 },
+      { id: 'MR-04', fecha: '2026-01-10', factor: 'Producto o servicio', origen: 'Interno', riesgo: 'Trámite >= umbral (USD 10.000) o fraccionamiento en escrituras/protocolos', control: 'Alerta automática de cuantía + revisión de coherencia', responsable: 'Oficial de Cumplimiento', periodicidad: 'Mensual', probabilidad: 4, impacto: 4, inherente: 16, efectividad: 75, residual: 4.0 },
+      { id: 'MR-05', fecha: '2026-01-10', factor: 'Producto o servicio', origen: 'Externo', riesgo: 'Compraventa o poder con precio fuera de mercado o pago no trazable', control: 'Cruce con avalúo/referencias + respaldo de medio de pago', responsable: 'Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 3, impacto: 4, inherente: 12, efectividad: 60, residual: 4.8 },
+      { id: 'MR-06', fecha: '2026-01-10', factor: 'Canal de distribución', origen: 'Interno', riesgo: 'Tramitación urgente o presión para omitir verificaciones documentales', control: 'Checklist obligatorio previo a firma + registro de excepciones', responsable: 'Notario / Oficial de Cumplimiento', periodicidad: 'Por trámite', probabilidad: 3, impacto: 3, inherente: 9, efectividad: 70, residual: 2.7 },
+      { id: 'MR-07', fecha: '2026-01-10', factor: 'Zona geográfica', origen: 'Externo', riesgo: 'Intervinientes o fondos vinculados a zonas de mayor riesgo o jurisdicciones opacas', control: 'Evaluación geográfica + DD reforzada en operaciones transfronterizas', responsable: 'Oficial de Cumplimiento', periodicidad: 'Trimestral', probabilidad: 2, impacto: 4, inherente: 8, efectividad: 65, residual: 2.8 },
+      { id: 'MR-08', fecha: '2026-01-10', factor: 'Cliente', origen: 'Interno', riesgo: 'Colaborador o proveedor con cambios no reportados o listas desactualizadas', control: 'Conozca a su Empleado/Proveedor + actualización periódica', responsable: 'Oficial de Cumplimiento', periodicidad: 'Semestral', probabilidad: 2, impacto: 3, inherente: 6, efectividad: 75, residual: 1.5 }
+    ]
+  }
+};
+
 const bdVacia = () => ({
   config: {
     notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', canton: 'Guayaquil', provincia: 'Guayas', notario: '', registroNotario: '', oficial: 'PAULA MATA CANEPA', cedulaOficial: '', codigoUafe: '', correoOficial: '', telefonoOficial: '' },
@@ -277,7 +309,7 @@ const bdVacia = () => ({
   manuales: [], // { id, version, titulo, fechaAprobacion, estado, hashSha256, archivoNombre, lecturas: [] }
   capacitaciones: [], // { id, colaborador, cargo, tema, entidad, horas, fecha, vence, certificadoNombre }
   bitacora: [], // { id, fecha, operador, accion, detalle, hashPrevio, hash }
-  matricesAnuales: {}, // { '2025': { modo: 'historico', archivoNombre, fechaSubida, hashSha256 }, '2026': { modo: 'vigente', filas: [] } }
+  matricesAnuales: JSON.parse(JSON.stringify(MATRICES_BASE_UAFE)),
   empleados: [], // Art. 21-22 Conozca a su empleado
   proveedores: [], // Art. 23-24 Conozca a su proveedor
   reportesUafe: [], // Art. 27 RESU, NO RESU, ROS, NO ROS, RIA (custodia 10 años)
@@ -1345,7 +1377,7 @@ async function vistaMatriz(v) {
       <div class="row" style="justify-content:space-between">
         <div>
           <h3 style="margin:0">Matriz de Riesgo por Año</h3>
-          <div class="sub">${esPasado ? 'Año histórico: solo carga y descarga de archivo.' : 'Año en vigencia: alimenta información y genera el Excel.'}</div>
+          <div class="sub">${esPasado ? 'Año histórico: solo carga y descarga de archivo (incluye base de referencia 2025).' : 'Año en vigencia: alimenta información y genera el Excel (incluye matriz base 2026).'}</div>
         </div>
         <div class="row">
           <select id="selMatAnio" style="width:auto">${anios.map(y => `<option value="${y}" ${y===sel?'selected':''}>${y}${y===anioVigente?' (Vigente)':' (Histórico)'}</option>`).join('')}</select>
