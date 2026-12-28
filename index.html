@@ -267,7 +267,8 @@ const bdVacia = () => ({
   excepciones: [], // { id, fecha, actoId, personaId, nivel, motivo, operador }
   manuales: [], // { id, version, titulo, fechaAprobacion, estado, hashSha256, archivoNombre, lecturas: [] }
   capacitaciones: [], // { id, colaborador, cargo, tema, entidad, horas, fecha, vence, certificadoNombre }
-  bitacora: [] // { id, fecha, operador, accion, detalle, hashPrevio, hash }
+  bitacora: [], // { id, fecha, operador, accion, detalle, hashPrevio, hash }
+  matricesAnuales: {} // { '2025': { modo: 'historico', archivoNombre, fechaSubida, hashSha256 }, '2026': { modo: 'vigente', filas: [] } }
 });
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
@@ -580,6 +581,53 @@ const R = [
     await registrarBitacora('MANUAL_LECTURA', `${m.version} · ${b.colaborador}`);
     return { manual: m };
   }],
+  ['GET', /^\/api\/matrices$/, () => ({
+    anioVigente: String(new Date().getFullYear()),
+    matrices: DB.matricesAnuales || {}
+  })],
+  ['POST', /^\/api\/matrices\/([^/]+)\/archivo$/, async (b, u, [anio]) => {
+    const hashSha256 = await sha256Hex(`${anio}|${b.nombre}|${b.base64.length}`);
+    DB.matricesAnuales = DB.matricesAnuales || {};
+    DB.matricesAnuales[anio] = {
+      modo: 'historico',
+      archivoNombre: b.nombre,
+      fechaSubida: ahora(),
+      hashSha256
+    };
+    await IDB.put('archivos', `matriz_hist:${anio}`, { nombre: b.nombre, base64: b.base64 });
+    await registrarBitacora('MATRIZ_HISTORICA_SUBIDA', `${anio} · ${b.nombre}`);
+    return { matriz: DB.matricesAnuales[anio] };
+  }],
+  ['POST', /^\/api\/matrices\/([^/]+)\/fila$/, async (b, u, [anio]) => {
+    DB.matricesAnuales = DB.matricesAnuales || {};
+    const cur = DB.matricesAnuales[anio] || { modo: 'vigente', filas: [] };
+    cur.modo = 'vigente';
+    cur.filas = cur.filas || [];
+    const prob = Number(b.probabilidad) || 1;
+    const imp = Number(b.impacto) || 1;
+    const efect = Math.min(100, Math.max(0, Number(b.efectividad) || 0));
+    const inherente = prob * imp;
+    const residual = Number((inherente * (1 - efect / 100)).toFixed(2));
+    const fila = {
+      id: nuevoId('MR'),
+      fecha: ahora().slice(0, 10),
+      factor: b.factor || 'Cliente',
+      origen: b.origen || 'Interno',
+      riesgo: b.riesgo || '',
+      control: b.control || '',
+      responsable: b.responsable || DB.config.notaria.oficial,
+      periodicidad: b.periodicidad || 'Mensual',
+      probabilidad: prob,
+      impacto: imp,
+      inherente,
+      efectividad: efect,
+      residual
+    };
+    cur.filas.unshift(fila);
+    DB.matricesAnuales[anio] = cur;
+    await registrarBitacora('MATRIZ_FILA_AGREGADA', `${anio} · ${fila.factor} · ${fila.riesgo}`);
+    return { matriz: cur };
+  }],
   ['POST', /^\/api\/capacitaciones$/, async (b) => {
     const c = { id: nuevoId('CAP'), ...b };
     DB.capacitaciones.unshift(c);
@@ -614,7 +662,8 @@ const hoy = new Date();
 const S = {
   usuario: null, config: null,
   idxPaso: 'anios', idxAnio: String(hoy.getFullYear()), idxLibro: 'PRO',
-  ddPaso: 'anios', ddAnio: null, ddLibro: null, ddTramo: 'ALL', ddActoId: null
+  ddPaso: 'anios', ddAnio: null, ddLibro: null, ddTramo: 'ALL', ddActoId: null,
+  matrizAnio: null
 };
 const semHtml = (nivel, pts) => nivel ? `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${NIV[nivel] || nivel}${pts != null ? ` · ${pts}` : ''}</span>` : '<span class="sem s-null"><i class="dot"></i>Sin DD</span>';
 function toast(msg, tipo = '', ms = 3800) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.textContent = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); return el; }
@@ -1000,30 +1049,141 @@ async function abrirModalHomónimos(p, acto) {
   });
 }
 
+async function exportarMatrizExcel(anio, data) {
+  if (!window.XLSX) return toast('No se cargó XLSX.', 'err');
+  const filas = (data?.filas || []).map((f, i) => ({
+    '#': i + 1,
+    Fecha: f.fecha,
+    Factor: f.factor,
+    Origen: f.origen,
+    Riesgo: f.riesgo,
+    Control: f.control,
+    Responsable: f.responsable,
+    Periodicidad: f.periodicidad,
+    Probabilidad: f.probabilidad,
+    Impacto: f.impacto,
+    'Riesgo Inherente': f.inherente,
+    'Efectividad (%)': f.efectividad,
+    'Riesgo Residual': f.residual
+  }));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(filas.length ? filas : [{ Aviso: 'Sin filas alimentadas aún' }]);
+  XLSX.utils.book_append_sheet(wb, ws, `MATRIZ_${anio}`);
+
+  // Segunda hoja: resumen de alertas del año
+  const resAl = await api('/api/alertas');
+  const alertasAnio = (resAl.alertas || []).filter((a) => String(a.fecha || '').startsWith(String(anio)));
+  const wsAl = XLSX.utils.json_to_sheet(alertasAnio.length ? alertasAnio.map((a) => ({
+    ID: a.id, Fecha: a.fecha, Tipo: a.tipo, Severidad: a.severidad, Estado: a.estado, Detalle: a.detalle, Resolucion: a.resolucion || ''
+  })) : [{ Aviso: 'Sin alertas registradas en el año' }]);
+  XLSX.utils.book_append_sheet(wb, wsAl, `ALERTAS_${anio}`);
+  XLSX.writeFile(wb, `Matriz_Riesgos_Notaria81_${anio}.xlsx`);
+  toast(`Excel ${anio} generado.`, 'ok');
+}
+
 async function vistaMatriz(v) {
+  const res = await api('/api/matrices');
+  const anioVigente = res.anioVigente;
+  const matrices = res.matrices || {};
+  const anios = [];
+  for (let y = Number(anioVigente); y >= 2020; y--) anios.push(String(y));
+  const sel = S.matrizAnio || anioVigente;
+  const esPasado = Number(sel) < Number(anioVigente);
+  const actual = matrices[sel] || (esPasado ? { modo: 'historico' } : { modo: 'vigente', filas: [] });
+
   const cf = S.config?.config || {};
   const m = cf.matriz || { version: '2026.1', pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 }, overrideListaRealRojo: true };
-  v.innerHTML = `<div class="card cp col">
-    <h3>Parametrización de Matriz de Riesgo</h3>
-    <div class="fg">
-      <label class="f">Versión<input id="mVer" value="${esc(m.version || '2026.1')}"></label>
-      <label class="f">Umbral cuantía ($)<input id="mUmb" type="number" value="${esc(cf.umbral ?? 10000)}"></label>
-      <label class="f">Vigencia listas (días)<input id="mVig" type="number" value="${esc(cf.vigenciaListasDias ?? 30)}"></label>
-      <label class="f">Peso Cliente/PEP (%)<input id="pCli" type="number" value="${esc(m.pesos?.cliente ?? 35)}"></label>
-      <label class="f">Peso Acto/Cuantía (%)<input id="pAct" type="number" value="${esc(m.pesos?.acto ?? 30)}"></label>
-      <label class="f">Peso Canal (%)<input id="pCan" type="number" value="${esc(m.pesos?.canal ?? 15)}"></label>
-      <label class="f">Peso Geografía (%)<input id="pGeo" type="number" value="${esc(m.pesos?.geografia ?? 20)}"></label>
-      <label class="f">VERDE hasta<input id="uVer" type="number" value="${esc(m.umbrales?.verdeMax ?? 34)}"></label>
-      <label class="f">NARANJA hasta<input id="uNar" type="number" value="${esc(m.umbrales?.naranjaMax ?? 64)}"></label>
+
+  v.innerHTML = `
+    <div class="card cp col">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h3 style="margin:0">Matriz de Riesgo por Año</h3>
+          <div class="sub">${esPasado ? 'Año histórico: solo carga y descarga de archivo.' : 'Año en vigencia: alimenta información y genera el Excel.'}</div>
+        </div>
+        <div class="row">
+          <select id="selMatAnio" style="width:auto">${anios.map(y => `<option value="${y}" ${y===sel?'selected':''}>${y}${y===anioVigente?' (Vigente)':' (Histórico)'}</option>`).join('')}</select>
+          ${esPasado
+            ? `<button class="btn sm" id="btnSubHist">Subir Excel ${sel}</button>
+               ${actual.archivoNombre ? `<button class="btn g sm" id="btnBajarHist">Descargar ${esc(actual.archivoNombre)}</button>` : ''}`
+            : `<button class="btn sm" id="btnAddFila">+ Alimentar fila</button>
+               <button class="btn g sm" id="btnGenExcel">Generar Excel ${sel}</button>`
+          }
+        </div>
+      </div>
+      ${esPasado
+        ? `<div class="sub">Estado: <b>${actual.archivoNombre ? `Archivado (${esc(actual.archivoNombre)})` : 'Sin archivo histórico cargado'}</b>${actual.hashSha256 ? ` · SHA-256: <span class="mono">${esc(actual.hashSha256.slice(0,16))}</span>` : ''}</div>`
+        : `<table class="tbl"><thead><tr><th>Factor</th><th>Riesgo</th><th>Control</th><th>Prob.</th><th>Imp.</th><th>Inherente</th><th>Efect. %</th><th>Residual</th></tr></thead><tbody>
+            ${(actual.filas || []).map(f => `<tr><td>${esc(f.factor)}</td><td>${esc(f.riesgo)}</td><td>${esc(f.control)}</td><td class="num">${f.probabilidad}</td><td class="num">${f.impacto}</td><td class="num">${f.inherente}</td><td class="num">${f.efectividad}%</td><td class="num"><b>${f.residual}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">Aún no has alimentado filas para este año.</td></tr>'}
+          </tbody></table>`
+      }
     </div>
-    <div class="row">
-      <button class="btn" id="btnSaveMat">Guardar matriz</button>
-      <button class="btn g" id="btnRecalcMat">Recalcular DD existentes</button>
-      <button class="btn g" id="btnExcepcion">Registrar excepción / aprobación</button>
-    </div>
-  </div>`;
+    <div class="card cp col">
+      <h3>Parametrización de Matriz de Riesgo (Operativa)</h3>
+      <div class="fg">
+        <label class="f">Versión<input id="mVer" value="${esc(m.version || '2026.1')}"></label>
+        <label class="f">Umbral cuantía ($)<input id="mUmb" type="number" value="${esc(cf.umbral ?? 10000)}"></label>
+        <label class="f">Vigencia listas (días)<input id="mVig" type="number" value="${esc(cf.vigenciaListasDias ?? 30)}"></label>
+        <label class="f">Peso Cliente/PEP (%)<input id="pCli" type="number" value="${esc(m.pesos?.cliente ?? 35)}"></label>
+        <label class="f">Peso Acto/Cuantía (%)<input id="pAct" type="number" value="${esc(m.pesos?.acto ?? 30)}"></label>
+        <label class="f">Peso Canal (%)<input id="pCan" type="number" value="${esc(m.pesos?.canal ?? 15)}"></label>
+        <label class="f">Peso Geografía (%)<input id="pGeo" type="number" value="${esc(m.pesos?.geografia ?? 20)}"></label>
+        <label class="f">VERDE hasta<input id="uVer" type="number" value="${esc(m.umbrales?.verdeMax ?? 34)}"></label>
+        <label class="f">NARANJA hasta<input id="uNar" type="number" value="${esc(m.umbrales?.naranjaMax ?? 64)}"></label>
+      </div>
+      <div class="row">
+        <button class="btn" id="btnSaveMat">Guardar matriz</button>
+        <button class="btn g" id="btnRecalcMat">Recalcular DD existentes</button>
+        <button class="btn g" id="btnExcepcion">Registrar excepción / aprobación</button>
+      </div>
+    </div>`;
+
+  $('#selMatAnio', v).addEventListener('change', (e) => { S.matrizAnio = e.target.value; render(); });
+  $('#btnSubHist', v)?.addEventListener('click', async () => {
+    const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.csv' }); if (!f) return;
+    const base64 = await leerB64(f);
+    await api(`/api/matrices/${sel}/archivo`, { body: { nombre: f.name, base64 } });
+    toast('Matriz histórica archivada.', 'ok'); render();
+  });
+  $('#btnBajarHist', v)?.addEventListener('click', async () => {
+    const rec = await IDB.get('archivos', `matriz_hist:${sel}`);
+    if (!rec?.base64) return toast('Archivo no encontrado.', 'err');
+    const bin = atob(rec.base64), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([u]));
+    a.download = rec.nombre; a.click();
+  });
+  $('#btnGenExcel', v)?.addEventListener('click', () => exportarMatrizExcel(sel, actual));
+  $('#btnAddFila', v)?.addEventListener('click', () => {
+    modal({
+      titulo: `Alimentar Matriz ${sel}`,
+      cuerpo: `<div class="fg">
+        <label class="f">Factor<select id="mfFac"><option>Cliente</option><option>Producto o servicio</option><option>Canal de distribución</option><option>Zona geográfica</option></select></label>
+        <label class="f">Origen<select id="mfOri"><option>Interno</option><option>Externo</option></select></label>
+        <label class="f">Probabilidad (1-5)<input id="mfPro" type="number" min="1" max="5" value="3"></label>
+        <label class="f">Impacto (1-5)<input id="mfImp" type="number" min="1" max="5" value="3"></label>
+        <label class="f">Efectividad control (%)<input id="mfEfe" type="number" min="0" max="100" value="70"></label>
+        <label class="f">Periodicidad<input id="mfPer" value="Mensual"></label>
+      </div>
+      <label class="f">Descripción del riesgo<input id="mfRie"></label>
+      <label class="f">Control aplicado<input id="mfCon"></label>`,
+      pie: `<button class="btn" id="mfSave">Guardar fila</button>`,
+      onOpen: (ov, cerrar) => $('#mfSave', ov).addEventListener('click', async () => {
+        await api(`/api/matrices/${sel}/fila`, {
+          body: {
+            factor: $('#mfFac', ov).value, origen: $('#mfOri', ov).value,
+            probabilidad: $('#mfPro', ov).value, impacto: $('#mfImp', ov).value,
+            efectividad: $('#mfEfe', ov).value, periodicidad: $('#mfPer', ov).value,
+            riesgo: $('#mfRie', ov).value, control: $('#mfCon', ov).value
+          }
+        });
+        toast('Fila agregada a la matriz.', 'ok'); cerrar(); render();
+      })
+    });
+  });
   $('#btnSaveMat', v).addEventListener('click', async () => {
-    const res = await api('/api/config/matriz', {
+    const resCfg = await api('/api/config/matriz', {
       method: 'PATCH',
       body: {
         umbral: Number($('#mUmb', v).value),
@@ -1035,7 +1195,7 @@ async function vistaMatriz(v) {
         }
       }
     });
-    S.config = res; toast('Matriz guardada.', 'ok');
+    S.config = resCfg; toast('Matriz guardada.', 'ok');
   });
   $('#btnRecalcMat', v).addEventListener('click', async () => {
     const r = await api('/api/matriz/recalcular', { method: 'POST' });
