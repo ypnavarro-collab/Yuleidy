@@ -7,8 +7,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Notaría 81">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230F4C81%27/%3E%3Cpath d=%27M24 32l6 6 11-12%27 fill=%27none%27 stroke=%27%237DD3FC%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <title>Notaría 81 · Prevención PLA/FT (Matriz Automática)</title>
 <style>
@@ -47,22 +45,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cp{padding:18px}.ch{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ch h3{margin:0;font-size:15px}.sub{color:var(--mut);font-size:12.5px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:10px}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
 .btn:hover{background:var(--pri2)}
 .btn.g{background:var(--sf);color:var(--ink2);border-color:var(--line2)}.btn.g:hover{background:var(--sf2)}
 .btn.t{background:transparent;border-color:transparent;color:var(--pri);padding:6px 8px}
 .btn.sm{padding:5px 10px;font-size:12.5px;min-height:30px}.btn.lg{padding:11px 18px;font-size:14.5px;min-height:44px}.btn.w{width:100%}
-input,select,textarea{border:1px solid var(--line2);background:var(--sf);border-radius:9px;padding:8px 11px;min-height:38px;width:100%}
-label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2);min-width:0}
-.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+input,select{border:1px solid var(--line2);background:var(--sf);border-radius:9px;padding:8px 11px;min-height:38px;width:100%}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--grisS);color:var(--ink2)}
-.b-ver{background:var(--verS);color:var(--verT);border:1px solid #86EFAC}.b-nar{background:var(--narS);color:var(--narT)}.b-rojo{background:var(--rojoS);color:var(--rojoT)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;background:var(--gris)}
 .d-ROJO{background:var(--rojo)}.d-NARANJA{background:var(--nar)}.d-VERDE{background:var(--ver)}
 .sem{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;padding:3px 10px 3px 7px;border-radius:999px;white-space:nowrap}
-.s-ROJO{background:var(--rojoS);color:var(--rojoT)}.s-NARANJA{background:var(--narS);color:var(--narT)}.s-VERDE{background:var(--verS);color:var(--verT)}.s-null{background:var(--grisS);color:var(--mut)}
+.s-ROJO{background:var(--rojoS);color:var(--rojoT)}.s-NARANJA{background:var(--narS);color:var(--narT)}.s-VERDE{background:var(--verS);color:var(--verT)}
 .list{display:flex;flex-direction:column}
 .it{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer}
 .it:last-child{border-bottom:0}.it:hover{background:var(--sf2)}
@@ -78,8 +74,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 #toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 36px))}
 .toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--sh2);font-size:13px}
 .toast.err{background:#7F1D1D}.toast.ok{background:#14532D}
-.sk{background:linear-gradient(90deg,#eef2f6,#f8fafc,#eef2f6);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:10px;height:84px}
-@keyframes sk{to{background-position:-200% 0}}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;border:0;background:none;padding:0}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 .tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left}
@@ -89,9 +83,8 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 @media (max-width:900px){
   #app{grid-template-columns:1fr}.side{display:none}
   .top{padding:10px 14px}.user span{display:none}
-  #vista{padding:14px 12px 84px}
-  .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}
-  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
+  #vista{padding:14px 12px 84px}.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0}
   .bnav a.on{color:var(--pri)}
 }
@@ -113,7 +106,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
   </aside>
   <div class="main">
     <header class="top">
-      <h2 id="titulo">Índices</h2>
+      <h2 id="titulo">Matriz de riesgo</h2>
       <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn g sm" data-a="respaldo">Respaldo</button><button class="btn g sm" data-a="restaurar">Restaurar</button><button class="btn g sm" data-a="bitacora">Bitácora</button><button class="btn t sm" data-a="salir">Salir</button></div>
     </header>
     <main id="vista"></main>
@@ -254,6 +247,32 @@ const bdVacia = () => ({
   },
   actos: {}, personas: {}, cargas: [], listas: {}, alertas: [], bitacora: [], matricesAnuales: {}
 });
+function normalizarDB(raw) {
+  const base = bdVacia();
+  const d = (raw && typeof raw === 'object') ? raw : {};
+  return {
+    ...base,
+    ...d,
+    config: {
+      ...base.config,
+      ...(d.config || {}),
+      notaria: { ...base.config.notaria, ...(d.config?.notaria || {}) },
+      matriz: {
+        ...base.config.matriz,
+        ...(d.config?.matriz || {}),
+        pesos: { ...base.config.matriz.pesos, ...(d.config?.matriz?.pesos || {}) },
+        umbrales: { ...base.config.matriz.umbrales, ...(d.config?.matriz?.umbrales || {}) }
+      }
+    },
+    actos: d.actos && typeof d.actos === 'object' ? d.actos : {},
+    personas: d.personas && typeof d.personas === 'object' ? d.personas : {},
+    cargas: Array.isArray(d.cargas) ? d.cargas : [],
+    listas: d.listas && typeof d.listas === 'object' ? d.listas : {},
+    alertas: Array.isArray(d.alertas) ? d.alertas : [],
+    bitacora: Array.isArray(d.bitacora) ? d.bitacora : [],
+    matricesAnuales: d.matricesAnuales && typeof d.matricesAnuales === 'object' ? d.matricesAnuales : {}
+  };
+}
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
   clearTimeout(tGuardar); tGuardar = null;
@@ -263,7 +282,7 @@ async function guardar() {
 async function iniciar() {
   if (DB) return;
   const rec = await IDB.get('kv', 'bdc');
-  DB = rec ? JSON.parse(new TextDecoder().decode(await CR.descifrar(rec))) : bdVacia();
+  DB = rec ? normalizarDB(JSON.parse(new TextDecoder().decode(await CR.descifrar(rec)))) : bdVacia();
   await guardar();
 }
 const ITER = 600000, VERIF = 'N81-CLAVE-OK';
@@ -286,21 +305,20 @@ function upsertPersona(iv, actoId) {
   const id = iv.identificacion && iv.identificacion.length >= 5 ? iv.identificacion : 'N-' + hcorto(norm(iv.nombre));
   let p = DB.personas[id];
   if (!p) p = DB.personas[id] = { id, identificacion: iv.identificacion || '', nombre: iv.nombre || '(sin nombre)', esPep: false, actos: [], dd: null, riesgo: null };
+  if (!Array.isArray(p.actos)) p.actos = [];
   if (actoId && !p.actos.includes(actoId)) p.actos.push(actoId);
   return p;
 }
 function crearAlertaSiNoExiste({ tipo, severidad = 'NARANJA', actoId = '', personaId = '', detalle = '' }) {
   if (DB.alertas.some((a) => a.tipo === tipo && a.actoId === actoId && a.personaId === personaId)) return null;
-  const al = { id: nuevoId('AL'), fecha: ahora(), tipo, severidad, actoId, personaId, detalle };
-  DB.alertas.unshift(al);
-  return al;
+  DB.alertas.unshift({ id: nuevoId('AL'), fecha: ahora(), tipo, severidad, actoId, personaId, detalle });
 }
 function evaluarListasPersona(p) {
   const matches = [];
-  const pNom = norm(p.nombre), pId = limpiarId(p.identificacion);
+  const pNom = norm(p?.nombre), pId = limpiarId(p?.identificacion);
   for (const [fuente, lst] of Object.entries(DB.listas || {})) {
-    for (const r of (lst.registros || [])) {
-      const rId = limpiarId(r.id), rNom = norm(r.nombre);
+    for (const r of (lst?.registros || [])) {
+      const rId = limpiarId(r?.id), rNom = norm(r?.nombre);
       if (pId && rId && pId === rId) matches.push({ fuente, tipo: 'EXACTA_ID', nombreLista: r.nombre });
       else if (pNom && rNom && (pNom === rNom || (pNom.length > 8 && rNom.includes(pNom)) || (rNom.length > 8 && pNom.includes(rNom)))) matches.push({ fuente, tipo: 'HOMONIMO', nombreLista: r.nombre });
     }
@@ -308,17 +326,13 @@ function evaluarListasPersona(p) {
   return matches;
 }
 
-/**
- * MOTOR AUTOMÁTICO DE MATRIZ POR AÑO (sin pedir porcentajes ni datos manuales)
- * Deriva los 4 factores directamente de DB.actos y DB.personas del año.
- */
 function calcularMatrizAutomaticaPorAnio(anio) {
-  const y = String(anio || new Date().getFullYear());
+  const y = String(anio || '2025');
   const umbral = Number(DB.config?.umbral ?? 10000);
   const pesos = DB.config?.matriz?.pesos || { cliente: 35, acto: 30, canal: 15, geografia: 20 };
   const umbrales = DB.config?.matriz?.umbrales || { verdeMax: 34, naranjaMax: 64 };
 
-  const actos = Object.values(DB.actos || {}).filter((a) => String(a.anio) === y);
+  const actos = Object.values(DB.actos || {}).filter((a) => a && String(a.anio) === y);
   const personaIds = new Set();
   let sumaCuantia = 0, actosUmbral = 0, actosSensibles = 0, canalSensibles = 0, geoSensibles = 0;
 
@@ -330,7 +344,7 @@ function calcularMatrizAutomaticaPorAnio(anio) {
     if (/COMPRAVENTA|DONACION|HIPOTECA|CESION|FIDEICOMISO|CONSTITUCION|LIQUIDACION/i.test(tipo)) actosSensibles++;
     if (/PODER|MANDATO|REVOCATORIA|RATIFICACION/i.test(tipo)) canalSensibles++;
     if (/EXTRANJER|APOSTILL|CONSULAR|INTERNACIONAL|OFFSHORE/i.test(tipo + ' ' + (a.origen || ''))) geoSensibles++;
-    for (const iv of (a.intervinientes || [])) if (iv.personaId) personaIds.add(iv.personaId);
+    for (const iv of (a.intervinientes || [])) if (iv?.personaId) personaIds.add(iv.personaId);
   }
 
   const personas = [...personaIds].map((id) => DB.personas?.[id]).filter(Boolean);
@@ -347,56 +361,34 @@ function calcularMatrizAutomaticaPorAnio(anio) {
     if (ms.some((m) => m.tipo === 'EXACTA_ID' || p.descartesListas?.[m.fuente + ':' + m.nombreLista] === 'ALERTA_REAL')) alertasReales++;
   }
 
-  const totalActos = actos.length;
-  const totalPersonas = personas.length;
+  const totalActos = actos.length, totalPersonas = personas.length;
   const ratio = (n, d) => (d > 0 ? n / d : 0);
 
-  // Scores automáticos (0-100)
   const scoreCliente = totalActos ? Math.min(100, Math.round(18 + ratio(pepCount, totalPersonas || 1) * 180 + ratio(bfPendiente, juridicasCount || 1) * 45 + ratio(matchesCount, totalPersonas || 1) * 220 + alertasReales * 35)) : 10;
   const scoreProducto = totalActos ? Math.min(100, Math.round(18 + ratio(actosUmbral, totalActos) * 170 + ratio(actosSensibles, totalActos) * 90)) : 10;
   const scoreCanal = totalActos ? Math.min(100, Math.round(15 + ratio(canalSensibles, totalActos) * 140)) : 10;
   const scoreGeo = totalActos ? Math.min(100, Math.round(15 + ratio(geoSensibles, totalActos) * 180 + (juridicasCount > 0 ? 6 : 0))) : 10;
 
-  // Efectividad de control estimada automáticamente según cobertura DD/listas
   const efectCliente = totalPersonas ? Math.min(95, Math.max(55, Math.round(88 - ratio(matchesCount, totalPersonas) * 25))) : 80;
-  const efectProducto = 82;
-  const efectCanal = 84;
-  const efectGeo = 80;
-
   const armarFila = (factor, score, efect, desc, ctrl) => {
     const prob = Math.max(1, Math.min(5, Math.round(score / 20) || 1));
     const imp = factor === 'Cliente' && alertasReales > 0 ? 5 : (score >= 65 ? 4 : score >= 35 ? 3 : 2);
     const inherente = prob * imp;
-    const residual = Number((inherente * (1 - efect / 100)).toFixed(2));
-    return { factor, riesgo: desc, control: ctrl, probabilidad: prob, impacto: imp, inherente, efectividad: efect, residual, score };
+    return { factor, riesgo: desc, control: ctrl, probabilidad: prob, impacto: imp, inherente, efectividad: efect, residual: Number((inherente * (1 - efect / 100)).toFixed(2)), score };
   };
 
   const filas = [
     armarFila('Cliente', scoreCliente, efectCliente, `${totalPersonas} intervinientes · ${pepCount} PEP · ${bfPendiente} BF pend. · ${matchesCount} listas`, 'Cruce automático de listas + DD'),
-    armarFila('Producto o servicio', scoreProducto, efectProducto, `${totalActos} trámites · ${actosUmbral} ≥ umbral · ${actosSensibles} sensibles`, 'Control de umbral y actos sensibles'),
-    armarFila('Canal de distribución', scoreCanal, efectCanal, `${canalSensibles} poderes/mandatos estimados desde índices`, 'Validación de comparecencia y facultades'),
-    armarFila('Zona geográfica', scoreGeo, efectGeo, `${geoSensibles} referencias internacionales/apostilla en índices`, 'Revisión de jurisdicción y sustento')
+    armarFila('Producto o servicio', scoreProducto, 82, `${totalActos} trámites · ${actosUmbral} ≥ umbral · ${actosSensibles} sensibles`, 'Control de umbral y actos sensibles'),
+    armarFila('Canal de distribución', scoreCanal, 84, `${canalSensibles} poderes/mandatos estimados desde índices`, 'Validación de comparecencia y facultades'),
+    armarFila('Zona geográfica', scoreGeo, 80, `${geoSensibles} referencias internacionales/apostilla en índices`, 'Revisión de jurisdicción y sustento')
   ];
 
   const puntajeGlobal = Math.round((scoreCliente * (pesos.cliente ?? 35) + scoreProducto * (pesos.acto ?? 30) + scoreCanal * (pesos.canal ?? 15) + scoreGeo * (pesos.geografia ?? 20)) / 100);
   let nivelGlobal = puntajeGlobal <= umbrales.verdeMax ? 'VERDE' : puntajeGlobal <= umbrales.naranjaMax ? 'NARANJA' : 'ROJO';
   if (DB.config?.matriz?.overrideListaRealRojo && alertasReales > 0) nivelGlobal = 'ROJO';
 
-  const resultado = {
-    anio: y,
-    totalActos,
-    totalPersonas,
-    sumaCuantia: Number(sumaCuantia.toFixed(2)),
-    actosUmbral,
-    pepCount,
-    bfPendiente,
-    matchesCount,
-    alertasReales,
-    puntajeGlobal,
-    nivelGlobal,
-    filas,
-    calculadoEn: ahora()
-  };
+  const resultado = { anio: y, totalActos, totalPersonas, sumaCuantia: Number(sumaCuantia.toFixed(2)), actosUmbral, pepCount, bfPendiente, matchesCount, alertasReales, puntajeGlobal, nivelGlobal, filas, calculadoEn: ahora() };
   DB.matricesAnuales[y] = resultado;
   marcarCambio();
   return resultado;
@@ -415,7 +407,6 @@ function confirmarImportacion(an) {
     const id = `${an.libro}-${norm(r.numero).replace(/\s+/g,'')}`;
     if ((Number(r.cuantia) || 0) >= umbral) crearAlertaSiNoExiste({ tipo: 'MONTO', severidad: 'NARANJA', actoId: id, detalle: `Trámite ${r.numero} ≥ $${umbral}.` });
   });
-  // Recalcular matriz del año automáticamente al subir índices
   const matriz = calcularMatrizAutomaticaPorAnio(an.anio);
   return { carga, matriz };
 }
@@ -424,8 +415,7 @@ function ejecutarDD(personaId) {
   const p = DB.personas[personaId]; if (!p) error('Persona no encontrada');
   const ms = evaluarListasPersona(p);
   const nivel = ms.some((m) => m.tipo === 'EXACTA_ID') ? 'ROJO' : (p.esPep || ms.length ? 'NARANJA' : 'VERDE');
-  const puntaje = nivel === 'ROJO' ? 90 : nivel === 'NARANJA' ? 52 : 18;
-  p.riesgo = { nivel, puntaje };
+  p.riesgo = { nivel, puntaje: nivel === 'ROJO' ? 90 : nivel === 'NARANJA' ? 52 : 18 };
   p.dd = { fecha: new Date().toLocaleString('es-EC'), coincidencias: ms.length };
   const actoRef = Object.values(DB.actos).find((a) => (p.actos || []).includes(a.id));
   if (actoRef) calcularMatrizAutomaticaPorAnio(actoRef.anio);
@@ -434,26 +424,19 @@ function ejecutarDD(personaId) {
 }
 
 function exportarMatrizExcel(anio) {
+  if (!window.XLSX) error('No se cargó XLSX.');
   const m = calcularMatrizAutomaticaPorAnio(anio);
-  const filas = m.filas.map((f) => ({
-    Año: m.anio, Factor: f.factor, Detalle: f.riesgo, Control: f.control,
-    Probabilidad: f.probabilidad, Impacto: f.impacto, Inherente: f.inherente,
-    'Efectividad %': f.efectividad, Residual: f.residual, Score: f.score
-  }));
+  const filas = m.filas.map((f) => ({ Año: m.anio, Factor: f.factor, Detalle: f.riesgo, Control: f.control, Probabilidad: f.probabilidad, Impacto: f.impacto, Inherente: f.inherente, 'Efectividad %': f.efectividad, Residual: f.residual, Score: f.score }));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), `MATRIZ_${m.anio}`);
   XLSX.writeFile(wb, `Matriz_Riesgos_UAFE_${m.anio}.xlsx`);
 }
 
 function consolidadoAnual(anio) {
+  if (!window.XLSX) error('No se cargó XLSX.');
   const u = DB.config.umbral;
   const actos = Object.values(DB.actos).filter((a) => a.anio === String(anio));
-  const filas = actos.map((a) => ({
-    Año: +a.anio, Mes: a.mes, Libro: LIBROS[a.libro]?.nombre || a.libro, Fecha: a.fecha,
-    'N° Trámite': a.numero, 'Acto / Contrato': a.tipo, Cuantía: a.cuantia,
-    '≥ $10.000': a.cuantia >= u ? 'SÍ' : 'NO',
-    Intervinientes: a.intervinientes.map((i) => i.nombre).join(' ; ')
-  }));
+  const filas = actos.map((a) => ({ Año: +a.anio, Mes: a.mes, Libro: LIBROS[a.libro]?.nombre || a.libro, Fecha: a.fecha, 'N° Trámite': a.numero, 'Acto / Contrato': a.tipo, Cuantía: a.cuantia, '≥ $10.000': a.cuantia >= u ? 'SÍ' : 'NO', Intervinientes: (a.intervinientes || []).map((i) => i.nombre).join(' ; ') }));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas.length ? filas : [{ Mensaje: 'Sin registros' }]), 'CONSOLIDADO');
   XLSX.writeFile(wb, `Consolidado_Indices_${anio}.xlsx`);
@@ -466,7 +449,7 @@ function exportarBovedaCifrada() {
 async function importarBoveda(jsonText) {
   const parsed = JSON.parse(jsonText);
   if (parsed?.app !== 'NOTARIA81_PLA' || !parsed?.db) error('Respaldo inválido.');
-  DB = { ...bdVacia(), ...parsed.db };
+  DB = normalizarDB(parsed.db);
   await guardar();
 }
 
@@ -481,13 +464,13 @@ const R = [
     return { anio, grid };
   }],
   ['GET', /^\/api\/actos$/, (b, u) => { const sp = new URL(u, 'http://x').searchParams; return { actos: Object.values(DB.actos).filter((a) => (!sp.get('anio') || a.anio === sp.get('anio')) && (!sp.get('libro') || a.libro === sp.get('libro'))) }; }],
-  ['GET', /^\/api\/actos\/([^/]+)$/, (b, u, [id]) => { const acto = DB.actos[id]; if (!acto) error('Trámite no encontrado'); return { acto, personas: acto.intervinientes.map((i) => DB.personas[i.personaId]).filter(Boolean) }; }],
+  ['GET', /^\/api\/actos\/([^/]+)$/, (b, u, [id]) => { const acto = DB.actos[id]; if (!acto) error('Trámite no encontrado'); return { acto, personas: (acto.intervinientes || []).map((i) => DB.personas[i.personaId]).filter(Boolean) }; }],
   ['POST', /^\/api\/personas\/([^/]+)\/investigar$/, (b, u, [id]) => ({ persona: ejecutarDD(id) })],
   ['POST', /^\/api\/indices\/analizar$/, (b) => { const an = analizarIndice(b.base64, b.nombre, b), id = nuevoId('A'); trabajos.set(id, an); return { id, analisis: an }; }],
   ['POST', /^\/api\/indices\/confirmar$/, (b) => { const an = trabajos.get(b.id); if (!an) error('Análisis expirado'); return confirmarImportacion(an); }],
   ['GET', /^\/api\/matriz\/auto$/, (b, u) => {
     const anio = new URL(u, 'http://x').searchParams.get('anio') || '2025';
-    const todos = Object.values(DB.actos || {});
+    const todos = Object.values(DB.actos || {}).filter(Boolean);
     const aniosDisponibles = [...new Set(todos.map((a) => String(a.anio)).filter(Boolean))].sort().reverse();
     return { matriz: calcularMatrizAutomaticaPorAnio(anio), aniosDisponibles };
   }],
@@ -516,10 +499,9 @@ const mesC = (m) => m ? m[0] + m.slice(1).toLowerCase() : '';
 const LIB = { PRO: 'Protocolos', DIL: 'Diligencias', ARR: 'Arrendamientos', CER: 'Certificaciones', OTR: 'Otros' };
 const LIBS = ['PRO', 'DIL', 'ARR', 'CER', 'OTR'];
 const NIV = { ROJO: 'Alto', NARANJA: 'Medio', VERDE: 'Bajo' };
-const hoy = new Date();
-const S = { usuario: null, config: null, idxPaso: 'anios', idxAnio: '2025', idxLibro: 'PRO', ddPaso: 'anios', ddAnio: null, ddLibro: null, matrizAnio: '2025' };
+const S = { usuario: null, config: null, idxPaso: 'anios', idxAnio: '2025', idxLibro: 'PRO', ddPaso: 'anios', ddAnio: null, ddLibro: null, matrizAnio: '2025', renderSeq: 0 };
 const semHtml = (nivel, pts) => `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${NIV[nivel] || nivel} · ${pts}/100</span>`;
-function toast(msg, tipo = '', ms = 3600) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.textContent = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); }
+function toast(msg, tipo = '', ms = 3800) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.textContent = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); }
 async function api(ruta, opt = {}) { return LOCAL.manejar(opt.method || (opt.body ? 'POST' : 'GET'), ruta, opt.body); }
 function modal({ titulo, cuerpo, onOpen }) {
   const ov = document.createElement('div'); ov.className = 'ov';
@@ -537,22 +519,30 @@ function pintarNav(ruta) {
 }
 async function render() {
   if (!S.usuario) return;
+  const seq = ++S.renderSeq;
   const [, ruta = 'matriz'] = location.hash.split('/');
   pintarNav(ruta);
   const titulos = { indices: 'Índices', matriz: 'Matriz de riesgo', dd: 'Debida diligencia', alertas: 'Alertas' };
   $('#titulo').textContent = titulos[ruta] || 'Matriz de riesgo';
-  const v = $('#vista'); v.innerHTML = '<div class="sk"></div>';
-  if (ruta === 'indices') return vistaIndices(v);
-  if (ruta === 'dd') return vistaDD(v);
-  if (ruta === 'alertas') return vistaAlertas(v);
-  return vistaMatriz(v);
+  const v = $('#vista');
+  v.innerHTML = '<div class="card cp"><div class="sub">Cargando…</div></div>';
+  try {
+    if (ruta === 'indices') await vistaIndices(v);
+    else if (ruta === 'dd') await vistaDD(v);
+    else if (ruta === 'alertas') await vistaAlertas(v);
+    else await vistaMatriz(v);
+  } catch (err) {
+    if (seq !== S.renderSeq) return;
+    v.innerHTML = `<div class="card cp col"><div class="alerta al-r"><b>Error:</b> ${esc(err?.message || err)}</div><button class="btn sm" id="btnRetry">Reintentar</button></div>`;
+    $('#btnRetry', v)?.addEventListener('click', render);
+  }
 }
 window.addEventListener('hashchange', render);
 
 async function vistaMatriz(v) {
   const anioSel = S.matrizAnio || '2025';
   const { matriz: m, aniosDisponibles } = await api(`/api/matriz/auto?anio=${encodeURIComponent(anioSel)}`);
-  const años = [...new Set([anioSel, ...aniosDisponibles, '2025', '2026'])].sort().reverse();
+  const años = [...new Set([anioSel, ...(aniosDisponibles || []), '2025', '2026'])].sort().reverse();
 
   v.innerHTML = `
     <div class="card cp col">
@@ -564,6 +554,7 @@ async function vistaMatriz(v) {
         <div class="row">
           ${semHtml(m.nivelGlobal, m.puntajeGlobal)}
           <select id="selAnioMat" style="width:auto">${años.map(y => `<option value="${y}" ${y===m.anio?'selected':''}>${y}</option>`).join('')}</select>
+          <button class="btn sm" id="btnRecalc">Recalcular</button>
           <button class="btn g sm" id="btnExpMat">Exportar Excel</button>
         </div>
       </div>
@@ -594,7 +585,8 @@ async function vistaMatriz(v) {
     </div>`;
 
   $('#selAnioMat', v).addEventListener('change', (e) => { S.matrizAnio = e.target.value; render(); });
-  $('#btnExpMat', v).addEventListener('click', () => LOCAL.exportarMatrizExcel(m.anio));
+  $('#btnRecalc', v).addEventListener('click', () => { toast('Matriz recalculada.', 'ok'); render(); });
+  $('#btnExpMat', v).addEventListener('click', () => { try { LOCAL.exportarMatrizExcel(m.anio); } catch (e) { toast(e.message, 'err'); } });
 }
 
 async function vistaIndices(v) {
@@ -606,7 +598,7 @@ async function vistaIndices(v) {
       return `<div class="card cp col ${carg===60?'ok-full':''}"><div class="row" style="justify-content:space-between"><b class="num" style="font-size:22px">${y}</b><span class="badge">${carg}/60</span></div><div class="row"><button class="btn sm sp" data-anio="${y}">Abrir libros</button><button class="btn g sm" data-conv="${y}">Excel</button></div></div>`;
     }).join('')}</div></div>`;
     $$('[data-anio]', v).forEach((b) => b.addEventListener('click', () => { S.idxAnio = b.dataset.anio; S.idxPaso = 'libros'; render(); }));
-    $$('[data-conv]', v).forEach((b) => b.addEventListener('click', () => LOCAL.consolidadoAnual(b.dataset.conv)));
+    $$('[data-conv]', v).forEach((b) => b.addEventListener('click', () => { try { LOCAL.consolidadoAnual(b.dataset.conv); } catch (e) { toast(e.message, 'err'); } }));
     return;
   }
   const per = await api('/api/periodos?anio=' + S.idxAnio);
@@ -620,12 +612,14 @@ async function vistaIndices(v) {
   $('#bl', v).addEventListener('click', () => { S.idxPaso = 'libros'; render(); });
   $$('[data-subir]', v).forEach((b) => b.addEventListener('click', async () => {
     const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.xlsm,.csv' }); if (!f) return;
-    const base64 = await leerB64(f);
-    const r = await api('/api/indices/analizar', { body: { nombre: f.name, base64, anio: S.idxAnio, mes: b.dataset.subir, libro: S.idxLibro, estricto: true } });
-    const conf = await api('/api/indices/confirmar', { body: { id: r.id } });
-    S.matrizAnio = S.idxAnio;
-    toast(`Cargado (${conf.carga.tramites} trámites) · Matriz ${conf.matriz.nivelGlobal} (${conf.matriz.puntajeGlobal}/100)`, 'ok');
-    render();
+    try {
+      const base64 = await leerB64(f);
+      const r = await api('/api/indices/analizar', { body: { nombre: f.name, base64, anio: S.idxAnio, mes: b.dataset.subir, libro: S.idxLibro, estricto: true } });
+      const conf = await api('/api/indices/confirmar', { body: { id: r.id } });
+      S.matrizAnio = S.idxAnio;
+      toast(`Cargado (${conf.carga.tramites} trámites) · Matriz ${conf.matriz.nivelGlobal} (${conf.matriz.puntajeGlobal}/100)`, 'ok');
+      render();
+    } catch (e) { toast(e.message, 'err'); }
   }));
 }
 
@@ -650,7 +644,7 @@ async function vistaAlertas(v) {
 document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload());
   if (e.target.closest('[data-a="respaldo"]')) { LOCAL.exportarBovedaCifrada(); toast('Respaldo descargado.', 'ok'); }
-  if (e.target.closest('[data-a="restaurar"]')) { const [f] = await pedirArchivo({ accept: '.json' }); if (!f) return; await LOCAL.importarBoveda(await f.text()); toast('Respaldo restaurado.', 'ok'); render(); }
+  if (e.target.closest('[data-a="restaurar"]')) { const [f] = await pedirArchivo({ accept: '.json' }); if (!f) return; try { await LOCAL.importarBoveda(await f.text()); toast('Respaldo restaurado.', 'ok'); render(); } catch (err) { toast(err.message, 'err'); } }
   if (e.target.closest('[data-a="bitacora"]')) toast('Bitácora activa dentro de la bóveda cifrada.', 'ok');
 });
 function pantallaClave(modo, msg = '') {
@@ -662,7 +656,7 @@ function pantallaClave(modo, msg = '') {
 $('#flogin').addEventListener('submit', async (e) => {
   e.preventDefault(); const c1 = $('[name=c1]').value, c2 = $('[name=c2]')?.value;
   if (S.modoClave === 'nueva' && c1 !== c2) return pantallaClave('nueva', 'Las claves no coinciden.');
-  try { if (S.modoClave === 'nueva') await LOCAL.crearClave(c1); else await LOCAL.abrirConClave(c1); const [yo, cf] = await Promise.all([api('/api/yo'), api('/api/config')]); S.usuario = yo.usuario; S.config = cf; $('#uname').textContent = S.usuario.nombre; $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); location.hash = '#/matriz'; render(); }
+  try { if (S.modoClave === 'nueva') await LOCAL.crearClave(c1); else await LOCAL.abrirConClave(c1); const [yo, cf] = await Promise.all([api('/api/yo'), api('/api/config')]); S.usuario = yo.usuario; S.config = cf; $('#uname').textContent = S.usuario.nombre; $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); if (location.hash !== '#/matriz') location.hash = '#/matriz'; else render(); }
   catch (err) { pantallaClave(S.modoClave, err.message); }
 });
 (async () => { pantallaClave(await LOCAL.estadoClave()); })();
