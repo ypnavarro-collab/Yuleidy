@@ -10,25 +10,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230F4C81%27/%3E%3Cpath d=%27M24 32l6 6 11-12%27 fill=%27none%27 stroke=%27%237DD3FC%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<title>Notaría 81 · Prevención PLA/FT (v5 · UAFE Modular)</title>
+<title>Notaría 81 · Prevención PLA/FT (Matriz Automática)</title>
 <style>
 :root{
   --bg:#F4F6F9;--sf:#FFFFFF;--sf2:#F8FAFC;--ink:#0F172A;--ink2:#334155;--mut:#64748B;--line:#E2E8F0;--line2:#CBD5E1;
-  --pri:#0F4C81;--pri2:#0B3A63;--priS:#EAF2FB;--focus:#3B82F6;
+  --pri:#0F4C81;--pri2:#0B3A63;--priS:#EAF2FB;
   --rojo:#DC2626;--rojoS:#FEF2F2;--rojoT:#B91C1C;--nar:#EA580C;--narS:#FFF7ED;--narT:#C2410C;--ver:#16A34A;--verS:#F0FDF4;--verT:#15803D;
-  --azul:#2563EB;--azulS:#EFF6FF;--gris:#94A3B8;--grisS:#F1F5F9;
-  --r:12px;--r2:8px;--sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);--sh2:0 10px 30px rgba(15,23,42,.12);
+  --gris:#94A3B8;--grisS:#F1F5F9;
+  --r:12px;--sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);--sh2:0 10px 30px rgba(15,23,42,.12);
   --f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fm:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --safe-b:env(safe-area-inset-bottom,0px)
 }
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--f);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--pri)}
 .num,.mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
 .hidden{display:none!important}
 #login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 600px at 80% -10%,#1E5FA0 0,#0F2942 55%,#0B1D30 100%)}
 .lcard{width:100%;max-width:400px;background:var(--sf);border-radius:18px;padding:30px 26px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.lcard h1{font-size:21px;margin:14px 0 4px;letter-spacing:-.01em}.lcard p{color:var(--mut);margin:0 0 20px;font-size:13.5px}
+.lcard h1{font-size:21px;margin:14px 0 4px}.lcard p{color:var(--mut);margin:0 0 20px;font-size:13.5px}
 .logo{width:46px;height:46px;border-radius:12px;background:var(--pri);display:grid;place-items:center}
 #app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .side{position:sticky;top:0;height:100vh;background:var(--sf);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;gap:4px;overflow:auto}
@@ -39,7 +37,7 @@ a{color:var(--pri)}
 .nav a:hover{background:var(--sf2)}.nav a.on{background:var(--priS);color:var(--pri);font-weight:650}
 .main{min-width:0;display:flex;flex-direction:column}
 .top{position:sticky;top:0;z-index:20;background:rgba(244,246,249,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:12px;align-items:center}
-.top h2{margin:0;font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h2{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12.5px;white-space:nowrap;margin-left:auto}
 .av{width:32px;height:32px;border-radius:50%;background:var(--priS);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:12px}
 #vista{padding:22px 24px 60px;max-width:1320px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
@@ -51,14 +49,14 @@ a{color:var(--pri)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:10px}
 .grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;text-decoration:none;min-height:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
 .btn:hover{background:var(--pri2)}
 .btn.g{background:var(--sf);color:var(--ink2);border-color:var(--line2)}.btn.g:hover{background:var(--sf2)}
 .btn.t{background:transparent;border-color:transparent;color:var(--pri);padding:6px 8px}
 .btn.sm{padding:5px 10px;font-size:12.5px;min-height:30px}.btn.lg{padding:11px 18px;font-size:14.5px;min-height:44px}.btn.w{width:100%}
 input,select,textarea{border:1px solid var(--line2);background:var(--sf);border-radius:9px;padding:8px 11px;min-height:38px;width:100%}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2);min-width:0}
-.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--grisS);color:var(--ink2)}
 .b-ver{background:var(--verS);color:var(--verT);border:1px solid #86EFAC}.b-nar{background:var(--narS);color:var(--narT)}.b-rojo{background:var(--rojoS);color:var(--rojoT)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;background:var(--gris)}
@@ -68,18 +66,15 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 .list{display:flex;flex-direction:column}
 .it{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer}
 .it:last-child{border-bottom:0}.it:hover{background:var(--sf2)}
-.tnum{font-family:var(--fm);font-weight:700;font-size:14px}
 .empty{padding:36px 18px;text-align:center;color:var(--mut)}
 .bkc{padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--sf);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
-.bkc:hover{border-color:var(--pri)}
-.bkc.on,.bkc.ok-full{border-color:#22C55E;background:var(--verS)}
-.bkc.falta{border-style:dashed}
+.bkc:hover{border-color:var(--pri)}.bkc.ok-full{border-color:#22C55E;background:var(--verS)}.bkc.falta{border-style:dashed}
 .alerta{display:flex;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid;font-size:13px}
 .al-r{background:var(--rojoS);border-color:#FECACA;color:#7F1D1D}
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:grid;place-items:center;padding:16px}
 .mo{background:var(--sf);border-radius:16px;width:min(820px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:var(--sh2)}
 .mo header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}.mo header h3{margin:0;font-size:16px;flex:1}
-.mo .bd{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}.mo footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mo .bd{padding:18px 20px;overflow:auto;display:flex;flex-direction:column;gap:14px}
 #toasts{position:fixed;right:18px;bottom:18px;z-index:200;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 36px))}
 .toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--sh2);font-size:13px}
 .toast.err{background:#7F1D1D}.toast.ok{background:#14532D}
@@ -87,18 +82,19 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 @keyframes sk{to{background-position:-200% 0}}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;border:0;background:none;padding:0}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 .tbl th{background:var(--sf2);font-weight:700}
+.kpi{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--sf2)}
+.kpi b{display:block;font-size:20px;font-family:var(--fm)}
 @media (max-width:900px){
   #app{grid-template-columns:1fr}.side{display:none}
   .top{padding:10px 14px}.user span{display:none}
   #vista{padding:14px 12px 84px}
   .g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}
-  .bnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
   .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0}
   .bnav a.on{color:var(--pri)}
 }
-@media print{body{background:#fff}.side,.top,.bnav,#toasts{display:none!important}.card{box-shadow:none;border:1px solid #cbd5e1}}
 </style>
 </head>
 <body>
@@ -159,13 +155,7 @@ const CR = (() => {
   const descifrar = async (rec, clave = k) => { if (!clave) throw new Error('Datos bloqueados'); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: deb64(rec.iv) }, clave, typeof rec.ct === 'string' ? deb64(rec.ct) : rec.ct); };
   return { b64, deb64, derivar, cifrar, descifrar, poner: (x) => { k = x; }, actual: () => k };
 })();
-const LIBROS = {
-  PRO: { nombre: 'Protocolos' },
-  DIL: { nombre: 'Diligencias' },
-  ARR: { nombre: 'Arrendamientos' },
-  CER: { nombre: 'Certificaciones' },
-  OTR: { nombre: 'Otros' }
-};
+const LIBROS = { PRO: { nombre: 'Protocolos' }, DIL: { nombre: 'Diligencias' }, ARR: { nombre: 'Arrendamientos' }, CER: { nombre: 'Certificaciones' }, OTR: { nombre: 'Otros' } };
 const MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 const ahora = () => new Date().toISOString();
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -176,8 +166,7 @@ const mesT = (m) => m ? m[0] + m.slice(1).toLowerCase() : '';
 function parseDinero(v) {
   if (typeof v === 'number') return isFinite(v) ? v : null;
   if (v == null || v instanceof Date) return null;
-  const s = String(v).replace(/[^\d.,-]/g, '').replace(/,/g, '.');
-  const n = parseFloat(s);
+  const n = parseFloat(String(v).replace(/[^\d.,-]/g, '').replace(/,/g, '.'));
   return isNaN(n) ? null : n;
 }
 function normFecha(v) {
@@ -257,42 +246,13 @@ function analizarIndice(b64, nombreArchivo, op = {}) {
 }
 
 let DB = null, tGuardar = null;
-
-const MATRICES_BASE_UAFE = {
-  '2025': {
-    modo: 'historico',
-    anio: '2025',
-    archivoNombre: 'Matriz de riesgos_institucional_2025.xlsx',
-    fechaSubida: '2025-12-31T00:00:00.000Z',
-    hashSha256: 'inst2025-paula-mata-canepa-doanda',
-    notas: 'Matriz institucional 2025 (Riesgos Gestión Plus · Área Cumplimiento · PAULA MATA CANEPA).',
-    filas: []
-  },
-  '2026': {
-    modo: 'vigente',
-    anio: '2026',
-    notas: 'Matriz vigente 2026 alineada a Resolución Nro. UAFE-DG-2026-0017.',
-    filas: []
-  }
-};
-
 const bdVacia = () => ({
   config: {
-    notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', canton: 'Guayaquil', provincia: 'Guayas', notario: '', registroNotario: '', oficial: 'PAULA MATA CANEPA', area: 'Cumplimiento', cedulaOficial: '', codigoUafe: '', correoOficial: '', telefonoOficial: '' },
+    notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', oficial: 'PAULA MATA CANEPA' },
     umbral: 10000,
-    vigenciaListasDias: 30,
-    matriz: {
-      version: '2026.1',
-      pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 },
-      umbrales: { verdeMax: 34, naranjaMax: 64 },
-      overrideListaRealRojo: true
-    }
+    matriz: { version: '2026.1', pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 }, overrideListaRealRojo: true }
   },
-  actos: {}, personas: {}, cargas: [],
-  listas: {}, alertas: [], excepciones: [], manuales: [], capacitaciones: [], bitacora: [],
-  matricesAnuales: JSON.parse(JSON.stringify(MATRICES_BASE_UAFE)),
-  empleados: [], proveedores: [], reportesUafe: [], iaoc: [], expansionesGeo: [],
-  supervisiones: [], auditorias: [], abstencionesRos: [], checklist2026: {}, riaAnual: {}
+  actos: {}, personas: {}, cargas: [], listas: {}, alertas: [], bitacora: [], matricesAnuales: {}
 });
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
@@ -325,14 +285,123 @@ async function bloquear() { if (DB) await guardar(); CR.poner(null); DB = null; 
 function upsertPersona(iv, actoId) {
   const id = iv.identificacion && iv.identificacion.length >= 5 ? iv.identificacion : 'N-' + hcorto(norm(iv.nombre));
   let p = DB.personas[id];
-  if (!p) p = DB.personas[id] = {
-    id, identificacion: iv.identificacion || '', nombre: iv.nombre || '(sin nombre)',
-    esPep: false, pep: { cargo: '', institucion: '', relacion: '' }, origenFondos: '',
-    actos: [], dd: null, riesgo: null
-  };
+  if (!p) p = DB.personas[id] = { id, identificacion: iv.identificacion || '', nombre: iv.nombre || '(sin nombre)', esPep: false, actos: [], dd: null, riesgo: null };
   if (actoId && !p.actos.includes(actoId)) p.actos.push(actoId);
   return p;
 }
+function crearAlertaSiNoExiste({ tipo, severidad = 'NARANJA', actoId = '', personaId = '', detalle = '' }) {
+  if (DB.alertas.some((a) => a.tipo === tipo && a.actoId === actoId && a.personaId === personaId)) return null;
+  const al = { id: nuevoId('AL'), fecha: ahora(), tipo, severidad, actoId, personaId, detalle };
+  DB.alertas.unshift(al);
+  return al;
+}
+function evaluarListasPersona(p) {
+  const matches = [];
+  const pNom = norm(p.nombre), pId = limpiarId(p.identificacion);
+  for (const [fuente, lst] of Object.entries(DB.listas || {})) {
+    for (const r of (lst.registros || [])) {
+      const rId = limpiarId(r.id), rNom = norm(r.nombre);
+      if (pId && rId && pId === rId) matches.push({ fuente, tipo: 'EXACTA_ID', nombreLista: r.nombre });
+      else if (pNom && rNom && (pNom === rNom || (pNom.length > 8 && rNom.includes(pNom)) || (rNom.length > 8 && pNom.includes(rNom)))) matches.push({ fuente, tipo: 'HOMONIMO', nombreLista: r.nombre });
+    }
+  }
+  return matches;
+}
+
+/**
+ * MOTOR AUTOMÁTICO DE MATRIZ POR AÑO (sin pedir porcentajes ni datos manuales)
+ * Deriva los 4 factores directamente de DB.actos y DB.personas del año.
+ */
+function calcularMatrizAutomaticaPorAnio(anio) {
+  const y = String(anio || new Date().getFullYear());
+  const umbral = Number(DB.config?.umbral ?? 10000);
+  const pesos = DB.config?.matriz?.pesos || { cliente: 35, acto: 30, canal: 15, geografia: 20 };
+  const umbrales = DB.config?.matriz?.umbrales || { verdeMax: 34, naranjaMax: 64 };
+
+  const actos = Object.values(DB.actos || {}).filter((a) => String(a.anio) === y);
+  const personaIds = new Set();
+  let sumaCuantia = 0, actosUmbral = 0, actosSensibles = 0, canalSensibles = 0, geoSensibles = 0;
+
+  for (const a of actos) {
+    const tipo = String(a.tipo || '');
+    const c = Number(a.cuantia || 0);
+    sumaCuantia += c;
+    if (c >= umbral) actosUmbral++;
+    if (/COMPRAVENTA|DONACION|HIPOTECA|CESION|FIDEICOMISO|CONSTITUCION|LIQUIDACION/i.test(tipo)) actosSensibles++;
+    if (/PODER|MANDATO|REVOCATORIA|RATIFICACION/i.test(tipo)) canalSensibles++;
+    if (/EXTRANJER|APOSTILL|CONSULAR|INTERNACIONAL|OFFSHORE/i.test(tipo + ' ' + (a.origen || ''))) geoSensibles++;
+    for (const iv of (a.intervinientes || [])) if (iv.personaId) personaIds.add(iv.personaId);
+  }
+
+  const personas = [...personaIds].map((id) => DB.personas?.[id]).filter(Boolean);
+  let pepCount = 0, juridicasCount = 0, bfPendiente = 0, matchesCount = 0, alertasReales = 0;
+  for (const p of personas) {
+    if (p.esPep) pepCount++;
+    const esJur = p.tipoPersona === 'JURIDICA' || /\b(S\.?A\.?|CIA\.?\s*LTDA\.?|S\.?A\.?S\.?|EP|CORPORACION|FUNDACION)\b/i.test(String(p.nombre || ''));
+    if (esJur) {
+      juridicasCount++;
+      if (!(p.beneficiarioFinal?.controlante || p.beneficiarioFinal?.identificacion)) bfPendiente++;
+    }
+    const ms = evaluarListasPersona(p);
+    if (ms.length) matchesCount++;
+    if (ms.some((m) => m.tipo === 'EXACTA_ID' || p.descartesListas?.[m.fuente + ':' + m.nombreLista] === 'ALERTA_REAL')) alertasReales++;
+  }
+
+  const totalActos = actos.length;
+  const totalPersonas = personas.length;
+  const ratio = (n, d) => (d > 0 ? n / d : 0);
+
+  // Scores automáticos (0-100)
+  const scoreCliente = totalActos ? Math.min(100, Math.round(18 + ratio(pepCount, totalPersonas || 1) * 180 + ratio(bfPendiente, juridicasCount || 1) * 45 + ratio(matchesCount, totalPersonas || 1) * 220 + alertasReales * 35)) : 10;
+  const scoreProducto = totalActos ? Math.min(100, Math.round(18 + ratio(actosUmbral, totalActos) * 170 + ratio(actosSensibles, totalActos) * 90)) : 10;
+  const scoreCanal = totalActos ? Math.min(100, Math.round(15 + ratio(canalSensibles, totalActos) * 140)) : 10;
+  const scoreGeo = totalActos ? Math.min(100, Math.round(15 + ratio(geoSensibles, totalActos) * 180 + (juridicasCount > 0 ? 6 : 0))) : 10;
+
+  // Efectividad de control estimada automáticamente según cobertura DD/listas
+  const efectCliente = totalPersonas ? Math.min(95, Math.max(55, Math.round(88 - ratio(matchesCount, totalPersonas) * 25))) : 80;
+  const efectProducto = 82;
+  const efectCanal = 84;
+  const efectGeo = 80;
+
+  const armarFila = (factor, score, efect, desc, ctrl) => {
+    const prob = Math.max(1, Math.min(5, Math.round(score / 20) || 1));
+    const imp = factor === 'Cliente' && alertasReales > 0 ? 5 : (score >= 65 ? 4 : score >= 35 ? 3 : 2);
+    const inherente = prob * imp;
+    const residual = Number((inherente * (1 - efect / 100)).toFixed(2));
+    return { factor, riesgo: desc, control: ctrl, probabilidad: prob, impacto: imp, inherente, efectividad: efect, residual, score };
+  };
+
+  const filas = [
+    armarFila('Cliente', scoreCliente, efectCliente, `${totalPersonas} intervinientes · ${pepCount} PEP · ${bfPendiente} BF pend. · ${matchesCount} listas`, 'Cruce automático de listas + DD'),
+    armarFila('Producto o servicio', scoreProducto, efectProducto, `${totalActos} trámites · ${actosUmbral} ≥ umbral · ${actosSensibles} sensibles`, 'Control de umbral y actos sensibles'),
+    armarFila('Canal de distribución', scoreCanal, efectCanal, `${canalSensibles} poderes/mandatos estimados desde índices`, 'Validación de comparecencia y facultades'),
+    armarFila('Zona geográfica', scoreGeo, efectGeo, `${geoSensibles} referencias internacionales/apostilla en índices`, 'Revisión de jurisdicción y sustento')
+  ];
+
+  const puntajeGlobal = Math.round((scoreCliente * (pesos.cliente ?? 35) + scoreProducto * (pesos.acto ?? 30) + scoreCanal * (pesos.canal ?? 15) + scoreGeo * (pesos.geografia ?? 20)) / 100);
+  let nivelGlobal = puntajeGlobal <= umbrales.verdeMax ? 'VERDE' : puntajeGlobal <= umbrales.naranjaMax ? 'NARANJA' : 'ROJO';
+  if (DB.config?.matriz?.overrideListaRealRojo && alertasReales > 0) nivelGlobal = 'ROJO';
+
+  const resultado = {
+    anio: y,
+    totalActos,
+    totalPersonas,
+    sumaCuantia: Number(sumaCuantia.toFixed(2)),
+    actosUmbral,
+    pepCount,
+    bfPendiente,
+    matchesCount,
+    alertasReales,
+    puntajeGlobal,
+    nivelGlobal,
+    filas,
+    calculadoEn: ahora()
+  };
+  DB.matricesAnuales[y] = resultado;
+  marcarCambio();
+  return resultado;
+}
+
 function confirmarImportacion(an) {
   an.registros.forEach((r) => {
     const id = `${an.libro}-${norm(r.numero).replace(/\s+/g,'')}`;
@@ -344,57 +413,38 @@ function confirmarImportacion(an) {
   const umbral = Number(DB.config?.umbral ?? 10000);
   an.registros.forEach((r) => {
     const id = `${an.libro}-${norm(r.numero).replace(/\s+/g,'')}`;
-    if ((Number(r.cuantia) || 0) >= umbral) {
-      crearAlertaSiNoExiste({ tipo: 'MONTO', severidad: 'NARANJA', actoId: id, detalle: `Trámite ${r.numero} con cuantía $${Number(r.cuantia).toFixed(2)} ≥ umbral $${umbral}.` });
-    }
+    if ((Number(r.cuantia) || 0) >= umbral) crearAlertaSiNoExiste({ tipo: 'MONTO', severidad: 'NARANJA', actoId: id, detalle: `Trámite ${r.numero} ≥ $${umbral}.` });
   });
-  marcarCambio(); return carga;
+  // Recalcular matriz del año automáticamente al subir índices
+  const matriz = calcularMatrizAutomaticaPorAnio(an.anio);
+  return { carga, matriz };
 }
-function ejecutarDDAmpliada(personaId) {
+
+function ejecutarDD(personaId) {
   const p = DB.personas[personaId]; if (!p) error('Persona no encontrada');
-  const actoRef = Object.values(DB.actos).find((a) => (p.actos || []).includes(a.id)) || { numero: '-', cuantia: 0, tipo: '' };
-  const ev = calcularRiesgoMatriz(actoRef, p);
-  const esPep = !!p.esPep;
-  const porFuente = (f) => ev.matches.some((m) => m.fuente === f && p.descartesListas?.[m.fuente + ':' + m.nombreLista] === 'ALERTA_REAL') ? 'COINCIDENCIA' : (ev.matches.some((m) => m.fuente === f) ? 'HOMONIMO' : 'NO');
-  p.dd = {
-    fecha: new Date().toLocaleString('es-EC'),
-    operador: DB.config.notaria.oficial || 'PAULA MATA CANEPA',
-    lugar: 'Guayas',
-    listas: {
-      ONU: porFuente('ONU'), OFAC: porFuente('OFAC'), INTERPOL: porFuente('INTERPOL'),
-      SENTENCIADOS: porFuente('SENTENCIADOS'), EMPRESAS_FANTASMAS: porFuente('FANTASMAS'), PEP: esPep ? 'SÍ' : 'NO'
-    },
-    coincidenciasListas: ev.matches,
-    fiscalia: 'NO APLICA / SIN REGISTROS (SIAF)',
-    judicatura: 'NO PROCESADO (e-SATJE)',
-    sentencias: 'No se encontraron registros en Sentencias',
-    jnda: 'No registra títulos artesanales',
-    sri: p.identificacion ? `Consulta RUC/ID ${p.identificacion}001 verificada` : 'Sin identificación',
-    justificacion: ev.matches.length
-      ? `Se detectaron ${ev.matches.length} coincidencia(s) en listas cargadas. Revisar descarte de homónimos y matriz ${ev.versionMatriz}.`
-      : (esPep
-        ? 'Persona Expuesta Políticamente (PEP): requiere recolección de datos SISLAF y debida diligencia reforzada.'
-        : 'Sin coincidencias en listas ONU, OFAC, INTERPOL, Sentenciados, Empresas Fantasmas ni PEP. Perfil de riesgo BAJO.')
-  };
-  p.riesgo = { nivel: ev.nivel, puntaje: ev.puntaje, versionMatriz: ev.versionMatriz, desglose: ev.desglose };
-  if (esPep) crearAlertaSiNoExiste({ tipo: 'PEP', severidad: 'NARANJA', actoId: actoRef.id || '', personaId: p.id, detalle: `Interviniente PEP: ${p.nombre}.` });
-  if (ev.nivel === 'ROJO') crearAlertaSiNoExiste({ tipo: 'LISTAS', severidad: 'ROJO', actoId: actoRef.id || '', personaId: p.id, detalle: `Riesgo ALTO (ROJO) en ${p.nombre}.` });
+  const ms = evaluarListasPersona(p);
+  const nivel = ms.some((m) => m.tipo === 'EXACTA_ID') ? 'ROJO' : (p.esPep || ms.length ? 'NARANJA' : 'VERDE');
+  const puntaje = nivel === 'ROJO' ? 90 : nivel === 'NARANJA' ? 52 : 18;
+  p.riesgo = { nivel, puntaje };
+  p.dd = { fecha: new Date().toLocaleString('es-EC'), coincidencias: ms.length };
+  const actoRef = Object.values(DB.actos).find((a) => (p.actos || []).includes(a.id));
+  if (actoRef) calcularMatrizAutomaticaPorAnio(actoRef.anio);
   marcarCambio();
   return p;
 }
-function exportarExcelDDAmpliada(acto, persona) {
-  const dd = persona.dd || ejecutarDDAmpliada(persona.id);
-  const filas = [
-    { Seccion: 'ENCABEZADO', Campo: 'Notaría', Valor: 'NOTARIA 81' },
-    { Seccion: 'TRÁMITE', Campo: 'N° Trámite', Valor: acto.numero },
-    { Seccion: '1. USUARIO', Campo: 'Apellidos y Nombres', Valor: persona.nombre },
-    { Seccion: '1. USUARIO', Campo: 'Identificación', Valor: persona.identificacion || 'S/ID' },
-    { Seccion: '8. RIESGO', Campo: 'Nivel / Puntaje', Valor: `${persona.riesgo?.nivel} (${persona.riesgo?.puntaje}/100)` }
-  ];
+
+function exportarMatrizExcel(anio) {
+  const m = calcularMatrizAutomaticaPorAnio(anio);
+  const filas = m.filas.map((f) => ({
+    Año: m.anio, Factor: f.factor, Detalle: f.riesgo, Control: f.control,
+    Probabilidad: f.probabilidad, Impacto: f.impacto, Inherente: f.inherente,
+    'Efectividad %': f.efectividad, Residual: f.residual, Score: f.score
+  }));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), 'DDA_REPORTE');
-  XLSX.writeFile(wb, `DDA_${persona.identificacion || persona.id}_${acto.numero}.xlsx`);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), `MATRIZ_${m.anio}`);
+  XLSX.writeFile(wb, `Matriz_Riesgos_UAFE_${m.anio}.xlsx`);
 }
+
 function consolidadoAnual(anio) {
   const u = DB.config.umbral;
   const actos = Object.values(DB.actos).filter((a) => a.anio === String(anio));
@@ -406,284 +456,22 @@ function consolidadoAnual(anio) {
   }));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas.length ? filas : [{ Mensaje: 'Sin registros' }]), 'CONSOLIDADO');
-  XLSX.writeFile(wb, `Convalidado_Indices_${anio}_UnaHoja.xlsx`);
+  XLSX.writeFile(wb, `Consolidado_Indices_${anio}.xlsx`);
 }
 
-function sha256Hex(str) {
-  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str ?? '')))
-    .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join(''));
-}
-async function registrarBitacora(accion, detalle = '') {
-  if (!DB) return;
-  const prev = DB.bitacora.length ? DB.bitacora[0].hash : 'GENESIS';
-  const fecha = ahora();
-  const operador = DB.config?.notaria?.oficial || 'PAULA MATA CANEPA';
-  const hash = await sha256Hex(`${prev}|${fecha}|${operador}|${accion}|${detalle}`);
-  DB.bitacora.unshift({ id: nuevoId('B'), fecha, operador, accion, detalle, hashPrevio: prev, hash });
-  if (DB.bitacora.length > 500) DB.bitacora.length = 500;
-  marcarCambio();
-}
-function crearAlertaSiNoExiste({ tipo, severidad = 'NARANJA', actoId = '', personaId = '', detalle = '' }) {
-  if (!DB.alertas) DB.alertas = [];
-  if (DB.alertas.some((a) => a.estado !== 'DESCARTADA' && a.tipo === tipo && a.actoId === actoId && a.personaId === personaId)) return null;
-  const al = { id: nuevoId('AL'), fecha: ahora(), tipo, severidad, estado: 'ABIERTA', actoId, personaId, detalle, notas: [], resolucion: '' };
-  DB.alertas.unshift(al);
-  return al;
-}
-function evaluarListasPersona(p) {
-  const listas = DB.listas || {};
-  const matches = [];
-  const pNom = norm(p.nombre);
-  const pId = limpiarId(p.identificacion);
-  for (const [fuente, lst] of Object.entries(listas)) {
-    for (const r of (lst.registros || [])) {
-      const rId = limpiarId(r.id);
-      const rNom = norm(r.nombre);
-      if (pId && rId && pId === rId) matches.push({ fuente, tipo: 'EXACTA_ID', nombreLista: r.nombre, idLista: r.id, corte: lst.fechaCorte, hash: lst.hashSha256 });
-      else if (pNom && rNom && (pNom === rNom || (pNom.length > 8 && rNom.includes(pNom)) || (rNom.length > 8 && pNom.includes(rNom)))) matches.push({ fuente, tipo: 'HOMONIMO', nombreLista: r.nombre, idLista: r.id, corte: lst.fechaCorte, hash: lst.hashSha256 });
-    }
-  }
-  return matches;
-}
-function calcularRiesgoMatriz(acto, p) {
-  const m = DB.config?.matriz || { pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 }, overrideListaRealRojo: true };
-  const umbral = Number(DB.config?.umbral ?? 10000);
-  const matches = evaluarListasPersona(p);
-  const tieneAlertaReal = matches.some((x) => p.descartesListas?.[x.fuente + ':' + x.nombreLista] === 'ALERTA_REAL');
-  const tieneExactaSinDescarte = matches.some((x) => x.tipo === 'EXACTA_ID' && !p.descartesListas?.[x.fuente + ':' + x.nombreLista]);
-  let fCliente = p.esPep ? 85 : 15;
-  if (matches.length) fCliente = Math.max(fCliente, 55);
-  const cuantia = Number(acto?.cuantia || 0);
-  let fActo = cuantia >= umbral * 5 ? 85 : cuantia >= umbral ? 55 : 20;
-  let fCanal = (acto?.tipo || '').toUpperCase().includes('PODER') ? 45 : 20;
-  let fGeo = 20;
-  const pts = Math.round((fCliente * (m.pesos.cliente || 35) + fActo * (m.pesos.acto || 30) + fCanal * (m.pesos.canal || 15) + fGeo * (m.pesos.geografia || 20)) / 100);
-  let nivel = pts <= (m.umbrales?.verdeMax ?? 34) ? 'VERDE' : pts <= (m.umbrales?.naranjaMax ?? 64) ? 'NARANJA' : 'ROJO';
-  if (m.overrideListaRealRojo && (tieneAlertaReal || tieneExactaSinDescarte)) nivel = 'ROJO';
-  return { nivel, puntaje: Math.min(100, pts), versionMatriz: m.version || '2026.1', desglose: { fCliente, fActo, fCanal, fGeo }, matches };
-}
 function exportarBovedaCifrada() {
-  if (!DB || !CR.actual()) error('Bóveda bloqueada');
   const blob = new Blob([JSON.stringify({ app: 'NOTARIA81_PLA', version: 1, exportado: ahora(), db: DB })], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `RESPALDO_N81_${new Date().toISOString().slice(0, 10)}.json`; a.click();
 }
 async function importarBoveda(jsonText) {
-  if (!DB || !CR.actual()) error('Bóveda bloqueada');
   const parsed = JSON.parse(jsonText);
-  if (parsed?.app !== 'NOTARIA81_PLA' || !parsed?.db) error('Archivo de respaldo inválido.');
-  DB = { ...bdVacia(), ...parsed.db, config: { ...bdVacia().config, ...(parsed.db.config || {}) } };
-  await registrarBitacora('RESPALDO_RESTAURADO', `Restaurado desde ${parsed.exportado || 'archivo'}`);
+  if (parsed?.app !== 'NOTARIA81_PLA' || !parsed?.db) error('Respaldo inválido.');
+  DB = { ...bdVacia(), ...parsed.db };
   await guardar();
-}
-async function verificarCadenaBitacora() {
-  const list = [...(DB.bitacora || [])].reverse();
-  let prev = 'GENESIS';
-  for (let i = 0; i < list.length; i++) {
-    const b = list[i];
-    if (b.hashPrevio !== prev) return { ok: false, indice: i, motivo: 'Enlace hashPrevio roto' };
-    const esperado = await sha256Hex(`${prev}|${b.fecha}|${b.operador}|${b.accion}|${b.detalle}`);
-    if (b.hash !== esperado) return { ok: false, indice: i, motivo: 'Hash alterado' };
-    prev = b.hash;
-  }
-  return { ok: true, total: list.length };
 }
 
 const trabajos = new Map();
-
-function resumenFactoresIndicesPorAnio(anio) {
-  const y = String(anio || new Date().getFullYear());
-  const umbral = Number(DB.config?.umbral ?? 10000);
-  const todosActos = Object.values(DB.actos || {});
-  const actos = todosActos.filter((a) => String(a.anio) === y);
-  const aniosDisponibles = [...new Set(todosActos.map((a) => String(a.anio)).filter(Boolean))].sort().reverse();
-
-  const personaIds = new Set();
-  const porLibro = {};
-  let sumaCuantia = 0, actosUmbral = 0, actosSensibles = 0;
-
-  for (const a of actos) {
-    const libro = a.libro || 'SIN_LIBRO';
-    porLibro[libro] = (porLibro[libro] || 0) + 1;
-    const c = Number(a.cuantia || 0);
-    sumaCuantia += c;
-    if (c >= umbral) actosUmbral++;
-    if (/COMPRAVENTA|DONACION|HIPOTECA|CESION|FIDEICOMISO|PODER|MANDATO|CONSTITUCION|LIQUIDACION/i.test(String(a.tipo || ''))) actosSensibles++;
-    for (const iv of (a.intervinientes || [])) if (iv.personaId) personaIds.add(iv.personaId);
-  }
-
-  const personas = [...personaIds].map((id) => DB.personas?.[id]).filter(Boolean);
-  let pepCount = 0, juridicasCount = 0, bfPendiente = 0, homonimos = 0, coincidenciasReales = 0;
-
-  for (const p of personas) {
-    if (p.esPep) pepCount++;
-    const matches = evaluarListasPersona(p);
-    const esReal = matches.some((m) => m.tipo === 'EXACTA_ID' || p.descartesListas?.[m.fuente + ':' + m.nombreLista] === 'ALERTA_REAL');
-    if (esReal) coincidenciasReales++; else if (matches.length > 0) homonimos++;
-    const esJuridica = p.tipoPersona === 'JURIDICA' || /\b(S\.?A\.?|CIA\.?\s*LTDA\.?|S\.?A\.?S\.?|EP|CORPORACION|FUNDACION|ASOCIACION)\b/i.test(String(p.nombre || ''));
-    if (esJuridica) {
-      juridicasCount++;
-      if (!(p.beneficiarioFinal?.controlante || p.beneficiarioFinal?.identificacion)) bfPendiente++;
-    }
-  }
-
-  const totalClientes = personas.length;
-  const pct = (n, d) => (d > 0 ? Number(((n / d) * 100).toFixed(1)) : 0);
-
-  return {
-    anio: y,
-    aniosDisponibles,
-    cliente: {
-      volumenIntervinientes: totalClientes,
-      pepCantidad: pepCount,
-      pepPct: pct(pepCount, totalClientes),
-      juridicasCantidad: juridicasCount,
-      juridicasPct: pct(juridicasCount, totalClientes),
-      bfPendiente,
-      bfPendientePct: pct(bfPendiente, juridicasCount),
-      homonimos,
-      coincidenciasReales
-    },
-    producto: {
-      totalTramites: actos.length,
-      porLibro,
-      sumaCuantia: Number(sumaCuantia.toFixed(2)),
-      umbral,
-      tramitesUmbral: actosUmbral,
-      umbralPct: pct(actosUmbral, actos.length),
-      actosSensibles,
-      sensiblesPct: pct(actosSensibles, actos.length)
-    }
-  };
-}
-
-function calcularMatrizMasivaDesdeIndices(anio = null) {
-  const umbral = Number(DB.config?.umbral ?? 10000);
-  const actos = Object.values(DB.actos || {}).filter((a) => !anio || String(a.anio) === String(anio));
-  const stats = {
-    Cliente: { total: 0, probSum: 0, impSum: 0, efectSum: 0 },
-    'Producto o servicio': { total: 0, probSum: 0, impSum: 0, efectSum: 0 },
-    'Canal de distribución': { total: 0, probSum: 0, impSum: 0, efectSum: 0 },
-    'Zona geográfica': { total: 0, probSum: 0, impSum: 0, efectSum: 0 }
-  };
-  actos.forEach((a) => {
-    const ivs = (a.intervinientes || []).map((i) => DB.personas?.[i.personaId]).filter(Boolean);
-    const hayPep = ivs.some((p) => !!p.esPep);
-    const hayLista = ivs.some((p) => evaluarListasPersona(p).length > 0);
-    const esUmbral = Number(a.cuantia || 0) >= umbral;
-    const esCanalSensible = /PODER|MANDATO|HIPOTECA|DONACION|CESION/i.test(String(a.tipo || ''));
-    const esGeoSensible = /EXTRANJER|APOSTILL|INTERNACIONAL|OFFSHORE/i.test(String(a.tipo || '') + ' ' + (a.origen || ''));
-    stats.Cliente.total++; stats.Cliente.probSum += hayLista || hayPep ? 4 : 2; stats.Cliente.impSum += hayLista ? 5 : hayPep ? 4 : 3; stats.Cliente.efectSum += hayLista ? 75 : 85;
-    stats['Producto o servicio'].total++; stats['Producto o servicio'].probSum += esUmbral ? 4 : 2; stats['Producto o servicio'].impSum += esUmbral ? 4 : 3; stats['Producto o servicio'].efectSum += 80;
-    stats['Canal de distribución'].total++; stats['Canal de distribución'].probSum += esCanalSensible ? 3 : 2; stats['Canal de distribución'].impSum += esCanalSensible ? 4 : 2; stats['Canal de distribución'].efectSum += 82;
-    stats['Zona geográfica'].total++; stats['Zona geográfica'].probSum += esGeoSensible ? 3 : 2; stats['Zona geográfica'].impSum += esGeoSensible ? 4 : 3; stats['Zona geográfica'].efectSum += 80;
-  });
-  const base = actos.length || 1;
-  const filas = Object.entries(stats).map(([factor, st], idx) => {
-    const prob = Math.max(1, Math.min(5, Math.round(st.probSum / base)));
-    const imp = Math.max(1, Math.min(5, Math.round(st.impSum / base)));
-    const efect = Math.max(0, Math.min(100, Math.round(st.efectSum / base)));
-    const inherente = prob * imp;
-    return { id: `AUTO-${idx + 1}`, fecha: new Date().toISOString().slice(0, 10), factor, origen: 'Índices', riesgo: `Cobertura ${actos.length} trámites`, control: 'Cruces listas + umbral', responsable: DB.config?.notaria?.oficial || 'PAULA MATA CANEPA', periodicidad: 'Automática', probabilidad: prob, impacto: imp, inherente, efectividad: efect, residual: Number((inherente * (1 - efect / 100)).toFixed(2)) };
-  });
-  let evalPersonas = 0;
-  Object.values(DB.personas || {}).forEach((p) => {
-    const actoRef = actos.find((a) => (p.actos || []).includes(a.id)) || { numero: '-', cuantia: 0, tipo: '' };
-    const ev = calcularRiesgoMatriz(actoRef, p);
-    p.riesgo = { nivel: ev.nivel, puntaje: ev.puntaje, versionMatriz: ev.versionMatriz, desglose: ev.desglose };
-    if (!p.dd) p.dd = { fecha: new Date().toLocaleString('es-EC'), operador: DB.config?.notaria?.oficial || 'PAULA MATA CANEPA', lugar: 'Guayas', listas: { ONU: 'NO', OFAC: 'NO', INTERPOL: 'NO', SENTENCIADOS: 'NO', EMPRESAS_FANTASMAS: 'NO', PEP: p.esPep ? 'SÍ' : 'NO' }, coincidenciasListas: ev.matches, fiscalia: 'CALCULO MASIVO', judicatura: 'CALCULO MASIVO', sentencias: 'Sin registros', jnda: 'No registra', sri: p.identificacion ? `ID ${p.identificacion}` : 'Sin ID', justificacion: `Evaluación masiva (${ev.nivel} · ${ev.puntaje}/100).` };
-    evalPersonas++;
-  });
-  return { totalActos: actos.length, totalPersonas: evalPersonas, filas };
-}
-
-function parsearRiaTexto(txt, nombre = 'RIA_2025') {
-  const lineas = String(txt || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const zonas = {}; let totalReg = 0;
-  for (const ln of lineas) {
-    const m = ln.match(/\b(GUAYAQUIL|SAMBORONDON|DAULE|DURAN|QUITO|CUENCA|MANTA|MACHALA|AMBATO|LOJA|SANTO DOMINGO|PORTOVIEJO|ESMERALDAS|TULCAN|HUAQUILLAS|EXTRANJERO|INTERNACIONAL|OFFSHORE)\b/i);
-    if (m) { const z = m[1].toUpperCase(); zonas[z] = (zonas[z] || 0) + 1; totalReg++; }
-  }
-  const topZonas = Object.entries(zonas).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  const sensibles = Object.entries(zonas).filter(([k]) => /(HUAQUILLAS|TULCAN|ESMERALDAS|EXTRANJERO|INTERNACIONAL|OFFSHORE)/i.test(k)).reduce((s, [, n]) => s + n, 0);
-  return { nombre, totalReg, zonas, topZonas, sensibles };
-}
-
-function calcularMatrizMacro2025(op = {}) {
-  const anio = String(op.anio || '2025');
-  const umbral = Number(DB.config?.umbral ?? 10000);
-  const pesos = DB.config?.matriz?.pesos || { cliente: 35, acto: 30, canal: 15, geografia: 20 };
-  const efectGlobal = Math.max(0, Math.min(100, Number(op.efectividadGlobal ?? 82)));
-  const canalProxy = { urgentesPct: Number(op.urgentesPct ?? 12), tercerosPct: Number(op.tercerosPct ?? 18), efectivoPct: Number(op.efectivoPct ?? 10) };
-  const actosAnio = Object.values(DB.actos || {}).filter((a) => String(a.anio) === anio);
-  const totalActos = actosAnio.length;
-  const personasIds = new Set();
-  let actosUmbral = 0, sumaCuantia = 0, actosSensibles = 0;
-  actosAnio.forEach((a) => {
-    const c = Number(a.cuantia || 0); sumaCuantia += c;
-    if (c >= umbral) actosUmbral++;
-    if (/COMPRAVENTA|DONACION|HIPOTECA|CESION|FIDEICOMISO|PODER|MANDATO/i.test(String(a.tipo || ''))) actosSensibles++;
-    (a.intervinientes || []).forEach((i) => { if (i.personaId) personasIds.add(i.personaId); });
-  });
-  const personasAnio = [...personasIds].map((id) => DB.personas?.[id]).filter(Boolean);
-  const totalPersonas = personasAnio.length;
-  const conDD = personasAnio.filter((p) => !!p.dd).length;
-  const pepCount = personasAnio.filter((p) => !!p.esPep).length;
-  const matchesCount = personasAnio.filter((p) => evaluarListasPersona(p).length > 0).length;
-  const f1Score = Math.min(100, Math.round(20 + (totalPersonas ? pepCount / totalPersonas : 0) * 180 + (totalPersonas ? matchesCount / totalPersonas : 0) * 240 + (totalPersonas ? (totalPersonas - conDD) / totalPersonas : 1) * 25));
-  const f2Score = Math.min(100, Math.round(18 + (totalActos ? actosUmbral / totalActos : 0) * 190 + (totalActos ? actosSensibles / totalActos : 0) * 90));
-  const canalInd = (canalProxy.urgentesPct + canalProxy.tercerosPct + canalProxy.efectivoPct) / 100;
-  const f3Score = Math.min(100, Math.round(15 + canalInd * 120));
-  const ria = DB.riaAnual?.[anio] || null;
-  const f4Score = ria?.totalReg ? Math.min(100, Math.round(15 + (ria.sensibles / ria.totalReg) * 220 + 8)) : 25;
-  const scores = [f1Score, f2Score, f3Score, f4Score];
-  const filas = ['Cliente', 'Producto o servicio', 'Canal de distribución', 'Zona geográfica'].map((factor, idx) => {
-    const prob = Math.max(1, Math.min(5, Math.round(scores[idx] / 20) || 2));
-    const imp = idx === 0 && matchesCount > 0 ? 5 : 3;
-    const inherente = prob * imp;
-    return { id: `MACRO-${anio}-${idx + 1}`, fecha: new Date().toISOString().slice(0, 10), factor, origen: 'Macro', riesgo: `${factor} · Score ${scores[idx]}/100`, control: `Efectividad ${efectGlobal}%`, responsable: DB.config?.notaria?.oficial || 'PAULA MATA CANEPA', periodicidad: 'Anual', probabilidad: prob, impacto: imp, inherente, efectividad: efectGlobal, residual: Number((inherente * (1 - efectGlobal / 100)).toFixed(2)) };
-  });
-  const puntajeGlobal = Math.round((f1Score * (pesos.cliente ?? 35) + f2Score * (pesos.acto ?? 30) + f3Score * (pesos.canal ?? 15) + f4Score * (pesos.geografia ?? 20)) / 100);
-  const umbrales = DB.config?.matriz?.umbrales || { verdeMax: 34, naranjaMax: 64 };
-  const nivelGlobal = puntajeGlobal <= umbrales.verdeMax ? 'VERDE' : puntajeGlobal <= umbrales.naranjaMax ? 'NARANJA' : 'ROJO';
-  return { anio, totalActos, totalPersonas, conDD, pepCount, matchesCount, actosUmbral, sumaCuantia, efectividadGlobal: efectGlobal, canalProxy, ria, puntajeGlobal, nivelGlobal, filas };
-}
-
 const R = [
-  ['GET', /^\/api\/matriz\/resumen-anio$/, (b, u) => resumenFactoresIndicesPorAnio(new URL(u, 'http://x').searchParams.get('anio') || '2025')],
-  ['GET', /^\/api\/ria\/([^/]+)$/, (b, u, [anio]) => ({ ria: DB.riaAnual?.[anio] || null })],
-  ['POST', /^\/api\/ria\/([^/]+)$/, async (b, u, [anio]) => {
-    DB.riaAnual = DB.riaAnual || {};
-    const parsed = parsearRiaTexto(b.texto || '', b.nombre || `RIA_${anio}`);
-    DB.riaAnual[anio] = { ...parsed, fechaCarga: ahora(), hashSha256: await sha256Hex((b.texto || '').slice(0, 5000) + parsed.totalReg) };
-    await registrarBitacora('RIA_CARGADO', `${anio} · ${parsed.nombre} · ${parsed.totalReg} reg`);
-    return { ria: DB.riaAnual[anio] };
-  }],
-  ['POST', /^\/api\/matriz\/macro-2025$/, async (b) => {
-    const anio = String(b?.anio || '2025');
-    const r = calcularMatrizMacro2025({ ...b, anio });
-    DB.matricesAnuales[anio] = { modo: 'vigente', anio, macro: true, puntajeGlobal: r.puntajeGlobal, nivelGlobal: r.nivelGlobal, efectividadGlobal: r.efectividadGlobal, canalProxy: r.canalProxy, filas: r.filas, calculadoEn: ahora() };
-    await registrarBitacora('MATRIZ_MACRO_2025', `${anio} · ${r.nivelGlobal} (${r.puntajeGlobal}/100)`);
-    return r;
-  }],
-  ['GET', /^\/api\/integral$/, () => ({
-    supervisiones: DB.supervisiones || [], auditorias: DB.auditorias || [], abstencionesRos: DB.abstencionesRos || [],
-    checklist2026: DB.checklist2026 || {}, empleados: DB.empleados || [], proveedores: DB.proveedores || [],
-    reportesUafe: DB.reportesUafe || [], iaoc: DB.iaoc || [], expansionesGeo: DB.expansionesGeo || [],
-    capacitaciones: DB.capacitaciones || [], manuales: DB.manuales || [], alertas: DB.alertas || [],
-    actosCount: Object.keys(DB.actos || {}).length, personasCount: Object.keys(DB.personas || {}).length
-  })],
-  ['POST', /^\/api\/supervisiones$/, async (b) => { const item = { id: nuevoId('SUP'), fechaRegistro: ahora(), ...b }; DB.supervisiones.unshift(item); await registrarBitacora('SUPERVISION_REGISTRADA', item.tipo || ''); return { item }; }],
-  ['DELETE', /^\/api\/supervisiones\/([^/]+)$/, async (b, u, [id]) => { DB.supervisiones = DB.supervisiones.filter((x) => x.id !== id); return { ok: true }; }],
-  ['POST', /^\/api\/auditorias$/, async (b) => { const item = { id: nuevoId('AUD'), fechaRegistro: ahora(), ...b }; DB.auditorias.unshift(item); return { item }; }],
-  ['POST', /^\/api\/abstenciones-ros$/, async (b) => { const item = { id: nuevoId('ROS'), fechaRegistro: ahora(), ...b }; DB.abstencionesRos.unshift(item); crearAlertaSiNoExiste({ tipo: 'ROS_ABSTENCION', severidad: 'ROJO', detalle: `Abstención/ROS: ${item.motivo || item.persona || ''}` }); return { item }; }],
-  ['POST', /^\/api\/checklist-2026$/, async (b) => { DB.checklist2026[b.clave] = !!b.valor; marcarCambio(); return { checklist2026: DB.checklist2026 }; }],
-  ['POST', /^\/api\/actos-manual$/, async (b) => {
-    const id = `${b.libro || 'PRO'}-M-${norm(b.numero).replace(/\s+/g,'')}`;
-    const ivs = (b.intervinientes || []).map((iv) => { const p = upsertPersona(iv, id); return { personaId: p.id, nombre: p.nombre, identificacion: p.identificacion }; });
-    DB.actos[id] = { id, libro: b.libro || 'PRO', numero: String(b.numero), anio: String(b.anio), mes: String(b.mes).toUpperCase(), fecha: b.fecha || '', tipo: b.tipo || 'ACTO NOTARIAL', cuantia: Number(b.cuantia) || 0, intervinientes: ivs, origen: 'MANUAL' };
-    await registrarBitacora('TRAMITE_MANUAL', `${b.numero} · ${b.libro} ${b.mes} ${b.anio}`);
-    return { acto: DB.actos[id] };
-  }],
   ['GET', /^\/api\/yo$/, () => ({ usuario: { nombre: DB.config.notaria.oficial || 'PAULA MATA CANEPA' } })],
   ['GET', /^\/api\/config$/, () => ({ config: DB.config })],
   ['GET', /^\/api\/periodos$/, (b, u) => {
@@ -694,68 +482,16 @@ const R = [
   }],
   ['GET', /^\/api\/actos$/, (b, u) => { const sp = new URL(u, 'http://x').searchParams; return { actos: Object.values(DB.actos).filter((a) => (!sp.get('anio') || a.anio === sp.get('anio')) && (!sp.get('libro') || a.libro === sp.get('libro'))) }; }],
   ['GET', /^\/api\/actos\/([^/]+)$/, (b, u, [id]) => { const acto = DB.actos[id]; if (!acto) error('Trámite no encontrado'); return { acto, personas: acto.intervinientes.map((i) => DB.personas[i.personaId]).filter(Boolean) }; }],
-  ['PATCH', /^\/api\/personas\/([^/]+)$/, (b, u, [id]) => {
-    const p = DB.personas[id]; if (!p) error('Persona no encontrada');
-    if (b.esPep !== undefined) p.esPep = !!b.esPep;
-    if (b.origenFondos !== undefined) p.origenFondos = b.origenFondos;
-    if (b.pep) p.pep = { ...p.pep, ...b.pep };
-    if (b.estadoCivil !== undefined) p.estadoCivil = b.estadoCivil;
-    if (b.conyuge) p.conyuge = { ...(p.conyuge || {}), ...b.conyuge };
-    if (b.beneficiarioFinal) p.beneficiarioFinal = { ...(p.beneficiarioFinal || {}), ...b.beneficiarioFinal };
-    if (b.ddReforzada) p.ddReforzada = { ...(p.ddReforzada || {}), ...b.ddReforzada };
-    if (p.dd) ejecutarDDAmpliada(p.id);
-    marcarCambio(); return { persona: p };
-  }],
-  ['POST', /^\/api\/personas\/([^/]+)\/investigar$/, (b, u, [id]) => ({ persona: ejecutarDDAmpliada(id) })],
+  ['POST', /^\/api\/personas\/([^/]+)\/investigar$/, (b, u, [id]) => ({ persona: ejecutarDD(id) })],
   ['POST', /^\/api\/indices\/analizar$/, (b) => { const an = analizarIndice(b.base64, b.nombre, b), id = nuevoId('A'); trabajos.set(id, an); return { id, analisis: an }; }],
-  ['POST', /^\/api\/indices\/confirmar$/, (b) => { const an = trabajos.get(b.id); if (!an) error('Análisis expirado'); return { carga: confirmarImportacion(an) }; }],
-  ['PATCH', /^\/api\/config\/notaria$/, async (b) => { DB.config.notaria = { ...(DB.config.notaria || {}), ...(b.notaria || {}) }; await registrarBitacora('PERFIL_NOTARIA_ACTUALIZADO', DB.config.notaria.oficial || ''); return { config: DB.config }; }],
-  ['PATCH', /^\/api\/config\/matriz$/, async (b) => {
-    if (b.umbral != null) DB.config.umbral = Number(b.umbral) || 10000;
-    if (b.vigenciaListasDias != null) DB.config.vigenciaListasDias = Number(b.vigenciaListasDias) || 30;
-    if (b.matriz) DB.config.matriz = { ...DB.config.matriz, ...DB.matriz, pesos: { ...(DB.config.matriz?.pesos || {}), ...(b.matriz.pesos || {}) }, umbrales: { ...(DB.config.matriz?.umbrales || {}), ...(b.matriz.umbrales || {}) } };
-    await registrarBitacora('MATRIZ_ACTUALIZADA', `Umbral $${DB.config.umbral}`); return { config: DB.config };
+  ['POST', /^\/api\/indices\/confirmar$/, (b) => { const an = trabajos.get(b.id); if (!an) error('Análisis expirado'); return confirmarImportacion(an); }],
+  ['GET', /^\/api\/matriz\/auto$/, (b, u) => {
+    const anio = new URL(u, 'http://x').searchParams.get('anio') || '2025';
+    const todos = Object.values(DB.actos || {});
+    const aniosDisponibles = [...new Set(todos.map((a) => String(a.anio)).filter(Boolean))].sort().reverse();
+    return { matriz: calcularMatrizAutomaticaPorAnio(anio), aniosDisponibles };
   }],
-  ['POST', /^\/api\/matriz\/calcular-masivo$/, async (b) => { const r = calcularMatrizMasivaDesdeIndices(b?.anio || null); const anio = String(b?.anio || new Date().getFullYear()); DB.matricesAnuales[anio] = { ...(DB.matricesAnuales[anio] || {}), modo: 'vigente', anio, filas: r.filas, calculadoMasivo: ahora() }; return r; }],
-  ['POST', /^\/api\/matriz\/recalcular$/, async () => { let n = 0; Object.values(DB.personas).forEach((p) => { if (p.dd) { ejecutarDDAmpliada(p.id); n++; } }); return { recalculadas: n }; }],
-  ['POST', /^\/api\/excepciones$/, async (b) => { const ex = { id: nuevoId('EX'), fecha: ahora(), operador: DB.config.notaria.oficial || 'PAULA MATA CANEPA', ...b }; DB.excepciones.unshift(ex); return { excepcion: ex }; }],
-  ['GET', /^\/api\/listas$/, () => ({ listas: DB.listas || {}, vigenciaDias: DB.config?.vigenciaListasDias ?? 30 })],
-  ['POST', /^\/api\/listas\/cargar$/, async (b) => {
-    const fuente = String(b.fuente || 'ONU').toUpperCase(), fechaCorte = String(b.fechaCorte || new Date().toISOString().slice(0, 10)), registros = Array.isArray(b.registros) ? b.registros : [];
-    const hashSha256 = await sha256Hex(JSON.stringify({ fuente, fechaCorte, registros }));
-    DB.listas[fuente] = { fuente, fechaCorte, hashSha256, total: registros.length, registros };
-    await registrarBitacora('LISTA_CARGADA', `${fuente} · ${registros.length} reg`); return { lista: DB.listas[fuente] };
-  }],
-  ['POST', /^\/api\/personas\/([^/]+)\/descartar-lista$/, async (b, u, [id]) => {
-    const p = DB.personas[id]; if (!p) error('Persona no encontrada');
-    if (!b.sustento || String(b.sustento).trim().length < 8) error('Ingresa un sustento de descarte (mín. 8 caracteres).');
-    p.descartesListas = p.descartesListas || {}; p.descartesListas[b.clave] = b.decision;
-    if (b.decision === 'ALERTA_REAL') crearAlertaSiNoExiste({ tipo: 'LISTAS', severidad: 'ROJO', personaId: p.id, detalle: `Alerta real en lista ${b.clave}: ${b.sustento}` });
-    ejecutarDDAmpliada(p.id); return { persona: p };
-  }],
-  ['GET', /^\/api\/alertas$/, () => ({ alertas: DB.alertas || [] })],
-  ['PATCH', /^\/api\/alertas\/([^/]+)$/, async (b, u, [id]) => {
-    const al = (DB.alertas || []).find((x) => x.id === id); if (!al) error('Alerta no encontrada');
-    if (b.nota) al.notas.push({ fecha: ahora(), operador: DB.config.notaria.oficial, texto: b.nota });
-    if (b.estado) { if ((b.estado === 'DESCARTADA' || b.estado === 'ESCALADA_ROS' || b.estado === 'RES') && (!b.resolucion || String(b.resolucion).trim().length < 8)) error('La justificación debe tener al menos 8 caracteres.'); al.estado = b.estado; if (b.resolucion) al.resolucion = b.resolucion; }
-    return { alerta: al };
-  }],
-  ['GET', /^\/api\/gobernanza$/, () => ({ manuales: DB.manuales || [], capacitaciones: DB.capacitaciones || [], bitacora: DB.bitacora || [], excepciones: DB.excepciones || [] })],
-  ['POST', /^\/api\/manuales$/, async (b) => { const hashSha256 = await sha256Hex(`${b.version}|${b.titulo}|${Date.now()}`); if (b.estado === 'Vigente') DB.manuales.forEach((m) => { if (m.estado === 'Vigente') m.estado = 'Histórico'; }); const m = { id: nuevoId('M'), version: b.version, titulo: b.titulo, fechaAprobacion: b.fechaAprobacion || new Date().toISOString().slice(0, 10), estado: b.estado || 'Vigente', hashSha256, lecturas: [] }; DB.manuales.unshift(m); return { manual: m }; }],
-  ['POST', /^\/api\/manuales\/([^/]+)\/lectura$/, async (b, u, [id]) => { const m = DB.manuales.find((x) => x.id === id); if (!m) error('Manual no encontrado'); m.lecturas.push({ colaborador: b.colaborador, fecha: ahora() }); return { manual: m }; }],
-  ['GET', /^\/api\/matrices$/, () => ({ anioVigente: String(new Date().getFullYear()), matrices: DB.matricesAnuales || {} })],
-  ['POST', /^\/api\/matrices\/([^/]+)\/archivo$/, async (b, u, [anio]) => { const hashSha256 = await sha256Hex(`${anio}|${b.nombre}|${b.base64.length}`); DB.matricesAnuales[anio] = { modo: 'historico', archivoNombre: b.nombre, fechaSubida: ahora(), hashSha256 }; await IDB.put('archivos', `matriz_hist:${anio}`, { nombre: b.nombre, base64: b.base64 }); return { matriz: DB.matricesAnuales[anio] }; }],
-  ['POST', /^\/api\/matrices\/([^/]+)\/fila$/, async (b, u, [anio]) => {
-    const cur = DB.matricesAnuales[anio] || { modo: 'vigente', filas: [] }; cur.modo = 'vigente'; cur.filas = cur.filas || [];
-    const prob = Number(b.probabilidad) || 1, imp = Number(b.impacto) || 1, efect = Math.min(100, Math.max(0, Number(b.efectividad) || 0)), inherente = prob * imp;
-    cur.filas.unshift({ id: nuevoId('MR'), fecha: ahora().slice(0, 10), factor: b.factor || 'Cliente', origen: b.origen || 'Interno', riesgo: b.riesgo || '', control: b.control || '', responsable: b.responsable || DB.config.notaria.oficial, periodicidad: b.periodicidad || 'Mensual', probabilidad: prob, impacto: imp, inherente, efectividad: efect, residual: Number((inherente * (1 - efect / 100)).toFixed(2)) });
-    DB.matricesAnuales[anio] = cur; return { matriz: cur };
-  }],
-  ['POST', /^\/api\/reportes-uafe$/, async (b) => { const fechaEnvio = b.fechaEnvio || new Date().toISOString().slice(0, 10); const custHasta = new Date(new Date(fechaEnvio + 'T00:00:00').setFullYear(new Date(fechaEnvio + 'T00:00:00').getFullYear() + 10)).toISOString().slice(0, 10); const rep = { id: nuevoId('REP'), fechaRegistro: ahora(), custodiaHasta: custHasta, ...b }; DB.reportesUafe.unshift(rep); return { reporte: rep }; }],
-  ['GET', /^\/api\/iaoc$/, () => ({ informes: DB.iaoc || [], expansiones: DB.expansionesGeo || [] })],
-  ['POST', /^\/api\/iaoc$/, async (b) => { const inf = { id: nuevoId('IAOC'), fechaRegistro: ahora(), ...b }; DB.iaoc.unshift(inf); return { informe: inf }; }],
-  ['POST', /^\/api\/expansion-geo$/, async (b) => { const exp = { id: nuevoId('GEO'), fechaRegistro: ahora(), ...b }; DB.expansionesGeo.unshift(exp); return { expansion: exp }; }],
-  ['POST', /^\/api\/capacitaciones$/, async (b) => { const c = { id: nuevoId('CAP'), ...b }; DB.capacitaciones.unshift(c); return { capacitacion: c }; }]
+  ['GET', /^\/api\/alertas$/, () => ({ alertas: DB.alertas || [] })]
 ];
 async function manejar(metodo, url, body) {
   if (!DB) await iniciar();
@@ -766,7 +502,7 @@ async function manejar(metodo, url, body) {
   }
   error('Ruta no encontrada: ' + metodo + ' ' + camino);
 }
-return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarExcelDDAmpliada, exportarBovedaCifrada, importarBoveda, verificarCadenaBitacora };
+return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarMatrizExcel, exportarBovedaCifrada, importarBoveda };
 })();
 </script>
 <script>
@@ -781,146 +517,93 @@ const LIB = { PRO: 'Protocolos', DIL: 'Diligencias', ARR: 'Arrendamientos', CER:
 const LIBS = ['PRO', 'DIL', 'ARR', 'CER', 'OTR'];
 const NIV = { ROJO: 'Alto', NARANJA: 'Medio', VERDE: 'Bajo' };
 const hoy = new Date();
-const S = {
-  usuario: null, config: null,
-  idxPaso: 'anios', idxAnio: String(hoy.getFullYear()), idxLibro: 'PRO',
-  ddPaso: 'anios', ddAnio: null, ddLibro: null, ddTramo: 'ALL', ddActoId: null,
-  matrizAnio: '2025'
-};
-const semHtml = (nivel, pts) => nivel ? `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${NIV[nivel] || nivel}${pts != null ? ` · ${pts}` : ''}</span>` : '<span class="sem s-null"><i class="dot"></i>Sin DD</span>';
-function toast(msg, tipo = '', ms = 3800) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.textContent = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); return el; }
+const S = { usuario: null, config: null, idxPaso: 'anios', idxAnio: '2025', idxLibro: 'PRO', ddPaso: 'anios', ddAnio: null, ddLibro: null, matrizAnio: '2025' };
+const semHtml = (nivel, pts) => `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${NIV[nivel] || nivel} · ${pts}/100</span>`;
+function toast(msg, tipo = '', ms = 3600) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.textContent = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); }
 async function api(ruta, opt = {}) { return LOCAL.manejar(opt.method || (opt.body ? 'POST' : 'GET'), ruta, opt.body); }
-function modal({ titulo, cuerpo, pie = '', onOpen }) {
+function modal({ titulo, cuerpo, onOpen }) {
   const ov = document.createElement('div'); ov.className = 'ov';
-  ov.innerHTML = `<div class="mo"><header><h3>${titulo}</h3><button class="btn t sm" data-cerrar>✕</button></header><div class="bd">${cuerpo}</div>${pie ? `<footer>${pie}</footer>` : ''}</div>`;
+  ov.innerHTML = `<div class="mo"><header><h3>${titulo}</h3><button class="btn t sm" data-cerrar>✕</button></header><div class="bd">${cuerpo}</div></div>`;
   const cerrar = () => ov.remove(); ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-cerrar]')) cerrar(); });
   document.body.appendChild(ov); onOpen && onOpen(ov, cerrar);
 }
 const leerB64 = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = mal; r.readAsDataURL(blob); });
-const leerDataUrl = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = mal; r.readAsDataURL(blob); });
 function pedirArchivo({ accept = '*/*' } = {}) { return new Promise((ok) => { const inp = $('#fileTmp'); inp.value = ''; inp.accept = accept; inp.onchange = () => ok([...inp.files]); inp.click(); }); }
 
-const claveIdxArchivo = (anio, libro, mes) => `${anio}|${libro}|${String(mes).toUpperCase()}`;
-async function guardarArchivoIndiceOriginal(anio, libro, mes, file, base64) { await IDB.put('kv', `idx_file:${claveIdxArchivo(anio, libro, mes)}`, { nombre: file.name, mime: file.type || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', base64 }); }
-async function descargarArchivoIndiceOriginal(anio, libro, mes) {
-  const rec = await IDB.get('kv', `idx_file:${claveIdxArchivo(anio, libro, mes)}`);
-  if (!rec?.base64) return toast('No hay archivo guardado para este mes.', 'err');
-  const bin = atob(rec.base64), u = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([u], { type: rec.mime })); a.download = rec.nombre; a.click();
-}
-
 function pintarNav(ruta) {
-  const items = [['dd', 'Debida diligencia'], ['indices', 'Índices'], ['matriz', 'Matriz riesgo'], ['reportes', 'Reportes UAFE'], ['capacitaciones', 'Capacitaciones'], ['informes-manuales', 'Informes y manuales'], ['perfil-notaria', 'Notario y OC']];
+  const items = [['indices', 'Índices'], ['matriz', 'Matriz riesgo'], ['dd', 'Debida diligencia'], ['alertas', 'Alertas']];
   $('#nav').innerHTML = `<div class="navg">Cumplimiento PLA/FT</div>` + items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
   $('#bnav').innerHTML = items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
 }
 async function render() {
   if (!S.usuario) return;
-  const [, ruta = 'indices'] = location.hash.split('/');
+  const [, ruta = 'matriz'] = location.hash.split('/');
   pintarNav(ruta);
-  const titulos = { dd: 'Debida diligencia', indices: 'Índices', matriz: 'Matriz de riesgo', reportes: 'Reportes UAFE', capacitaciones: 'Capacitaciones', 'informes-manuales': 'Informes y manuales', 'perfil-notaria': 'Notario y OC' };
-  $('#titulo').textContent = titulos[ruta] || 'Índices';
+  const titulos = { indices: 'Índices', matriz: 'Matriz de riesgo', dd: 'Debida diligencia', alertas: 'Alertas' };
+  $('#titulo').textContent = titulos[ruta] || 'Matriz de riesgo';
   const v = $('#vista'); v.innerHTML = '<div class="sk"></div>';
-  const vistas = { dd: vistaDD, indices: vistaIndices, matriz: vistaMatriz, reportes: vistaReportes, capacitaciones: vistaCapacitaciones, 'informes-manuales': vistaInformesManuales, 'perfil-notaria': vistaPerfilNotaria };
-  await (vistas[ruta] || vistaIndices)(v);
+  if (ruta === 'indices') return vistaIndices(v);
+  if (ruta === 'dd') return vistaDD(v);
+  if (ruta === 'alertas') return vistaAlertas(v);
+  return vistaMatriz(v);
 }
 window.addEventListener('hashchange', render);
 
-function renderResumenFactoresHtml(data) {
-  const c = data.cliente, p = data.producto;
-  const librosHtml = Object.entries(p.porLibro || {}).map(([l, n]) => `<span class="badge">${esc(l)}: ${n}</span>`).join(' ') || '<span class="sub">Sin trámites</span>';
-  return `
-    <div class="grid g2">
-      <div class="card cp col" style="background:var(--sf2)">
-        <h4 style="margin:0">Factor 1: Cliente (${esc(data.anio)})</h4>
-        <div class="sub">Intervinientes únicos: <b>${c.volumenIntervinientes}</b> · PEP: <b>${c.pepCantidad}</b> (${c.pepPct}%)</div>
-        <div class="sub">Jurídicas: <b>${c.juridicasCantidad}</b> (${c.juridicasPct}%) · BF pendiente: <b>${c.bfPendiente}</b> (${c.bfPendientePct}%)</div>
-        <div class="sub">Homónimos: <b>${c.homonimos}</b> · Coincidencias reales: <b style="color:${c.coincidenciasReales?'var(--rojo)':'var(--ver)'}">${c.coincidenciasReales}</b></div>
-      </div>
-      <div class="card cp col" style="background:var(--sf2)">
-        <h4 style="margin:0">Factor 2: Producto / Servicio (${esc(data.anio)})</h4>
-        <div class="sub">Trámites: <b>${p.totalTramites}</b> · Cuantía: <b>${usd(p.sumaCuantia)}</b></div>
-        <div class="sub">≥ umbral (${usd(p.umbral)}): <b>${p.tramitesUmbral}</b> (${p.umbralPct}%) · Sensibles: <b>${p.actosSensibles}</b> (${p.sensiblesPct}%)</div>
-        <div class="row">${librosHtml}</div>
-      </div>
-    </div>`;
-}
-
 async function vistaMatriz(v) {
-  const res = await api('/api/matrices');
-  const anioVigente = res.anioVigente;
-  const matrices = res.matrices || {};
-  const anios = []; for (let y = Number(anioVigente); y >= 2020; y--) anios.push(String(y));
-  const sel = S.matrizAnio || '2025';
-  const resumen = await api(`/api/matriz/resumen-anio?anio=${encodeURIComponent(sel)}`);
-  const esPasado = Number(sel) < Number(anioVigente);
-  const actual = matrices[sel] || (esPasado ? { modo: 'historico' } : { modo: 'vigente', filas: [] });
-  const cf = S.config?.config || {};
-  const m = cf.matriz || { version: '2026.1', pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 } };
+  const anioSel = S.matrizAnio || '2025';
+  const { matriz: m, aniosDisponibles } = await api(`/api/matriz/auto?anio=${encodeURIComponent(anioSel)}`);
+  const años = [...new Set([anioSel, ...aniosDisponibles, '2025', '2026'])].sort().reverse();
 
   v.innerHTML = `
     <div class="card cp col">
       <div class="row" style="justify-content:space-between">
         <div>
-          <h3 style="margin:0">Resumen por Factor desde Índices — Año ${esc(sel)}</h3>
-          <div class="sub">Calculado automáticamente desde DB.actos y DB.personas del año seleccionado.</div>
+          <h3 style="margin:0">Matriz de Riesgo Automática · ${esc(m.anio)}</h3>
+          <div class="sub">Calculada directo desde tus Índices cargados (sin ingresar porcentajes ni datos manuales).</div>
         </div>
         <div class="row">
-          <select id="selMatAnio" style="width:auto">${anios.map(y => `<option value="${y}" ${y===sel?'selected':''}>${y}${y===anioVigente?' (Vigente)':' (Histórico)'}</option>`).join('')}</select>
-          <button class="btn sm" id="btnCalcMacro">Generar Matriz Macro ${esc(sel)}</button>
-          <button class="btn g sm" id="btnSubRia">Subir RIA ${esc(sel)}</button>
+          ${semHtml(m.nivelGlobal, m.puntajeGlobal)}
+          <select id="selAnioMat" style="width:auto">${años.map(y => `<option value="${y}" ${y===m.anio?'selected':''}>${y}</option>`).join('')}</select>
+          <button class="btn g sm" id="btnExpMat">Exportar Excel</button>
         </div>
       </div>
-      <div id="resumenFactoresBox">${renderResumenFactoresHtml(resumen)}</div>
-      <div class="fg">
-        <label class="f">Canal: Urgentes (%)<input id="mUrg" type="number" min="0" max="100" value="${esc(actual.canalProxy?.urgentesPct ?? 12)}"></label>
-        <label class="f">Canal: Terceros (%)<input id="mTer" type="number" min="0" max="100" value="${esc(actual.canalProxy?.tercerosPct ?? 18)}"></label>
-        <label class="f">Canal: Efectivo (%)<input id="mEfe" type="number" min="0" max="100" value="${esc(actual.canalProxy?.efectivoPct ?? 10)}"></label>
-        <label class="f">Efectividad global (%)<input id="mEfG" type="number" min="0" max="100" value="${esc(actual.efectividadGlobal ?? 82)}"></label>
+
+      <div class="grid g4">
+        <div class="kpi"><span class="sub">Trámites</span><b>${m.totalActos}</b></div>
+        <div class="kpi"><span class="sub">Intervinientes</span><b>${m.totalPersonas}</b></div>
+        <div class="kpi"><span class="sub">Cuantía total</span><b>${usd(m.sumaCuantia)}</b></div>
+        <div class="kpi"><span class="sub">≥ Umbral</span><b>${m.actosUmbral}</b></div>
       </div>
-      <table class="tbl"><thead><tr><th>Factor</th><th>Riesgo</th><th>Control</th><th>Prob.</th><th>Imp.</th><th>Inherente</th><th>Efect. %</th><th>Residual</th></tr></thead><tbody>
-        ${(actual.filas || []).map(f => `<tr><td>${esc(f.factor)}</td><td>${esc(f.riesgo)}</td><td>${esc(f.control)}</td><td class="num">${f.probabilidad}</td><td class="num">${f.impacto}</td><td class="num">${f.inherente}</td><td class="num">${f.efectividad}%</td><td class="num"><b>${f.residual}</b></td></tr>`).join('') || '<tr><td colspan="8" class="empty">Sin filas calculadas para este año.</td></tr>'}
-      </tbody></table>
-    </div>
-    <div class="card cp col">
-      <h3>Parámetros de Matriz</h3>
-      <div class="fg">
-        <label class="f">Umbral ($)<input id="mUmb" type="number" value="${esc(cf.umbral ?? 10000)}"></label>
-        <label class="f">Vigencia listas (días)<input id="mVig" type="number" value="${esc(cf.vigenciaListasDias ?? 30)}"></label>
-        <label class="f">Peso Cliente (%)<input id="pCli" type="number" value="${esc(m.pesos?.cliente ?? 35)}"></label>
-        <label class="f">Peso Acto (%)<input id="pAct" type="number" value="${esc(m.pesos?.acto ?? 30)}"></label>
-        <label class="f">Peso Canal (%)<input id="pCan" type="number" value="${esc(m.pesos?.canal ?? 15)}"></label>
-        <label class="f">Peso Geografía (%)<input id="pGeo" type="number" value="${esc(m.pesos?.geografia ?? 20)}"></label>
-      </div>
-      <div class="row"><button class="btn" id="btnSaveMat">Guardar parámetros</button></div>
+
+      <table class="tbl">
+        <thead><tr><th>Factor</th><th>Resumen desde Índices</th><th>Control</th><th>Prob.</th><th>Imp.</th><th>Inherente</th><th>Efect.</th><th>Residual</th></tr></thead>
+        <tbody>
+          ${m.filas.map(f => `
+            <tr>
+              <td><b>${esc(f.factor)}</b></td>
+              <td>${esc(f.riesgo)}</td>
+              <td>${esc(f.control)}</td>
+              <td class="num">${f.probabilidad}</td>
+              <td class="num">${f.impacto}</td>
+              <td class="num">${f.inherente}</td>
+              <td class="num">${f.efectividad}%</td>
+              <td class="num"><b>${f.residual}</b></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
     </div>`;
 
-  $('#selMatAnio', v).addEventListener('change', (e) => { S.matrizAnio = e.target.value; render(); });
-  $('#btnSubRia', v).addEventListener('click', async () => {
-    const [f] = await pedirArchivo({ accept: '.csv,.txt,.xlsx,.xls' }); if (!f) return;
-    const texto = /\.(xlsx|xls)$/i.test(f.name) && window.XLSX ? XLSX.utils.sheet_to_csv(XLSX.read(await f.arrayBuffer(), { type: 'array' }).Sheets[XLSX.read(await f.arrayBuffer(), { type: 'array' }).SheetNames[0]]) : await f.text();
-    const r = await api(`/api/ria/${encodeURIComponent(sel)}`, { body: { nombre: f.name, texto } });
-    toast(`RIA ${sel} cargado (${r.ria.totalReg} reg).`, 'ok'); render();
-  });
-  $('#btnCalcMacro', v).addEventListener('click', async () => {
-    const r = await api('/api/matriz/macro-2025', { body: { anio: sel, urgentesPct: Number($('#mUrg', v).value), tercerosPct: Number($('#mTer', v).value), efectivoPct: Number($('#mEfe', v).value), efectividadGlobal: Number($('#mEfG', v).value) } });
-    toast(`Matriz ${sel}: ${r.nivelGlobal} (${r.puntajeGlobal}/100)`, 'ok'); render();
-  });
-  $('#btnSaveMat', v).addEventListener('click', async () => {
-    S.config = await api('/api/config/matriz', { method: 'PATCH', body: { umbral: Number($('#mUmb', v).value), vigenciaListasDias: Number($('#mVig', v).value), matriz: { pesos: { cliente: Number($('#pCli', v).value), acto: Number($('#pAct', v).value), canal: Number($('#pCan', v).value), geografia: Number($('#pGeo', v).value) } } } });
-    toast('Parámetros guardados.', 'ok'); render();
-  });
+  $('#selAnioMat', v).addEventListener('change', (e) => { S.matrizAnio = e.target.value; render(); });
+  $('#btnExpMat', v).addEventListener('click', () => LOCAL.exportarMatrizExcel(m.anio));
 }
 
 async function vistaIndices(v) {
-  const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
+  const anios = ['2026', '2025', '2024'];
   if (S.idxPaso === 'anios') {
     const grids = await Promise.all(anios.map((y) => api('/api/periodos?anio=' + y)));
-    v.innerHTML = `<div class="card cp col"><h3>Selecciona el período (año)</h3><div class="grid g4">${anios.map((y, i) => {
-      const g = grids[i].grid; let cargados = 0; MESES.forEach((m) => LIBS.forEach((l) => { if (g[m]?.[l]?.cargado) cargados++; }));
-      const completo = cargados === LIBS.length * 12;
-      return `<div class="card cp col ${completo ? 'ok-full' : ''}"><div class="row" style="justify-content:space-between"><span class="num" style="font-size:24px;font-weight:800">${y}</span><span class="badge ${completo ? 'b-ver' : ''}">${completo ? 'Completo' : `${cargados}/${LIBS.length * 12}`}</span></div><div class="row"><button class="btn sm sp" data-anio="${y}">Abrir libros</button><button class="btn g sm" data-conv="${y}">Convalidar</button></div></div>`;
+    v.innerHTML = `<div class="card cp col"><h3>Índices por año</h3><div class="grid g3">${anios.map((y, i) => {
+      const g = grids[i].grid; let carg = 0; MESES.forEach((m) => LIBS.forEach((l) => { if (g[m]?.[l]?.cargado) carg++; }));
+      return `<div class="card cp col ${carg===60?'ok-full':''}"><div class="row" style="justify-content:space-between"><b class="num" style="font-size:22px">${y}</b><span class="badge">${carg}/60</span></div><div class="row"><button class="btn sm sp" data-anio="${y}">Abrir libros</button><button class="btn g sm" data-conv="${y}">Excel</button></div></div>`;
     }).join('')}</div></div>`;
     $$('[data-anio]', v).forEach((b) => b.addEventListener('click', () => { S.idxAnio = b.dataset.anio; S.idxPaso = 'libros'; render(); }));
     $$('[data-conv]', v).forEach((b) => b.addEventListener('click', () => LOCAL.consolidadoAnual(b.dataset.conv)));
@@ -928,48 +611,47 @@ async function vistaIndices(v) {
   }
   const per = await api('/api/periodos?anio=' + S.idxAnio);
   if (S.idxPaso === 'libros') {
-    v.innerHTML = `<div class="row"><button class="back" id="backA">← Años</button></div><div class="card cp col"><h3>Libros · ${S.idxAnio}</h3><div class="grid g3">${LIBS.map((l) => { const carg = MESES.filter((m) => per.grid[m]?.[l]?.cargado).length; return `<button class="bkc ${carg===12?'ok-full':''}" data-lib="${l}"><span class="n">${LIB[l]}</span><span class="badge">${carg}/12</span></button>`; }).join('')}</div></div>`;
-    $('#backA', v).addEventListener('click', () => { S.idxPaso = 'anios'; render(); });
+    v.innerHTML = `<div class="row"><button class="back" id="ba">← Años</button></div><div class="card cp col"><h3>Libros · ${S.idxAnio}</h3><div class="grid g3">${LIBS.map((l) => { const c = MESES.filter((m) => per.grid[m]?.[l]?.cargado).length; return `<button class="bkc ${c===12?'ok-full':''}" data-lib="${l}"><b>${LIB[l]}</b><span class="badge">${c}/12</span></button>`; }).join('')}</div></div>`;
+    $('#ba', v).addEventListener('click', () => { S.idxPaso = 'anios'; render(); });
     $$('[data-lib]', v).forEach((b) => b.addEventListener('click', () => { S.idxLibro = b.dataset.lib; S.idxPaso = 'meses'; render(); }));
     return;
   }
-  v.innerHTML = `<div class="row"><button class="back" id="backL">← Libros (${S.idxAnio})</button></div><div class="card cp col"><h3>${LIB[S.idxLibro]} · ${S.idxAnio}</h3><div class="grid g4">${MESES.map((m) => { const x = per.grid[m]?.[S.idxLibro] || { tramites: 0, cargado: false }; return `<div class="bkc ${x.cargado?'ok-full':'falta'}" data-subir="${m}"><div class="row" style="justify-content:space-between"><b>${mesC(m)}</b><span class="badge ${x.cargado?'b-ver':''}">${x.cargado?'Cargado':'Falta'}</span></div><span class="sub">${x.cargado?`${x.tramites} trámites`:'Subir Excel'}</span>${x.cargado?`<button type="button" class="btn g sm" data-bajar="${m}">Descargar</button>`:''}</div>`; }).join('')}</div></div>`;
-  $('#backL', v).addEventListener('click', () => { S.idxPaso = 'libros'; render(); });
+  v.innerHTML = `<div class="row"><button class="back" id="bl">← Libros (${S.idxAnio})</button></div><div class="card cp col"><h3>${LIB[S.idxLibro]} · ${S.idxAnio}</h3><div class="grid g4">${MESES.map((m) => { const x = per.grid[m]?.[S.idxLibro] || { tramites: 0, cargado: false }; return `<button class="bkc ${x.cargado?'ok-full':'falta'}" data-subir="${m}"><b>${mesC(m)}</b><span class="sub">${x.cargado?`${x.tramites} trámites`:'Subir Excel'}</span></button>`; }).join('')}</div></div>`;
+  $('#bl', v).addEventListener('click', () => { S.idxPaso = 'libros'; render(); });
   $$('[data-subir]', v).forEach((b) => b.addEventListener('click', async () => {
     const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.xlsm,.csv' }); if (!f) return;
     const base64 = await leerB64(f);
     const r = await api('/api/indices/analizar', { body: { nombre: f.name, base64, anio: S.idxAnio, mes: b.dataset.subir, libro: S.idxLibro, estricto: true } });
-    const conf = await api('/api/indices/confirmar', { body: { id: r.id, libro: S.idxLibro, anio: S.idxAnio, mes: b.dataset.subir } });
-    await guardarArchivoIndiceOriginal(S.idxAnio, S.idxLibro, b.dataset.subir, f, base64);
-    toast(`Cargado: ${conf.carga.tramites} trámites.`, 'ok'); render();
+    const conf = await api('/api/indices/confirmar', { body: { id: r.id } });
+    S.matrizAnio = S.idxAnio;
+    toast(`Cargado (${conf.carga.tramites} trámites) · Matriz ${conf.matriz.nivelGlobal} (${conf.matriz.puntajeGlobal}/100)`, 'ok');
+    render();
   }));
-  $$('[data-bajar]', v).forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); descargarArchivoIndiceOriginal(S.idxAnio, S.idxLibro, b.dataset.bajar); }));
 }
 
 async function vistaDD(v) {
-  const u = Number(S.config?.config?.umbral ?? 10000);
-  const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
-  if (S.ddPaso === 'anios') { v.innerHTML = `<div class="card cp col"><h3>Debida Diligencia · Año</h3><div class="grid g4">${anios.map(y=>`<button class="bkc" data-dd-anio="${y}"><b>${y}</b></button>`).join('')}</div></div>`; $$('[data-dd-anio]', v).forEach(b=>b.addEventListener('click',()=>{S.ddAnio=b.dataset.ddAnio;S.ddPaso='libros';render();})); return; }
-  if (S.ddPaso === 'libros') { v.innerHTML = `<div class="row"><button class="back" id="ba">← Años</button></div><div class="card cp col"><h3>Libros · ${S.ddAnio}</h3><div class="grid g3">${LIBS.map(l=>`<button class="bkc" data-dd-lib="${l}"><b>${LIB[l]}</b></button>`).join('')}</div></div>`; $('#ba',v).addEventListener('click',()=>{S.ddPaso='anios';render();}); $$('[data-dd-lib]',v).forEach(b=>b.addEventListener('click',()=>{S.ddLibro=b.dataset.ddLib;S.ddPaso='lista';render();})); return; }
+  const anios = ['2026', '2025', '2024'];
+  if (S.ddPaso === 'anios') { v.innerHTML = `<div class="card cp col"><h3>Debida diligencia · Año</h3><div class="grid g3">${anios.map(y=>`<button class="bkc" data-a="${y}"><b>${y}</b></button>`).join('')}</div></div>`; $$('[data-a]',v).forEach(b=>b.addEventListener('click',()=>{S.ddAnio=b.dataset.a;S.ddPaso='libros';render();})); return; }
+  if (S.ddPaso === 'libros') { v.innerHTML = `<div class="row"><button class="back" id="ba">← Años</button></div><div class="card cp col"><h3>Libros · ${S.ddAnio}</h3><div class="grid g3">${LIBS.map(l=>`<button class="bkc" data-l="${l}"><b>${LIB[l]}</b></button>`).join('')}</div></div>`; $('#ba',v).addEventListener('click',()=>{S.ddPaso='anios';render();}); $$('[data-l]',v).forEach(b=>b.addEventListener('click',()=>{S.ddLibro=b.dataset.l;S.ddPaso='lista';render();})); return; }
   const res = await api(`/api/actos?anio=${encodeURIComponent(S.ddAnio)}&libro=${encodeURIComponent(S.ddLibro)}`);
-  v.innerHTML = `<div class="row"><button class="back" id="bl">← Libros</button></div><div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${S.ddAnio} (${(res.actos||[]).length})</h3></div><div class="list">${(res.actos||[]).map(a=>`<div class="it" data-tr="${esc(a.id)}"><div class="sp"><b>${esc(a.numero)}</b> · ${usd(a.cuantia)}</div><span class="badge">${esc(a.mes)}</span></div>`).join('')||'<div class="empty">Sin trámites</div>'}</div></div>`;
+  v.innerHTML = `<div class="row"><button class="back" id="bl">← Libros</button></div><div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${S.ddAnio}</h3></div><div class="list">${(res.actos||[]).map(a=>`<div class="it" data-tr="${esc(a.id)}"><div class="sp"><b>${esc(a.numero)}</b> · ${usd(a.cuantia)}</div><span class="badge">${esc(a.mes)}</span></div>`).join('')||'<div class="empty">Sin trámites</div>'}</div></div>`;
   $('#bl',v).addEventListener('click',()=>{S.ddPaso='libros';render();});
   $$('[data-tr]',v).forEach(el=>el.addEventListener('click',async()=>{
     const det = await api(`/api/actos/${encodeURIComponent(el.dataset.tr)}`);
-    modal({ titulo: `Trámite ${esc(det.acto.numero)}`, cuerpo: (det.personas||[]).map(p=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.nombre)}</b> · ${esc(p.identificacion||'S/ID')}</div><button class="btn sm" data-eval="${esc(p.id)}">Evaluar DD</button></div>`).join('') || '<div class="empty">Sin intervinientes</div>', onOpen:(ov)=>{ $$('[data-eval]',ov).forEach(b=>b.addEventListener('click',async()=>{ const r=await api(`/api/personas/${encodeURIComponent(b.dataset.eval)}/investigar`,{method:'POST'}); toast(`${r.persona.nombre}: ${r.persona.riesgo?.nivel} (${r.persona.riesgo?.puntaje})`,'ok'); })); } });
+    modal({ titulo: `Trámite ${esc(det.acto.numero)}`, cuerpo: (det.personas||[]).map(p=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.nombre)}</b> · ${esc(p.identificacion||'S/ID')}</div><button class="btn sm" data-eval="${esc(p.id)}">Evaluar</button></div>`).join('') || '<div class="empty">Sin intervinientes</div>', onOpen:(ov)=>{ $$('[data-eval]',ov).forEach(b=>b.addEventListener('click',async()=>{ const r=await api(`/api/personas/${encodeURIComponent(b.dataset.eval)}/investigar`,{method:'POST'}); toast(`${r.persona.nombre}: ${r.persona.riesgo?.nivel} (${r.persona.riesgo?.puntaje})`,'ok'); })); } });
   }));
 }
 
-async function vistaReportes(v) { const [a, r] = await Promise.all([api('/api/alertas'), api('/api/integral')]); v.innerHTML = `<div class="card cp col"><h3>Alertas (${(a.alertas||[]).length}) · Reportes custodia 10a (${(r.reportesUafe||[]).length})</h3><div class="list">${(a.alertas||[]).map(x=>`<div class="it"><b>[${esc(x.tipo)}]</b> ${esc(x.detalle)}</div>`).join('')||'<div class="empty">Sin alertas</div>'}</div></div>`; }
-async function vistaCapacitaciones(v) { const g = await api('/api/gobernanza'); v.innerHTML = `<div class="card cp col"><h3>Capacitaciones (${(g.capacitaciones||[]).length})</h3><button class="btn sm" id="nc">+ Registrar</button></div>`; $('#nc',v).addEventListener('click',async()=>{ const col=prompt('Colaborador:'); if(!col)return; await api('/api/capacitaciones',{body:{colaborador:col,tema:'PLA/FT',fecha:new Date().toISOString().slice(0,10)}}); render(); }); }
-async function vistaInformesManuales(v) { const g = await api('/api/gobernanza'); v.innerHTML = `<div class="card cp col"><h3>Manuales (${(g.manuales||[]).length})</h3></div>`; }
-async function vistaPerfilNotaria(v) { const n = S.config?.config?.notaria || {}; v.innerHTML = `<div class="card cp col"><h3>${esc(n.nombre||'Notaría 81')}</h3><div class="sub">OC: ${esc(n.oficial||'PAULA MATA CANEPA')}</div></div>`; }
+async function vistaAlertas(v) {
+  const res = await api('/api/alertas');
+  v.innerHTML = `<div class="card"><div class="ch"><h3>Alertas (${(res.alertas||[]).length})</h3></div><div class="list">${(res.alertas||[]).map(a=>`<div class="it"><b>[${esc(a.tipo)}]</b> ${esc(a.detalle)}</div>`).join('')||'<div class="empty">Sin alertas</div>'}</div></div>`;
+}
 
 document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload());
-  if (e.target.closest('[data-a="respaldo"]')) { try { LOCAL.exportarBovedaCifrada(); toast('Respaldo descargado.', 'ok'); } catch (err) { toast(err.message, 'err'); } }
-  if (e.target.closest('[data-a="restaurar"]')) { const [f] = await pedirArchivo({ accept: '.json' }); if (!f) return; try { await LOCAL.importarBoveda(await f.text()); toast('Respaldo restaurado.', 'ok'); render(); } catch (err) { toast(err.message, 'err'); } }
-  if (e.target.closest('[data-a="bitacora"]')) { const g = await api('/api/gobernanza'); modal({ titulo: 'Bitácora', cuerpo: `<pre>${esc(JSON.stringify((g.bitacora||[]).slice(0,30), null, 2))}</pre>` }); }
+  if (e.target.closest('[data-a="respaldo"]')) { LOCAL.exportarBovedaCifrada(); toast('Respaldo descargado.', 'ok'); }
+  if (e.target.closest('[data-a="restaurar"]')) { const [f] = await pedirArchivo({ accept: '.json' }); if (!f) return; await LOCAL.importarBoveda(await f.text()); toast('Respaldo restaurado.', 'ok'); render(); }
+  if (e.target.closest('[data-a="bitacora"]')) toast('Bitácora activa dentro de la bóveda cifrada.', 'ok');
 });
 function pantallaClave(modo, msg = '') {
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); S.modoClave = modo;
@@ -980,7 +662,7 @@ function pantallaClave(modo, msg = '') {
 $('#flogin').addEventListener('submit', async (e) => {
   e.preventDefault(); const c1 = $('[name=c1]').value, c2 = $('[name=c2]')?.value;
   if (S.modoClave === 'nueva' && c1 !== c2) return pantallaClave('nueva', 'Las claves no coinciden.');
-  try { if (S.modoClave === 'nueva') await LOCAL.crearClave(c1); else await LOCAL.abrirConClave(c1); const [yo, cf] = await Promise.all([api('/api/yo'), api('/api/config')]); S.usuario = yo.usuario; S.config = cf; $('#uname').textContent = S.usuario.nombre; $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); location.hash = '#/indices'; render(); }
+  try { if (S.modoClave === 'nueva') await LOCAL.crearClave(c1); else await LOCAL.abrirConClave(c1); const [yo, cf] = await Promise.all([api('/api/yo'), api('/api/config')]); S.usuario = yo.usuario; S.config = cf; $('#uname').textContent = S.usuario.nombre; $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); location.hash = '#/matriz'; render(); }
   catch (err) { pantallaClave(S.modoClave, err.message); }
 });
 (async () => { pantallaClave(await LOCAL.estadoClave()); })();
