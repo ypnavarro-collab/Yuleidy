@@ -308,22 +308,22 @@ const bdVacia = () => ({
     }
   },
   actos: {}, personas: {}, cargas: [],
-  listas: {}, // fuente -> { fuente, fechaCorte, hashSha256, registros: [{ nombre, id, tipo }] }
-  alertas: [], // { id, fecha, tipo, severidad, estado, actoId, personaId, detalle, notas: [], resolucion }
-  excepciones: [], // { id, fecha, actoId, personaId, nivel, motivo, operador }
-  manuales: [], // { id, version, titulo, fechaAprobacion, estado, hashSha256, archivoNombre, lecturas: [] }
-  capacitaciones: [], // { id, colaborador, cargo, tema, entidad, horas, fecha, vence, certificadoNombre }
-  bitacora: [], // { id, fecha, operador, accion, detalle, hashPrevio, hash }
+  listas: {},
+  alertas: [],
+  excepciones: [],
+  manuales: [],
+  capacitaciones: [],
+  bitacora: [],
   matricesAnuales: JSON.parse(JSON.stringify(MATRICES_BASE_UAFE)),
-  empleados: [], // Art. 21-22 Conozca a su empleado
-  proveedores: [], // Art. 23-24 Conozca a su proveedor
-  reportesUafe: [], // Art. 27 RESU, NO RESU, ROS, NO ROS, RIA (custodia 10 años)
-  iaoc: [], // Art. 31.7.3 Informe Anual del Oficial de Cumplimiento
-  expansionesGeo: [], // Art. 9.1 Informe de Expansión Geográfica
-  supervisiones: [], // Art. 28-30 Requerimientos extra-situ / in-situ y Planes de Acción
-  auditorias: [], // Art. 6 / 31 Auditorías PLA/FT/FP
-  abstencionesRos: [], // Art. 18 / 26 Abstenciones de DD y ROS inmediato
-  checklist2026: {} // Estado de controles clave Res. UAFE-DG-2026-0017
+  empleados: [],
+  proveedores: [],
+  reportesUafe: [],
+  iaoc: [],
+  expansionesGeo: [],
+  supervisiones: [],
+  auditorias: [],
+  abstencionesRos: [],
+  checklist2026: {}
 });
 function marcarCambio() { clearTimeout(tGuardar); tGuardar = setTimeout(guardar, 200); }
 async function guardar() {
@@ -456,7 +456,6 @@ function consolidadoAnual(anio) {
   XLSX.writeFile(wb, `Convalidado_Indices_${anio}_UnaHoja.xlsx`);
 }
 
-
 function sha256Hex(str) {
   return crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str ?? '')))
     .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join(''));
@@ -566,7 +565,6 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
     const esCanalSensible = /PODER|MANDATO|HIPOTECA|DONACION|CESION/i.test(String(a.tipo || ''));
     const esGeoSensible = /EXTRANJER|APOSTILL|INTERNACIONAL|OFFSHORE/i.test(String(a.tipo || '') + ' ' + (a.origen || ''));
 
-    // 1. Cliente
     stats.Cliente.total += 1;
     if (hayPep) stats.Cliente.pep += 1;
     if (hayLista) stats.Cliente.listas += 1;
@@ -575,7 +573,6 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
     const eCli = hayLista ? 75 : 85;
     stats.Cliente.probSum += pCli; stats.Cliente.impSum += iCli; stats.Cliente.efectSum += eCli;
 
-    // 2. Producto o servicio
     stats['Producto o servicio'].total += 1;
     if (esUmbral) stats['Producto o servicio'].umbral += 1;
     const pPro = esUmbral ? 4 : 2;
@@ -583,7 +580,6 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
     const ePro = 80;
     stats['Producto o servicio'].probSum += pPro; stats['Producto o servicio'].impSum += iPro; stats['Producto o servicio'].efectSum += ePro;
 
-    // 3. Canal de distribución
     stats['Canal de distribución'].total += 1;
     if (esCanalSensible) stats['Canal de distribución'].urgentes += 1;
     const pCan = esCanalSensible ? 3 : 2;
@@ -591,7 +587,6 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
     const eCan = 82;
     stats['Canal de distribución'].probSum += pCan; stats['Canal de distribución'].impSum += iCan; stats['Canal de distribución'].efectSum += eCan;
 
-    // 4. Zona geográfica
     stats['Zona geográfica'].total += 1;
     if (esGeoSensible) stats['Zona geográfica'].ext += 1;
     const pGeo = esGeoSensible ? 3 : 2;
@@ -625,7 +620,6 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
     };
   });
 
-  // Also calculate risk for every person in batch so DD tab doesn't require opening 1 by 1
   let evalPersonas = 0;
   Object.values(DB.personas || {}).forEach((p) => {
     const actoRef = actos.find((a) => (p.actos || []).includes(a.id)) || { numero: '-', cuantia: 0, tipo: '' };
@@ -651,7 +645,6 @@ function calcularMatrizMasivaDesdeIndices(anio = null) {
 
   return { totalActos: actos.length, totalPersonas: evalPersonas, filas };
 }
-
 
 function parsearRiaTexto(txt, nombre = 'RIA_2025') {
   const lineas = String(txt || '').split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -704,7 +697,6 @@ function calcularMatrizMacro2025(op = {}) {
   const pepCount = personasAnio.filter((p) => !!p.esPep).length;
   const matchesCount = personasAnio.filter((p) => evaluarListasPersona(p).length > 0).length;
 
-  // Factor 1: Cliente (Índices + DD)
   const ratioPep = totalPersonas ? pepCount / totalPersonas : 0;
   const ratioMatch = totalPersonas ? matchesCount / totalPersonas : 0;
   const ratioSinDD = totalPersonas ? (totalPersonas - conDD) / totalPersonas : 1;
@@ -712,20 +704,17 @@ function calcularMatrizMacro2025(op = {}) {
   const p1 = Math.max(1, Math.min(5, Math.round(f1Score / 20) || 2));
   const i1 = matchesCount > 0 ? 5 : pepCount > 0 ? 4 : 3;
 
-  // Factor 2: Producto o servicio (Índices: cuantías y actos)
   const ratioUmbral = totalActos ? actosUmbral / totalActos : 0;
   const ratioSens = totalActos ? actosSensibles / totalActos : 0;
   const f2Score = Math.min(100, Math.round(18 + ratioUmbral * 190 + ratioSens * 90));
   const p2 = Math.max(1, Math.min(5, Math.round(f2Score / 20) || 2));
   const i2 = ratioUmbral >= 0.25 ? 4 : 3;
 
-  // Factor 3: Canal de distribución (Proxy macro oficial)
   const canalInd = ((canalProxy.urgentesPct || 0) + (canalProxy.tercerosPct || 0) + (canalProxy.efectivoPct || 0)) / 100;
   const f3Score = Math.min(100, Math.round(15 + canalInd * 120));
   const p3 = Math.max(1, Math.min(5, Math.round(f3Score / 20) || 2));
   const i3 = canalInd >= 0.45 ? 4 : 3;
 
-  // Factor 4: Zona geográfica (Reporte RIA)
   const ria = DB.riaAnual?.[anio] || null;
   const riaTotal = ria?.totalReg || 0;
   const riaSens = ria?.sensibles || 0;
@@ -775,6 +764,7 @@ function calcularMatrizMacro2025(op = {}) {
   };
 }
 
+const R = [
   ['GET', /^\/api\/ria\/([^/]+)$/, (b, u, [anio]) => ({ ria: DB.riaAnual?.[anio] || null })],
   ['POST', /^\/api\/ria\/([^/]+)$/, async (b, u, [anio]) => {
     DB.riaAnual = DB.riaAnual || {};
@@ -801,7 +791,6 @@ function calcularMatrizMacro2025(op = {}) {
     await registrarBitacora('MATRIZ_MACRO_2025', `${anio} · ${r.nivelGlobal} (${r.puntajeGlobal}/100) · ${r.totalActos} actos`);
     return r;
   }],
-const R = [
   ['GET', /^\/api\/integral$/, () => ({
     supervisiones: DB.supervisiones || [],
     auditorias: DB.auditorias || [],
@@ -927,7 +916,7 @@ const R = [
   ['PATCH', /^\/api\/config\/matriz$/, async (b) => {
     if (b.umbral != null) DB.config.umbral = Number(b.umbral) || 10000;
     if (b.vigenciaListasDias != null) DB.config.vigenciaListasDias = Number(b.vigenciaListasDias) || 30;
-    if (b.matriz) DB.config.matriz = { ...DB.config.matriz, ...b.matriz, pesos: { ...(DB.config.matriz?.pesos || {}), ...(b.matriz.pesos || {}) }, umbrales: { ...(DB.config.matriz?.umbrales || {}), ...(b.matriz.umbrales || {}) } };
+    if (b.matriz) DB.config.matriz = { ...DB.config.matriz, ...DB.matriz, pesos: { ...(DB.config.matriz?.pesos || {}), ...(b.matriz.pesos || {}) }, umbrales: { ...(DB.config.matriz?.umbrales || {}), ...(b.matriz.umbrales || {}) } };
     await registrarBitacora('MATRIZ_ACTUALIZADA', `Versión ${DB.config.matriz.version}, umbral $${DB.config.umbral}`);
     return { config: DB.config };
   }],
@@ -965,7 +954,7 @@ const R = [
     const p = DB.personas[id]; if (!p) error('Persona no encontrada');
     if (!b.sustento || String(b.sustento).trim().length < 8) error('Ingresa un sustento de descarte (mín. 8 caracteres).');
     p.descartesListas = p.descartesListas || {};
-    p.descartesListas[b.clave] = b.decision; // FALSO_POSITIVO | ALERTA_REAL
+    p.descartesListas[b.clave] = b.decision;
     if (b.decision === 'ALERTA_REAL') crearAlertaSiNoExiste({ tipo: 'LISTAS', severidad: 'ROJO', personaId: p.id, detalle: `Alerta real en lista ${b.clave}: ${b.sustento}` });
     ejecutarDDAmpliada(p.id);
     await registrarBitacora('DESCARTE_LISTA', `${p.nombre} · ${b.clave} -> ${b.decision}`);
@@ -1143,7 +1132,6 @@ const leerB64 = (blob) => new Promise((ok, mal) => { const r = new FileReader();
 const leerDataUrl = (blob) => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.onerror = mal; r.readAsDataURL(blob); });
 function pedirArchivo({ accept = '*/*' } = {}) { return new Promise((ok) => { const inp = $('#fileTmp'); inp.value = ''; inp.accept = accept; inp.onchange = () => ok([...inp.files]); inp.click(); }); }
 
-// Generador PDF real sin dependencias externas (PDF 1.4 válido con texto y resumen por persona/trámite)
 function pdfEscape(s) {
   return String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, ' ').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
 }
@@ -1155,7 +1143,7 @@ function construirPdfBytes(paginasLineas) {
   const fontBId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');
   const pageIds = [];
   const pagesObjId = objs.length + 1;
-  objs.push(''); // placeholder Pages
+  objs.push('');
 
   for (const lines of paginasLineas) {
     let stream = 'BT\n';
@@ -1205,7 +1193,7 @@ function wrapLines(text, max = 88) {
 function lineasPersonaDDA(acto, p, evidencias = {}) {
   const dd = p.dd || {};
   const pep = p.pep || {};
-  const lines = [
+  return [
     '=== REPORTE DEBIDA DILIGENCIA AMPLIADA - NOTARIA 81 ===',
     `Lugar: ${dd.lugar || 'Guayas'} | Fecha: ${dd.fecha || new Date().toLocaleString('es-EC')} | OC: ${dd.operador || 'PAULA MATA CANEPA'}`,
     `Tramite: ${acto.numero} | Libro: ${LIB[acto.libro] || acto.libro} | Periodo: ${acto.mes} ${acto.anio} | Avaluo: ${usd(acto.cuantia)}`,
@@ -1234,7 +1222,6 @@ function lineasPersonaDDA(acto, p, evidencias = {}) {
       `${k}: ${evidencias[k]?.nombre ? `Adjunto (${evidencias[k].nombre})` : 'Pendiente de captura manual en portal oficial'}`
     ))
   ];
-  return lines;
 }
 
 function descargarPdfDDA(acto, p, evidencias = {}) {
@@ -1303,52 +1290,6 @@ async function render() {
   await (vistas[ruta] || vistaIndices)(v);
 }
 window.addEventListener('hashchange', render);
-
-
-async function vistaDashboard(v) {
-  const d = (await api('/api/integral'));
-  const checks = [
-    ['manual_sislaft', 'Manual PLA/FT/FP aprobado con firma electrónica y cargado en SISLAFT (30 días)'],
-    ['datos_15d', 'Actualización de datos básicos/registrales en máximo 15 días'],
-    ['matrices_riesgo', 'Matrices de riesgo (general e individual) y monitoreo continuo'],
-    ['beneficiario_final', 'Identificación de Beneficiario Final y DD Reforzada (4.º consang. / 2.º afinidad)'],
-    ['empleados_13p', 'Conozca a su Empleado (13 puntos, listas y cambios en 15 días)'],
-    ['proveedores_dd', 'Conozca a su Proveedor (expedientes y actualización anual)'],
-    ['custodia_10a', 'Custodia 10 años de RESU, NO RESU, ROS, NO ROS, RIA y expedientes'],
-    ['iaoc_anual', 'Informe Anual del Oficial de Cumplimiento (IAOC) y plan de capacitación']
-  ];
-  const okCount = checks.filter(([k]) => !!d.checklist2026?.[k]).length;
-  const alertasAbiertas = (d.alertas || []).filter(a => a.estado === 'ABIERTA' || a.estado === 'EN_ANALISIS').length;
-  v.innerHTML = `
-    <div class="grid g4">
-      <div class="card cp"><div class="sub">Trámites indexados</div><div class="num" style="font-size:26px;font-weight:800">${d.actosCount}</div><div class="sub">${d.personasCount} intervinientes</div></div>
-      <div class="card cp"><div class="sub">Alertas activas</div><div class="num" style="font-size:26px;font-weight:800;color:${alertasAbiertas?'var(--rojo)':'var(--ver)'}">${alertasAbiertas}</div><div class="sub">${(d.abstencionesRos||[]).length} abstenciones/ROS</div></div>
-      <div class="card cp"><div class="sub">Reportes custodia 10a</div><div class="num" style="font-size:26px;font-weight:800">${(d.reportesUafe||[]).length}</div><div class="sub">RESU/ROS/RIA</div></div>
-      <div class="card cp"><div class="sub">Checklist 2026-0017</div><div class="num" style="font-size:26px;font-weight:800">${okCount}/${checks.length}</div><div class="sub">Controles marcados</div></div>
-    </div>
-    <div class="grid g2">
-      <div class="card cp col">
-        <div class="row" style="justify-content:space-between"><h3 style="margin:0">Checklist Res. UAFE-DG-2026-0017</h3><button class="btn g sm" onclick="window.print()">Imprimir / PDF</button></div>
-        <div class="list">${checks.map(([k, lbl]) => `
-          <label class="it" style="padding:10px 6px"><input type="checkbox" data-chk="${k}" ${d.checklist2026?.[k]?'checked':''} style="width:auto;min-height:auto"><span class="sp">${esc(lbl)}</span></label>`).join('')}</div>
-      </div>
-      <div class="card cp col">
-        <h3 style="margin:0">Plazos críticos de referencia</h3>
-        <table class="tbl"><thead><tr><th>Concepto</th><th>Plazo</th></tr></thead><tbody>
-          <tr><td>Registro inicial / actualización Manual SISLAFT</td><td><b>30 días</b></td></tr>
-          <tr><td>Actualización datos básicos / cambios empleado</td><td><b>15 días</b></td></tr>
-          <tr><td>Extra-situ: entrega certificada (prórroga)</td><td><b>5 días</b> (+3 días)</td></tr>
-          <tr><td>Reemplazo información aprobada</td><td><b>15 días laborables</b></td></tr>
-          <tr><td>Plan de Acción / In-situ financiero</td><td><b>60 días</b> / <b>1–3 días</b></td></tr>
-          <tr><td>Custodia documental obligatoria</td><td><b>10 años</b></td></tr>
-        </tbody></table>
-      </div>
-    </div>`;
-  $$('[data-chk]', v).forEach(cb => cb.addEventListener('change', async () => {
-    await api('/api/checklist-2026', { body: { clave: cb.dataset.chk, valor: cb.checked } });
-    toast('Checklist actualizado.', 'ok');
-  }));
-}
 
 async function vistaIndices(v) {
   const anios = []; for (let y = hoy.getFullYear() + 1; y >= 2020; y--) anios.push(String(y));
@@ -1518,7 +1459,6 @@ function abrirModalSislafPEP(acto, p) {
   });
 }
 
-
 async function abrirModalListas() {
   const res = await api('/api/listas');
   const listas = res.listas || {};
@@ -1615,7 +1555,6 @@ async function exportarMatrizExcel(anio, data) {
   const ws = XLSX.utils.json_to_sheet(filas.length ? filas : [{ Aviso: 'Sin filas alimentadas aún' }]);
   XLSX.utils.book_append_sheet(wb, ws, `MATRIZ_${anio}`);
 
-  // Segunda hoja: resumen de alertas del año
   const resAl = await api('/api/alertas');
   const alertasAnio = (resAl.alertas || []).filter((a) => String(a.fecha || '').startsWith(String(anio)));
   const wsAl = XLSX.utils.json_to_sheet(alertasAnio.length ? alertasAnio.map((a) => ({
@@ -1833,241 +1772,12 @@ async function vistaMatriz(v) {
   });
 }
 
-async function vistaAlertas(v) {
-  const [res, resRep, resIaoc, dIntegral] = await Promise.all([api('/api/alertas'), api('/api/reportes-uafe'), api('/api/iaoc'), api('/api/integral')]);
-  const alertas = res.alertas || [];
-  const reportes = resRep.reportes || [];
-  const expansiones = resIaoc.expansiones || [];
-  v.innerHTML = `
-    <div class="card"><div class="ch"><h3>Bandeja de Alertas (${alertas.length})</h3><button class="btn g sm" id="btnExpAlertas">Exportar resumen JSON</button></div>
-      <div class="list">${alertas.map((a) => `
-        <div class="it" style="flex-wrap:wrap">
-          <div class="sp">
-            <b>[${esc(a.tipo)}] ${esc(a.detalle)}</b>
-            <div class="sub">Estado: <b>${esc(a.estado)}</b> · ${esc(a.fecha.slice(0, 16))} ${a.resolucion ? '· Res: ' + esc(a.resolucion) : ''}</div>
-          </div>
-          <div class="row">
-            <button class="btn g sm" data-al-nota="${esc(a.id)}">Nota OC</button>
-            <button class="btn sm" data-al-cerrar="${esc(a.id)}">Resolver / Escalar</button>
-          </div>
-        </div>`).join('') || '<div class="empty">Sin alertas registradas</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Reportes SISLAFT · RESU / NO RESU / ROS / NO ROS / RIA (Custodia 10 años)</h3><button class="btn sm" id="btnAddRep">+ Registrar reporte</button></div>
-      <div class="list">${reportes.map((r) => `
-        <div class="it" style="flex-wrap:wrap">
-          <div class="sp"><b>${esc(r.tipo)} · ${esc(r.periodo || '')}</b><div class="sub">Envío: ${esc(r.fechaEnvio || '-')} · Acuse: ${esc(r.acuse || 'Pendiente')} · Custodia hasta: <b>${esc(r.custodiaHasta || '-')}</b></div></div>
-          <span class="badge b-ver">10 años</span>
-        </div>`).join('') || '<div class="empty">Sin reportes registrados</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Informes de Expansión Geográfica (Art. 9.1)</h3><button class="btn g sm" id="btnAddGeo">+ Nuevo informe</button></div>
-      <div class="list">${expansiones.map((e) => `
-        <div class="it"><div class="sp"><b>${esc(e.zona)}</b><div class="sub">Riesgo: ${esc(e.nivelRiesgo)} · ${esc(e.sustento || '')}</div></div></div>`).join('') || '<div class="empty">Sin informes de expansión geográfica</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Abstenciones de DD y ROS Inmediato (Arts. 18 / 26)</h3><button class="btn sm" style="background:var(--rojo);border-color:var(--rojo)" id="btnAddRos">+ Registrar abstención/ROS</button></div>
-      <div class="list">${(dIntegral.abstencionesRos || []).map((r) => `
-        <div class="it"><div class="sp"><b>${esc(r.persona || 'Sin nombre')}</b> · Acuse: ${esc(r.acuse || 'PENDIENTE')}<div class="sub">${esc(r.motivo || '')}</div></div><span class="badge b-rojo">ROS</span></div>`).join('') || '<div class="empty">Sin registros de abstención/ROS</div>'}</div>
-    </div>`;
-  $('#btnAddRep', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar reporte UAFE / SISLAFT (Art. 27)',
-      cuerpo: `<div class="fg">
-        <label class="f">Tipo<select id="rpTipo"><option>RESU</option><option>NO RESU</option><option>ROS</option><option>NO ROS</option><option>RIA</option></select></label>
-        <label class="f">Período (ej. 2026-11)<input id="rpPer" placeholder="2026-11"></label>
-        <label class="f">Fecha envío<input id="rpFec" type="date" value="${new Date().toISOString().slice(0,10)}"></label>
-        <label class="f">N° Acuse / Oficio<input id="rpAcu"></label>
-      </div>`,
-      pie: `<button class="btn" id="rpSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#rpSave', ov).addEventListener('click', async () => {
-        await api('/api/reportes-uafe', { body: { tipo: $('#rpTipo', ov).value, periodo: $('#rpPer', ov).value, fechaEnvio: $('#rpFec', ov).value, acuse: $('#rpAcu', ov).value } });
-        toast('Reporte custodiado por 10 años.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $('#btnAddRos', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar Abstención de DD y ROS Inmediato',
-      cuerpo: `<div class="fg"><label class="f">Persona / Interviniente<input id="rsPer"></label><label class="f">N° Acuse / Oficio SISLAFT<input id="rsAcu"></label></div><label class="f">Motivo reservado (no alertar al cliente)<textarea id="rsMot" rows="3"></textarea></label>`,
-      pie: `<button class="btn" id="rsSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#rsSave', ov).addEventListener('click', async () => {
-        await api('/api/abstenciones-ros', { body: { persona: $('#rsPer', ov).value, acuse: $('#rsAcu', ov).value, motivo: $('#rsMot', ov).value } });
-        toast('Abstención/ROS registrada.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $('#btnAddGeo', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Informe de Expansión Geográfica (Art. 9.1)',
-      cuerpo: `<div class="fg"><label class="f">Zona / Cantón / País<input id="gzZona"></label><label class="f">Nivel de riesgo<select id="gzNiv"><option>BAJO</option><option>MEDIO</option><option>ALTO</option></select></label></div><label class="f">Sustento técnico<textarea id="gzSus" rows="3"></textarea></label>`,
-      pie: `<button class="btn" id="gzSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#gzSave', ov).addEventListener('click', async () => {
-        await api('/api/expansion-geo', { body: { zona: $('#gzZona', ov).value, nivelRiesgo: $('#gzNiv', ov).value, sustento: $('#gzSus', ov).value } });
-        toast('Informe guardado.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-
-  $('#btnExpAlertas', v).addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), total: alertas.length, alertas: alertas.map(x => ({ id: x.id, tipo: x.tipo, estado: x.estado, fecha: x.fecha })) }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'RESUMEN_ALERTAS_N81.json'; a.click();
-  });
-  $$('[data-al-nota]', v).forEach((b) => b.addEventListener('click', () => {
-    const nota = prompt('Nota de análisis del Oficial de Cumplimiento:');
-    if (!nota) return;
-    api(`/api/alertas/${encodeURIComponent(b.dataset.alNota)}`, { method: 'PATCH', body: { nota } }).then(() => { toast('Nota guardada.', 'ok'); render(); });
-  }));
-  $$('[data-al-cerrar]', v).forEach((b) => b.addEventListener('click', () => {
-    modal({
-      titulo: 'Resolver o escalar alerta',
-      cuerpo: `<label class="f">Estado final<select id="alEst"><option value="EN_ANALISIS">EN_ANALISIS</option><option value="DESCARTADA">DESCARTADA</option><option value="ESCALADA_ROS">ESCALADA_ROS</option><option value="RES">RES</option></select></label><label class="f">Justificación (mín. 8 caracteres)<textarea id="alRes" rows="3"></textarea></label>`,
-      pie: `<button class="btn" id="alOk">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#alOk', ov).addEventListener('click', async () => {
-        try {
-          await api(`/api/alertas/${encodeURIComponent(b.dataset.alCerrar)}`, { method: 'PATCH', body: { estado: $('#alEst', ov).value, resolucion: $('#alRes', ov).value } });
-          toast('Alerta actualizada.', 'ok'); cerrar(); render();
-        } catch (e) { toast(e.message, 'err'); }
-      })
-    });
-  }));
-}
-
-async function vistaManualCapacitaciones(v) {
-  const [g, iaocRes, empRes, provRes, dIntegral] = await Promise.all([api('/api/gobernanza'), api('/api/iaoc'), api('/api/empleados'), api('/api/proveedores'), api('/api/integral')]);
-  const hoyIso = new Date().toISOString().slice(0, 10);
-  v.innerHTML = `
-    <div class="card"><div class="ch"><h3>Manual de Prevención PLA/FT</h3><button class="btn sm" id="btnNewMan">Nueva versión</button></div>
-      <div class="list">${(g.manuales || []).map((m) => `
-        <div class="it" style="flex-wrap:wrap">
-          <div class="sp"><b>v${esc(m.version)} · ${esc(m.titulo)}</b><div class="sub">Aprobado: ${esc(m.fechaAprobacion)} · Lecturas: ${(m.lecturas||[]).length} · SHA-256: <span class="mono">${esc((m.hashSha256||'').slice(0,16))}</span></div></div>
-          <span class="badge ${m.estado==='Vigente'?'b-ver':''}">${esc(m.estado)}</span>
-          <button class="btn g sm" data-lec="${esc(m.id)}">Registrar lectura</button>
-        </div>`).join('') || '<div class="empty">Sin manuales registrados</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Capacitaciones PLA/FT del personal</h3><button class="btn sm" id="btnNewCap">Registrar capacitación</button></div>
-      <div class="list">${(g.capacitaciones || []).map((c) => {
-        const venc = c.vence && c.vence < hoyIso;
-        return `<div class="it"><div class="sp"><b>${esc(c.colaborador)}</b> · ${esc(c.tema)}<div class="sub">${esc(c.entidad||'')} · ${esc(c.horas||0)}h · Vence: ${esc(c.vence||'-')}</div></div><span class="badge ${venc?'b-rojo':'b-ver'}">${venc?'Vencida':'Vigente'}</span></div>`;
-      }).join('') || '<div class="empty">Sin capacitaciones registradas</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Informe Anual del Oficial de Cumplimiento · IAOC (Art. 31.7.3)</h3><button class="btn sm" id="btnNewIaoc">+ Registrar IAOC</button></div>
-      <div class="list">${(iaocRes.informes || []).map((inf) => `
-        <div class="it"><div class="sp"><b>IAOC ${esc(inf.anio)} · ${esc(inf.estado || 'PRESENTADO')}</b><div class="sub">Declaración/Firma: ${esc(inf.firma || 'Pendiente')} · Resumen: ${esc(inf.resumen || '')}</div></div><button type="button" class="btn g sm" data-iaoc-xls="${esc(inf.id)}">Exportar XLS</button></div>`).join('') || '<div class="empty">Sin informes IAOC registrados</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Conozca a su Empleado (Art. 21–22 · Act. anual / cambios 15 días)</h3><button class="btn sm" id="btnNewEmp">+ Registrar empleado</button></div>
-      <div class="list">${(empRes.empleados || []).map((e) => `
-        <div class="it"><div class="sp"><b>${esc(e.nombres)}</b> · ${esc(e.cargo || '')}<div class="sub">ID: ${esc(e.identificacion || '-')} · Listas: ${esc(e.listas || 'Verificadas')} · PEP fam: ${esc(e.pepFamiliar || 'NO')}</div></div></div>`).join('') || '<div class="empty">Sin empleados registrados</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Conozca a su Proveedor (Art. 23–24 · Act. anual)</h3><button class="btn sm" id="btnNewProv">+ Registrar proveedor</button></div>
-      <div class="list">${(provRes.proveedores || []).map((p) => `
-        <div class="it"><div class="sp"><b>${esc(p.nombre)}</b> · ${esc(p.tipo || 'NATURAL')}<div class="sub">RUC/ID: ${esc(p.ruc || '-')} · Actividad: ${esc(p.actividad || '-')} · Listas: ${esc(p.listas || 'Verificadas')}</div></div></div>`).join('') || '<div class="empty">Sin proveedores registrados</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Supervisión UAFE (Extra-situ / In-situ) y Planes de Acción</h3><button class="btn sm" id="btnNewSup">+ Registrar requerimiento</button></div>
-      <div class="list">${(dIntegral.supervisiones || []).map((s) => `
-        <div class="it"><div class="sp"><b>${esc(s.tipo || 'EXTRA-SITU')} · ${esc(s.estado || 'ABIERTO')}</b><div class="sub">Vence: ${esc(s.vence || '-')} · Plan acción (≤60d): ${esc(s.planAccion || '-')}</div></div><button class="btn g sm" data-del-sup="${esc(s.id)}">Eliminar</button></div>`).join('') || '<div class="empty">Sin requerimientos de supervisión</div>'}</div>
-    </div>
-    <div class="card"><div class="ch"><h3>Auditorías PLA/FT/FP (Internas / Externas)</h3><button class="btn g sm" id="btnNewAud">+ Registrar auditoría</button></div>
-      <div class="list">${(dIntegral.auditorias || []).map((a) => `
-        <div class="it"><div class="sp"><b>${esc(a.tipo || 'INTERNA')} · ${esc(a.anio || '')}</b><div class="sub">Auditor: ${esc(a.auditor || '-')} · Hallazgos: ${esc(a.hallazgos || '-')}</div></div></div>`).join('') || '<div class="empty">Sin auditorías registradas</div>'}</div>
-    </div>`;
-  $('#btnNewMan', v).addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar versión de Manual de Prevención',
-      cuerpo: `<div class="fg"><label class="f">Versión<input id="mV" value="2026.1"></label><label class="f">Título<input id="mT" value="Manual PLA/FT Notaría 81 (Decreto 298)"></label><label class="f">Fecha aprobación<input id="mF" type="date" value="${hoyIso}"></label><label class="f">Estado<select id="mE"><option>Vigente</option><option>Histórico</option></select></label></div>`,
-      pie: `<button class="btn" id="mSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#mSave', ov).addEventListener('click', async () => {
-        await api('/api/manuales', { body: { version: $('#mV', ov).value, titulo: $('#mT', ov).value, fechaAprobacion: $('#mF', ov).value, estado: $('#mE', ov).value } });
-        toast('Manual guardado.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $$('[data-lec]', v).forEach((b) => b.addEventListener('click', () => {
-    const colaborador = prompt('Nombre del funcionario que leyó el manual:');
-    if (!colaborador) return;
-    api(`/api/manuales/${encodeURIComponent(b.dataset.lec)}/lectura`, { body: { colaborador } }).then(() => { toast('Lectura registrada.', 'ok'); render(); });
-  }));
-  $('#btnNewIaoc', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar IAOC (Informe Anual del OC)',
-      cuerpo: `<div class="fg"><label class="f">Año<input id="iAnio" value="${new Date().getFullYear()}"></label><label class="f">Estado<select id="iEst"><option>PRESENTADO</option><option>BORRADOR</option></select></label><label class="f">Declaración / Firma electrónica<input id="iFir" placeholder="Firmado electrónicamente"></label></div><label class="f">Resumen de gestión y hallazgos<textarea id="iRes" rows="3"></textarea></label>`,
-      pie: `<button class="btn" id="iSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#iSave', ov).addEventListener('click', async () => {
-        await api('/api/iaoc', { body: { anio: $('#iAnio', ov).value, estado: $('#iEst', ov).value, firma: $('#iFir', ov).value, resumen: $('#iRes', ov).value } });
-        toast('IAOC guardado.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $$('[data-iaoc-xls]', v).forEach((b) => b.addEventListener('click', () => {
-    const inf = (iaocRes.informes || []).find((x) => x.id === b.dataset.iaocXls);
-    if (!inf || !window.XLSX) return;
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([inf]), `IAOC_${inf.anio}`);
-    XLSX.writeFile(wb, `IAOC_Notaria81_${inf.anio}.xlsx`);
-  }));
-  $('#btnNewEmp', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Conozca a su Empleado (Art. 21–22)',
-      cuerpo: `<div class="fg"><label class="f">Nombres y apellidos<input id="eNom"></label><label class="f">Cédula/ID<input id="eId"></label><label class="f">Cargo<input id="eCar"></label><label class="f">Familiar/Socio PEP<select id="ePep"><option>NO</option><option>SÍ</option></select></label><label class="f">Listas (ONU/OFAC/INTERPOL/Judicatura)<input id="eLis" value="Verificadas"></label></div>`,
-      pie: `<button class="btn" id="eSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#eSave', ov).addEventListener('click', async () => {
-        await api('/api/empleados', { body: { nombres: $('#eNom', ov).value, identificacion: $('#eId', ov).value, cargo: $('#eCar', ov).value, pepFamiliar: $('#ePep', ov).value, listas: $('#eLis', ov).value } });
-        toast('Empleado guardado.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $('#btnNewProv', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Conozca a su Proveedor (Art. 23–24)',
-      cuerpo: `<div class="fg"><label class="f">Nombre / Razón social<input id="pNom"></label><label class="f">Tipo<select id="pTip"><option>NATURAL</option><option>JURIDICA</option></select></label><label class="f">RUC / ID<input id="pRuc"></label><label class="f">Actividad económica<input id="pAct"></label><label class="f">Listas obligatorias<input id="pLis" value="Verificadas"></label></div>`,
-      pie: `<button class="btn" id="pSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#pSave', ov).addEventListener('click', async () => {
-        await api('/api/proveedores', { body: { nombre: $('#pNom', ov).value, tipo: $('#pTip', ov).value, ruc: $('#pRuc', ov).value, actividad: $('#pAct', ov).value, listas: $('#pLis', ov).value } });
-        toast('Proveedor guardado.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-
-  $$('[data-del-sup]', v).forEach(b => b.addEventListener('click', async () => { await api(`/api/supervisiones/${encodeURIComponent(b.dataset.delSup)}`, { method: 'DELETE' }); render(); }));
-  $('#btnNewSup', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Requerimiento de Supervisión UAFE (Arts. 28–30)',
-      cuerpo: `<div class="fg"><label class="f">Tipo<select id="spTip"><option>EXTRA-SITU (5 días)</option><option>IN-SITU (1-3 días)</option><option>PLAN DE ACCIÓN (≤60 días)</option></select></label><label class="f">Estado<select id="spEst"><option>ABIERTO</option><option>EN_REVISION</option><option>CERRADO</option></select></label><label class="f">Fecha límite<input id="spVen" type="date"></label></div><label class="f">Plan de acción / observaciones<textarea id="spPla" rows="2"></textarea></label>`,
-      pie: `<button class="btn" id="spSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#spSave', ov).addEventListener('click', async () => {
-        await api('/api/supervisiones', { body: { tipo: $('#spTip', ov).value, estado: $('#spEst', ov).value, vence: $('#spVen', ov).value, planAccion: $('#spPla', ov).value } });
-        toast('Supervisión registrada.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $('#btnNewAud', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar Auditoría PLA/FT/FP',
-      cuerpo: `<div class="fg"><label class="f">Tipo<select id="auTip"><option>INTERNA</option><option>EXTERNA</option></select></label><label class="f">Año<input id="auAni" value="${new Date().getFullYear()}"></label><label class="f">Auditor / Firma<input id="auAud"></label></div><label class="f">Hallazgos y recomendaciones<textarea id="auHal" rows="2"></textarea></label>`,
-      pie: `<button class="btn" id="auSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#auSave', ov).addEventListener('click', async () => {
-        await api('/api/auditorias', { body: { tipo: $('#auTip', ov).value, anio: $('#auAni', ov).value, auditor: $('#auAud', ov).value, hallazgos: $('#auHal', ov).value } });
-        toast('Auditoría registrada.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-  $('#btnNewCap', v).addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar capacitación PLA/FT',
-      cuerpo: `<div class="fg"><label class="f">Colaborador<input id="cCol"></label><label class="f">Tema<input id="cTem" value="Prevención LA/FT y PEP"></label><label class="f">Entidad<input id="cEnt" value="UAFE / Interna"></label><label class="f">Horas<input id="cHor" type="number" value="4"></label><label class="f">Fecha<input id="cFec" type="date" value="${hoyIso}"></label><label class="f">Vencimiento<input id="cVen" type="date"></label></div>`,
-      pie: `<button class="btn" id="cSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#cSave', ov).addEventListener('click', async () => {
-        await api('/api/capacitaciones', { body: { colaborador: $('#cCol', ov).value, tema: $('#cTem', ov).value, entidad: $('#cEnt', ov).value, horas: Number($('#cHor', ov).value), fecha: $('#cFec', ov).value, vence: $('#cVen', ov).value } });
-        toast('Capacitación registrada.', 'ok'); cerrar(); render();
-      })
-    });
-  });
-}
-
-
 function exportarExcelTramiteCompleto(acto, personas) {
   if (!window.XLSX) return toast('No se cargó la librería XLSX.', 'err');
   const u = Number(S.config?.config?.umbral ?? 10000);
   const resumen = (personas || []).map((p, idx) => {
-    const ev = calcularRiesgoMatriz(acto, p);
-    const nivel = p.riesgo?.nivel || ev.nivel;
+    const ev = LOCAL.manejar ? null : null;
+    const nivel = p.riesgo?.nivel || 'VERDE';
     const ddt = nivel === 'ROJO' ? 'Reforzada' : nivel === 'NARANJA' ? 'Estándar' : 'Simplificada';
     return {
       '#': idx + 1,
@@ -2080,7 +1790,7 @@ function exportarExcelTramiteCompleto(acto, personas) {
       Estado_Civil: p.estadoCivil || 'NO ESPECIFICADO',
       Es_PEP: p.esPep ? 'SI' : 'NO',
       Cargo_PEP: p.esPep ? (p.pep?.cargo || '') : 'N/A',
-      Puntaje_Riesgo: p.riesgo?.puntaje ?? ev.puntaje,
+      Puntaje_Riesgo: p.riesgo?.puntaje ?? 10,
       Nivel_Riesgo: nivel,
       Tipo_DD: ddt,
       Estado_DD: p.dd ? 'COMPLETA' : 'PENDIENTE'
@@ -2089,15 +1799,15 @@ function exportarExcelTramiteCompleto(acto, personas) {
 
   const analisis = [];
   (personas || []).forEach((p) => {
-    const ev = calcularRiesgoMatriz(acto, p);
+    const d = p.riesgo?.desglose || { fCliente: 15, fActo: 20, fCanal: 20, fGeo: 20 };
     const dd = p.dd || {};
     analisis.push(
       { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '1. Condicion PEP', Detalle: p.esPep ? `SI - Cargo: ${p.pep?.cargo || '-'} | Inst: ${p.pep?.institucion || '-'}` : 'NO (Formulario PEP bloqueado)' },
-      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '2. Factor Cliente', Detalle: `Score ${ev.desglose.fCliente}/100 | Listas: ONU=${dd.listas?.ONU||'NO'}, OFAC=${dd.listas?.OFAC||'NO'}, INTERPOL=${dd.listas?.INTERPOL||'NO'}` },
-      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '3. Factor Acto/Cuantia', Detalle: `Score ${ev.desglose.fActo}/100 | Acto: ${acto.tipo} | Cuantia: ${usd(acto.cuantia)} (Umbral ${usd(u)})` },
-      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '4. Factor Canal/Geografia', Detalle: `Canal ${ev.desglose.fCanal}/100 | Geografia ${ev.desglose.fGeo}/100 | Lugar: ${dd.lugar || 'Guayas'}` },
+      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '2. Factor Cliente', Detalle: `Score ${d.fCliente}/100 | Listas: ONU=${dd.listas?.ONU||'NO'}, OFAC=${dd.listas?.OFAC||'NO'}, INTERPOL=${dd.listas?.INTERPOL||'NO'}` },
+      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '3. Factor Acto/Cuantia', Detalle: `Score ${d.fActo}/100 | Acto: ${acto.tipo} | Cuantia: ${usd(acto.cuantia)} (Umbral ${usd(u)})` },
+      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '4. Factor Canal/Geografia', Detalle: `Canal ${d.fCanal}/100 | Geografia ${d.fGeo}/100 | Lugar: ${dd.lugar || 'Guayas'}` },
       { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '5. Verificaciones Oficiales', Detalle: `Fiscalia: ${dd.fiscalia||'Pendiente'} | Judicatura: ${dd.judicatura||'Pendiente'} | SRI: ${dd.sri||'Pendiente'}` },
-      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '6. Conclusion y Firmas', Detalle: `Nivel ${p.riesgo?.nivel || ev.nivel} (${p.riesgo?.puntaje ?? ev.puntaje}/100) | ${dd.justificacion || 'Pendiente'} | OC: ${S.config?.config?.notaria?.oficial || 'PAULA MATA CANEPA'}` }
+      { Tramite: acto.numero, Cliente: p.nombre, Identificacion: p.identificacion || 'S/ID', Seccion: '6. Conclusion y Firmas', Detalle: `Nivel ${p.riesgo?.nivel || 'VERDE'} (${p.riesgo?.puntaje ?? 10}/100) | ${dd.justificacion || 'Pendiente'} | OC: ${S.config?.config?.notaria?.oficial || 'PAULA MATA CANEPA'}` }
     );
   });
 
@@ -2422,21 +2132,21 @@ async function vistaDD(v) {
         </div>`;
       }).join('') || '<div class="empty">Sin trámites en este tramo</div>'}</div></div>`;
     $('#ddBackT', v).addEventListener('click', () => { S.ddPaso = volverA; render(); });
-  $('#ddSearch', v)?.addEventListener('input', (e) => {
-    const q = e.target.value.trim().toLowerCase();
-    $$('[data-tr]', v).forEach(el => { el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-  });
-  $('#btnAddActoManual', v)?.addEventListener('click', () => {
-    modal({
-      titulo: 'Registrar trámite manual',
-      cuerpo: `<div class="fg"><label class="f">N° Trámite<input id="amNum"></label><label class="f">Mes<select id="amMes">${MESES.map(m=>`<option ${m===MESES[hoy.getMonth()]?'selected':''}>${m}</option>`).join('')}</select></label><label class="f">Cuantía ($)<input id="amCua" type="number" value="0"></label><label class="f">Acto<input id="amTip" value="COMPRAVENTA"></label><label class="f">Interviniente (Nombre)<input id="amNom"></label><label class="f">Cédula/RUC<input id="amId"></label></div>`,
-      pie: `<button class="btn" id="amSave">Guardar</button>`,
-      onOpen: (ov, cerrar) => $('#amSave', ov).addEventListener('click', async () => {
-        await api('/api/actos-manual', { body: { libro: S.ddLibro, anio: S.ddAnio, numero: $('#amNum', ov).value, mes: $('#amMes', ov).value, cuantia: Number($('#amCua', ov).value), tipo: $('#amTip', ov).value, intervinientes: [{ nombre: $('#amNom', ov).value, identificacion: $('#amId', ov).value }] } });
-        toast('Trámite registrado.', 'ok'); cerrar(); render();
-      })
+    $('#ddSearch', v)?.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      $$('[data-tr]', v).forEach(el => { el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none'; });
     });
-  });
+    $('#btnAddActoManual', v)?.addEventListener('click', () => {
+      modal({
+        titulo: 'Registrar trámite manual',
+        cuerpo: `<div class="fg"><label class="f">N° Trámite<input id="amNum"></label><label class="f">Mes<select id="amMes">${MESES.map(m=>`<option ${m===MESES[hoy.getMonth()]?'selected':''}>${m}</option>`).join('')}</select></label><label class="f">Cuantía ($)<input id="amCua" type="number" value="0"></label><label class="f">Acto<input id="amTip" value="COMPRAVENTA"></label><label class="f">Interviniente (Nombre)<input id="amNom"></label><label class="f">Cédula/RUC<input id="amId"></label></div>`,
+        pie: `<button class="btn" id="amSave">Guardar</button>`,
+        onOpen: (ov, cerrar) => $('#amSave', ov).addEventListener('click', async () => {
+          await api('/api/actos-manual', { body: { libro: S.ddLibro, anio: S.ddAnio, numero: $('#amNum', ov).value, mes: $('#amMes', ov).value, cuantia: Number($('#amCua', ov).value), tipo: $('#amTip', ov).value, intervinientes: [{ nombre: $('#amNom', ov).value, identificacion: $('#amId', ov).value }] } });
+          toast('Trámite registrado.', 'ok'); cerrar(); render();
+        })
+      });
+    });
     $$('[data-unif]', v).forEach((b) => b.addEventListener('click', async (e) => {
       e.stopPropagation();
       const det = await api(`/api/actos/${encodeURIComponent(b.dataset.unif)}`);
@@ -2461,12 +2171,12 @@ async function vistaDD(v) {
       <div style="height:8px;background:var(--line);border-radius:999px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${todoListo?'var(--ver)':'var(--pri)'};transition:width .25s"></div></div>
     </div>
     <div class="card"><div class="ch"><h3>Intervinientes · Asistente de Debida Diligencia</h3></div><div class="list">${personas.map((p) => {
-      const ev = calcularRiesgoMatriz(acto, p);
+      const d = p.riesgo?.desglose || { fCliente: 15, fActo: 20, fCanal: 20, fGeo: 20 };
       return `
       <div class="it" style="flex-wrap:wrap;${p.dd?'background:var(--verS)':''}">
         <div class="sp">
           <div class="row"><b>${esc(p.nombre)}</b><span class="badge ${p.esPep?'b-rojo':'b-ver'}">${p.esPep?'PEP ACTIVO':'NO PEP'}</span>${p.dd?'<span class="badge b-ver">DD OK</span>':'<span class="badge">Pendiente</span>'}</div>
-          <div class="sub">ID: ${esc(p.identificacion || 'S/ID')} · ${esc(p.estadoCivil || 'Sin estado civil')} · Factores: Cli ${ev.desglose.fCliente} / Acto ${ev.desglose.fActo} / Can ${ev.desglose.fCanal} / Geo ${ev.desglose.fGeo}</div>
+          <div class="sub">ID: ${esc(p.identificacion || 'S/ID')} · ${esc(p.estadoCivil || 'Sin estado civil')} · Factores: Cli ${d.fCliente} / Acto ${d.fActo} / Can ${d.fCanal} / Geo ${d.fGeo}</div>
         </div>
         ${semHtml(p.riesgo?.nivel, p.riesgo?.puntaje)}
         <div class="row">
@@ -2510,7 +2220,6 @@ async function vistaDD(v) {
     render();
   }));
   $$('[data-cap]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.cap); if (p) abrirModalCapturas(p); }));
-  $$('[data-pep]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.pep); if (p) abrirModalSislafPEP(acto, p); }));
   $$('[data-bf]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.bf); if (p) abrirModalBeneficiarioFinal(acto, p); }));
   $$('[data-hom]', v).forEach((b) => b.addEventListener('click', () => { const p = personas.find((x) => x.id === b.dataset.hom); if (p) abrirModalHomónimos(p, acto); }));
 }
