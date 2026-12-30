@@ -8,12 +8,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Notaría 81">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230F4C81%27/%3E%3Cpath d=%27M24 32l6 6 11-12%27 fill=%27none%27 stroke=%27%237DD3FC%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
-<title>Notaría 81 · Prevención PLA/FT (Matriz Automática)</title>
+<title>Notaría 81 · Prevención PLA/FT (Matriz UAFE 2025/2026)</title>
 <style>
 :root{
   --bg:#F4F6F9;--sf:#FFFFFF;--sf2:#F8FAFC;--ink:#0F172A;--ink2:#334155;--mut:#64748B;--line:#E2E8F0;--line2:#CBD5E1;
   --pri:#0F4C81;--pri2:#0B3A63;--priS:#EAF2FB;
-  --rojo:#DC2626;--rojoS:#FEF2F2;--rojoT:#B91C1C;--nar:#EA580C;--narS:#FFF7ED;--narT:#C2410C;--ver:#16A34A;--verS:#F0FDF4;--verT:#15803D;
+  --crit:#991B1B;--critS:#FEE2E2;--critT:#7F1D1D;
+  --rojo:#DC2626;--rojoS:#FEF2F2;--rojoT:#B91C1C;
+  --nar:#EA580C;--narS:#FFF7ED;--narT:#C2410C;
+  --ama:#CA8A04;--amaS:#FEFCE8;--amaT:#854D0E;
+  --ver:#16A34A;--verS:#F0FDF4;--verT:#15803D;
   --gris:#94A3B8;--grisS:#F1F5F9;
   --r:12px;--sh:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);--sh2:0 10px 30px rgba(15,23,42,.12);
   --f:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fm:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -38,27 +42,28 @@ button,input,select,textarea{font:inherit;color:inherit}
 .top h2{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12.5px;white-space:nowrap;margin-left:auto}
 .av{width:32px;height:32px;border-radius:50%;background:var(--priS);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:12px}
-#vista{padding:22px 24px 60px;max-width:1320px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+#vista{padding:22px 24px 60px;max-width:1440px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .bnav{display:none}
 .card{background:var(--sf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
 .card.ok-full{border-color:#86EFAC;background:var(--verS)}
 .cp{padding:18px}.ch{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .ch h3{margin:0;font-size:15px}.sub{color:var(--mut);font-size:12.5px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:10px}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--pri);background:var(--pri);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
 .btn:hover{background:var(--pri2)}
 .btn.g{background:var(--sf);color:var(--ink2);border-color:var(--line2)}.btn.g:hover{background:var(--sf2)}
 .btn.t{background:transparent;border-color:transparent;color:var(--pri);padding:6px 8px}
 .btn.sm{padding:5px 10px;font-size:12.5px;min-height:30px}.btn.lg{padding:11px 18px;font-size:14.5px;min-height:44px}.btn.w{width:100%}
-input,select{border:1px solid var(--line2);background:var(--sf);border-radius:9px;padding:8px 11px;min-height:38px;width:100%}
+input,select,textarea{border:1px solid var(--line2);background:var(--sf);border-radius:9px;padding:8px 11px;min-height:38px;width:100%}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--ink2)}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;background:var(--grisS);color:var(--ink2)}
+.badge.warn{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;background:var(--gris)}
-.d-ROJO{background:var(--rojo)}.d-NARANJA{background:var(--nar)}.d-VERDE{background:var(--ver)}
+.d-CRITICO{background:var(--crit)}.d-ALTO{background:var(--nar)}.d-MEDIO{background:var(--ama)}.d-BAJO{background:var(--ver)}
 .sem{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;padding:3px 10px 3px 7px;border-radius:999px;white-space:nowrap}
-.s-ROJO{background:var(--rojoS);color:var(--rojoT)}.s-NARANJA{background:var(--narS);color:var(--narT)}.s-VERDE{background:var(--verS);color:var(--verT)}
+.s-CRITICO{background:var(--critS);color:var(--critT)}.s-ALTO{background:var(--narS);color:var(--narT)}.s-MEDIO{background:var(--amaS);color:var(--amaT)}.s-BAJO{background:var(--verS);color:var(--verT)}
 .list{display:flex;flex-direction:column}
 .it{display:flex;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);cursor:pointer}
 .it:last-child{border-bottom:0}.it:hover{background:var(--sf2)}
@@ -67,6 +72,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 .bkc:hover{border-color:var(--pri)}.bkc.ok-full{border-color:#22C55E;background:var(--verS)}.bkc.falta{border-style:dashed}
 .alerta{display:flex;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid;font-size:13px}
 .al-r{background:var(--rojoS);border-color:#FECACA;color:#7F1D1D}
+.al-a{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:100;display:grid;place-items:center;padding:16px}
 .mo{background:var(--sf);border-radius:16px;width:min(820px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:var(--sh2)}
 .mo header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}.mo header h3{margin:0;font-size:16px;flex:1}
@@ -75,17 +81,21 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
 .toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;box-shadow:var(--sh2);font-size:13px}
 .toast.err{background:#7F1D1D}.toast.ok{background:#14532D}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;border:0;background:none;padding:0}
-.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left}
-.tbl th{background:var(--sf2);font-weight:700}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
+.tbl th{background:var(--pri);color:#fff;font-weight:700;white-space:nowrap}
+.tbl tr.subth th{background:#1E5FA0;font-size:11px}
+.tbl tr:nth-child(even) td{background:#F8FAFC}
 .kpi{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--sf2)}
 .kpi b{display:block;font-size:20px;font-family:var(--fm)}
+.hm td{text-align:center;font-weight:700;min-width:68px;padding:10px 6px}
 @media (max-width:900px){
   #app{grid-template-columns:1fr}.side{display:none}
   .top{padding:10px 14px}.user span{display:none}
-  #vista{padding:14px 12px 84px}.g4,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
-  .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0}
+  #vista{padding:14px 12px 84px}.g4,.g3,.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:40;background:var(--sf);border-top:1px solid var(--line);padding:6px 4px}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:600;color:var(--mut);text-decoration:none;padding:4px 0}
   .bnav a.on{color:var(--pri)}
 }
 </style>
@@ -106,8 +116,8 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:60
   </aside>
   <div class="main">
     <header class="top">
-      <h2 id="titulo">Matriz de riesgo</h2>
-      <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn g sm" data-a="respaldo">Respaldo</button><button class="btn g sm" data-a="restaurar">Restaurar</button><button class="btn g sm" data-a="bitacora">Bitácora</button><button class="btn t sm" data-a="salir">Salir</button></div>
+      <h2 id="titulo">Matriz de riesgo UAFE</h2>
+      <div class="user"><span id="uname"></span><div class="av" id="uav">N8</div><button class="btn g sm" data-a="respaldo">Respaldo</button><button class="btn g sm" data-a="restaurar">Restaurar</button><button class="btn t sm" data-a="salir">Salir</button></div>
     </header>
     <main id="vista"></main>
   </div>
@@ -128,7 +138,7 @@ if (!window.XLSX) {
 const IDB = (() => {
   let p;
   const abrir = () => p || (p = new Promise((ok, mal) => {
-    const r = indexedDB.open('notaria81_pla', 1);
+    const r = indexedDB.open('notaria81_pla_uafe', 2);
     r.onupgradeneeded = () => { ['kv', 'archivos', 'listas'].forEach((s) => { if (!r.result.objectStoreNames.contains(s)) r.result.createObjectStore(s); }); };
     r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error);
   }));
@@ -148,6 +158,7 @@ const CR = (() => {
   const descifrar = async (rec, clave = k) => { if (!clave) throw new Error('Datos bloqueados'); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: deb64(rec.iv) }, clave, typeof rec.ct === 'string' ? deb64(rec.ct) : rec.ct); };
   return { b64, deb64, derivar, cifrar, descifrar, poner: (x) => { k = x; }, actual: () => k };
 })();
+
 const LIBROS = { PRO: { nombre: 'Protocolos' }, DIL: { nombre: 'Diligencias' }, ARR: { nombre: 'Arrendamientos' }, CER: { nombre: 'Certificaciones' }, OTR: { nombre: 'Otros' } };
 const MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
 const ahora = () => new Date().toISOString();
@@ -156,6 +167,22 @@ const hcorto = (s) => { let h = 2166136261; s = String(s); for (let i = 0; i < s
 const nuevoId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const error = (msg) => { throw new Error(msg); };
 const mesT = (m) => m ? m[0] + m.slice(1).toLowerCase() : '';
+
+function nivelPorPuntaje(pts) {
+  if (pts >= 15) return 'CRITICO';
+  if (pts >= 8) return 'ALTO';
+  if (pts >= 4) return 'MEDIO';
+  return 'BAJO';
+}
+function etiquetaNivel(n) {
+  return { CRITICO: 'Riesgo crítico', ALTO: 'Riesgo alto', MEDIO: 'Riesgo medio', BAJO: 'Riesgo bajo' }[n] || n;
+}
+function etiquetaProb(p) {
+  return ['', 'Rara vez', 'Baja', 'Moderada', 'Alta', 'Muy elevada'][p] || '';
+}
+function etiquetaImp(i) {
+  return ['', 'Insignificante', 'Bajo', 'Moderado', 'Alto', 'Catastrófico'][i] || '';
+}
 function parseDinero(v) {
   if (typeof v === 'number') return isFinite(v) ? v : null;
   if (v == null || v instanceof Date) return null;
@@ -200,6 +227,7 @@ function detectarPeriodo(nombre, filas, colFecha) {
   }
   return { anio, mes };
 }
+
 function analizarIndice(b64, nombreArchivo, op = {}) {
   const m = leerMatriz(b64, nombreArchivo); if (!m.length) error('El archivo no contiene filas');
   const enc = (m[0] || []).map((c) => norm(c)), filas = m.slice(1);
@@ -209,6 +237,11 @@ function analizarIndice(b64, nombreArchivo, op = {}) {
   const colTipo = enc.findIndex((x) => /(ACTO|CONTRATO|OBJETO|TIPO|DESCRIPCION)/.test(x));
   const colNom = enc.findIndex((x) => /(NOMBRE|INTERVINIENTE|OTORGANTE|COMPARECIENTE)/.test(x));
   const colId = enc.findIndex((x) => /(CEDULA|RUC|IDENTIFICACION|DOCUMENTO)/.test(x));
+  const colPago = enc.findIndex((x) => /(PAGO|FORMA DE PAGO|MEDIO DE PAGO|EFECTIVO)/.test(x));
+  const colNac = enc.findIndex((x) => /(NACIONALIDAD|PAIS)/.test(x));
+  const colProv = enc.findIndex((x) => /(PROVINCIA|CANTON|CIUDAD|UBICACION)/.test(x));
+  const colPep = enc.findIndex((x) => /\bPEP\b/.test(x));
+
   const per = detectarPeriodo(nombreArchivo, filas, colFecha);
   const anio = String(op.anio || per.anio || new Date().getFullYear());
   const mes = String(op.mes || per.mes || MESES[new Date().getMonth()]).toUpperCase();
@@ -224,48 +257,63 @@ function analizarIndice(b64, nombreArchivo, op = {}) {
   });
   const registros = [];
   for (const [numero, rs] of grupos) {
-    let fecha = '', tipo = '', cuantia = 0; const ivs = [];
+    let fecha = '', tipo = '', cuantia = 0, medioPago = '', provincia = ''; const ivs = [];
     rs.forEach((r) => {
       if (!fecha && colFecha >= 0) fecha = normFecha(r[colFecha]);
       if (!tipo && colTipo >= 0) tipo = String(r[colTipo] ?? '').trim() || 'ACTO NOTARIAL';
       if (colCuantia >= 0) { const c = parseDinero(r[colCuantia]); if (c != null && c > cuantia) cuantia = c; }
+      if (!medioPago && colPago >= 0) medioPago = String(r[colPago] ?? '').trim().toUpperCase();
+      if (!provincia && colProv >= 0) provincia = String(r[colProv] ?? '').trim().toUpperCase();
       const nom = colNom >= 0 ? String(r[colNom] ?? '').trim().toUpperCase() : '';
       const id = colId >= 0 ? limpiarId(r[colId]) : '';
-      if (nom || id) ivs.push({ nombre: nom || '(sin nombre)', identificacion: id });
+      const nac = colNac >= 0 ? String(r[colNac] ?? '').trim().toUpperCase() : '';
+      const pep = colPep >= 0 ? /^(SI|SÍ|1|TRUE|X)$/i.test(String(r[colPep] ?? '').trim()) : false;
+      if (nom || id) ivs.push({ nombre: nom || '(sin nombre)', identificacion: id, nacionalidad: nac, esPep: pep });
     });
-    registros.push({ numero, fecha, tipo: tipo || 'ACTO NOTARIAL', cuantia, intervinientes: ivs });
+    registros.push({ numero, fecha, tipo: tipo || 'ACTO NOTARIAL', cuantia, medioPago, provincia, intervinientes: ivs });
   }
   return { archivo: nombreArchivo, libro: op.libro, anio, mes, registros };
 }
 
+function analizarLista(b64, nombreArchivo, tipoLista) {
+  const m = leerMatriz(b64, nombreArchivo); if (!m.length) error('El archivo de lista no contiene filas');
+  const enc = (m[0] || []).map((c) => norm(c)), filas = m.slice(1);
+  const colId = enc.findIndex((x) => /(CEDULA|RUC|IDENTIFICACION|DOCUMENTO|ID)/.test(x));
+  const colNom = enc.findIndex((x) => /(NOMBRE|APELLIDO|RAZON|INTERVINIENTE|SUJETO)/.test(x));
+  const registros = [];
+  filas.forEach((r) => {
+    const id = colId >= 0 ? limpiarId(r[colId]) : '';
+    const nombre = colNom >= 0 ? String(r[colNom] ?? '').trim().toUpperCase() : '';
+    if (id || nombre) registros.push({ id, nombre });
+  });
+  return { tipo: tipoLista, archivo: nombreArchivo, total: registros.length, actualizado: ahora(), registros };
+}
+
+const RIESGOS_BASE = [
+  { num: 1, factor: 'Cliente', origen: 'Interno', desc: 'Establecer relaciones comerciales con clientes o terceros involucrados en actividades ilícitas (FT, comportamientos y patrones de transacción inusuales).', prob: 4, rep: 3, leg: 5, ope: 3, con: 3, efecProm: 98, redProb: 0, redImp: 2, nota: 'Requiere listas CJ / FGE / Banco Central' },
+  { num: 2, factor: 'Zona geográfica', origen: 'Interno', desc: 'Actos notariales para clientes de países de alto riesgo según lista GAFI.', prob: 1, rep: 3, leg: 5, ope: 3, con: 3, efecProm: 99, redProb: 0, redImp: 2, nota: 'Requiere cruce actualizado GAFI / Nacionalidad' },
+  { num: 3, factor: 'Cliente', origen: 'Externo', desc: 'Usuarios o terceros PEP o vínculos cercanos en actos notariales de PROTOCOLO.', prob: 1, rep: 3, leg: 5, ope: 3, con: 3, efecProm: 93, redProb: 0, redImp: 2, nota: 'Requiere lista oficial de PEPs' },
+  { num: 4, factor: 'Canal de distribución', origen: 'Externo', desc: 'Transacciones de alto valor en efectivo, empresas fantasma y falta de transparencia en beneficiario final.', prob: 2, rep: 3, leg: 5, ope: 3, con: 5, efecProm: 97, redProb: 1, redImp: 2, nota: 'Requiere columna Medio de Pago y Beneficiario Final' },
+  { num: 5, factor: 'Canal de distribución', origen: 'Externo', desc: 'Actos notariales con pagos realizados por terceros no identificados o no transparentes.', prob: 3, rep: 3, leg: 5, ope: 3, con: 5, efecProm: 100, redProb: 2, redImp: 2, nota: 'Verificado con DDR e identidad de terceros' },
+  { num: 6, factor: 'Producto o servicio', origen: 'Externo', desc: 'Compra de propiedades seguida de devolución de dinero por resciliación o cancelación.', prob: 4, rep: 3, leg: 5, ope: 3, con: 5, efecProm: 90, redProb: 1, redImp: 1, nota: 'Detecta automáticamente RESCILIACIÓN en índices' },
+  { num: 7, factor: 'Zona geográfica', origen: 'Externo', desc: 'Actos notariales de protocolo en zonas geográficas de alto riesgo (corrupción/violencia).', prob: 5, rep: 3, leg: 5, ope: 3, con: 3, efecProm: 78, redProb: 1, redImp: 2, nota: 'Requiere columna Provincia y Avalúo' },
+  { num: 8, factor: 'Empleado', origen: 'Externo', desc: 'Incorporar empleados vinculados o bajo sospecha de participar en actividades ilícitas.', prob: 1, rep: 3, leg: 5, ope: 3, con: 3, efecProm: 100, redProb: 0, redImp: 2, nota: 'Requiere módulo DDA de Empleados' }
+];
+
 let DB = null, tGuardar = null;
 const bdVacia = () => ({
-  config: {
-    notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', oficial: 'PAULA MATA CANEPA' },
-    umbral: 10000,
-    matriz: { version: '2026.1', pesos: { cliente: 35, acto: 30, canal: 15, geografia: 20 }, umbrales: { verdeMax: 34, naranjaMax: 64 }, overrideListaRealRojo: true }
-  },
-  actos: {}, personas: {}, cargas: [], listas: {}, alertas: [], bitacora: [], matricesAnuales: {}
+  config: { notaria: { nombre: 'Notaría Octogésima Primera del Cantón Guayaquil', oficial: 'PAULA MATA CANEPA' }, umbral: 10000 },
+  actos: {}, personas: {}, empleados: {}, cargas: [], listas: {}, alertas: [], bitacora: [], matricesAnuales: {}
 });
 function normalizarDB(raw) {
   const base = bdVacia();
   const d = (raw && typeof raw === 'object') ? raw : {};
   return {
-    ...base,
-    ...d,
-    config: {
-      ...base.config,
-      ...(d.config || {}),
-      notaria: { ...base.config.notaria, ...(d.config?.notaria || {}) },
-      matriz: {
-        ...base.config.matriz,
-        ...(d.config?.matriz || {}),
-        pesos: { ...base.config.matriz.pesos, ...(d.config?.matriz?.pesos || {}) },
-        umbrales: { ...base.config.matriz.umbrales, ...(d.config?.matriz?.umbrales || {}) }
-      }
-    },
+    ...base, ...d,
+    config: { ...base.config, ...(d.config || {}), notaria: { ...base.config.notaria, ...(d.config?.notaria || {}) } },
     actos: d.actos && typeof d.actos === 'object' ? d.actos : {},
     personas: d.personas && typeof d.personas === 'object' ? d.personas : {},
+    empleados: d.empleados && typeof d.empleados === 'object' ? d.empleados : {},
     cargas: Array.isArray(d.cargas) ? d.cargas : [],
     listas: d.listas && typeof d.listas === 'object' ? d.listas : {},
     alertas: Array.isArray(d.alertas) ? d.alertas : [],
@@ -304,12 +352,16 @@ async function bloquear() { if (DB) await guardar(); CR.poner(null); DB = null; 
 function upsertPersona(iv, actoId) {
   const id = iv.identificacion && iv.identificacion.length >= 5 ? iv.identificacion : 'N-' + hcorto(norm(iv.nombre));
   let p = DB.personas[id];
-  if (!p) p = DB.personas[id] = { id, identificacion: iv.identificacion || '', nombre: iv.nombre || '(sin nombre)', esPep: false, actos: [], dd: null, riesgo: null };
+  if (!p) p = DB.personas[id] = { id, identificacion: iv.identificacion || '', nombre: iv.nombre || '(sin nombre)', nacionalidad: iv.nacionalidad || '', esPep: !!iv.esPep, beneficiarioFinal: '', actos: [], dd: null, riesgo: null };
+  else {
+    if (iv.nacionalidad && !p.nacionalidad) p.nacionalidad = iv.nacionalidad;
+    if (iv.esPep) p.esPep = true;
+  }
   if (!Array.isArray(p.actos)) p.actos = [];
   if (actoId && !p.actos.includes(actoId)) p.actos.push(actoId);
   return p;
 }
-function crearAlertaSiNoExiste({ tipo, severidad = 'NARANJA', actoId = '', personaId = '', detalle = '' }) {
+function crearAlertaSiNoExiste({ tipo, severidad = 'MEDIO', actoId = '', personaId = '', detalle = '' }) {
   if (DB.alertas.some((a) => a.tipo === tipo && a.actoId === actoId && a.personaId === personaId)) return null;
   DB.alertas.unshift({ id: nuevoId('AL'), fecha: ahora(), tipo, severidad, actoId, personaId, detalle });
 }
@@ -326,109 +378,103 @@ function evaluarListasPersona(p) {
   return matches;
 }
 
-function calcularMatrizAutomaticaPorAnio(anio) {
+function calcularMatrizUAFE(anio) {
   const y = String(anio || '2025');
   const umbral = Number(DB.config?.umbral ?? 10000);
-  const pesos = DB.config?.matriz?.pesos || { cliente: 35, acto: 30, canal: 15, geografia: 20 };
-  const umbrales = DB.config?.matriz?.umbrales || { verdeMax: 34, naranjaMax: 64 };
-
   const actos = Object.values(DB.actos || {}).filter((a) => a && String(a.anio) === y);
   const personaIds = new Set();
-  let sumaCuantia = 0, actosUmbral = 0, actosSensibles = 0, canalSensibles = 0, geoSensibles = 0;
+  let sumaCuantia = 0, actosUmbral = 0, resciliaciones = 0, compraventas = 0, efectivo = 0, conProvincia = 0;
 
   for (const a of actos) {
-    const tipo = String(a.tipo || '');
+    const tipo = norm(a.tipo || '');
     const c = Number(a.cuantia || 0);
     sumaCuantia += c;
     if (c >= umbral) actosUmbral++;
-    if (/COMPRAVENTA|DONACION|HIPOTECA|CESION|FIDEICOMISO|CONSTITUCION|LIQUIDACION/i.test(tipo)) actosSensibles++;
-    if (/PODER|MANDATO|REVOCATORIA|RATIFICACION/i.test(tipo)) canalSensibles++;
-    if (/EXTRANJER|APOSTILL|CONSULAR|INTERNACIONAL|OFFSHORE/i.test(tipo + ' ' + (a.origen || ''))) geoSensibles++;
+    if (/RESCILIACION|CANCELACION/.test(tipo)) resciliaciones++;
+    if (/COMPRAVENTA/.test(tipo)) compraventas++;
+    if (/EFECTIVO/.test(norm(a.medioPago || ''))) efectivo++;
+    if (a.provincia) conProvincia++;
     for (const iv of (a.intervinientes || [])) if (iv?.personaId) personaIds.add(iv.personaId);
   }
-
   const personas = [...personaIds].map((id) => DB.personas?.[id]).filter(Boolean);
-  let pepCount = 0, juridicasCount = 0, bfPendiente = 0, matchesCount = 0, alertasReales = 0;
-  for (const p of personas) {
-    if (p.esPep) pepCount++;
-    const esJur = p.tipoPersona === 'JURIDICA' || /\b(S\.?A\.?|CIA\.?\s*LTDA\.?|S\.?A\.?S\.?|EP|CORPORACION|FUNDACION)\b/i.test(String(p.nombre || ''));
-    if (esJur) {
-      juridicasCount++;
-      if (!(p.beneficiarioFinal?.controlante || p.beneficiarioFinal?.identificacion)) bfPendiente++;
-    }
-    const ms = evaluarListasPersona(p);
-    if (ms.length) matchesCount++;
-    if (ms.some((m) => m.tipo === 'EXACTA_ID' || p.descartesListas?.[m.fuente + ':' + m.nombreLista] === 'ALERTA_REAL')) alertasReales++;
-  }
+  const pepCount = personas.filter((p) => p.esPep).length;
+  const conNac = personas.filter((p) => p.nacionalidad).length;
+  const empleadosCount = Object.keys(DB.empleados || {}).length;
+  const listasCargadas = Object.keys(DB.listas || {}).filter((k) => (DB.listas[k]?.registros || []).length > 0);
+  const tieneListas = listasCargadas.length > 0;
 
-  const totalActos = actos.length, totalPersonas = personas.length;
-  const ratio = (n, d) => (d > 0 ? n / d : 0);
+  const filas = RIESGOS_BASE.map((b) => {
+    const imp = Math.round((b.rep + b.leg + b.ope + b.con) / 4);
+    const inherente = b.prob * imp;
+    const nivelInh = nivelPorPuntaje(inherente);
+    const califCtrl = b.efecProm >= 91 ? 'Fuerte' : (b.efecProm >= 70 ? 'Moderado' : 'Débil');
+    const probRes = Math.max(1, b.prob - b.redProb);
+    const impRes = Math.max(1, imp - b.redImp);
+    const residual = probRes * impRes;
+    const nivelRes = nivelPorPuntaje(residual);
 
-  const scoreCliente = totalActos ? Math.min(100, Math.round(18 + ratio(pepCount, totalPersonas || 1) * 180 + ratio(bfPendiente, juridicasCount || 1) * 45 + ratio(matchesCount, totalPersonas || 1) * 220 + alertasReales * 35)) : 10;
-  const scoreProducto = totalActos ? Math.min(100, Math.round(18 + ratio(actosUmbral, totalActos) * 170 + ratio(actosSensibles, totalActos) * 90)) : 10;
-  const scoreCanal = totalActos ? Math.min(100, Math.round(15 + ratio(canalSensibles, totalActos) * 140)) : 10;
-  const scoreGeo = totalActos ? Math.min(100, Math.round(15 + ratio(geoSensibles, totalActos) * 180 + (juridicasCount > 0 ? 6 : 0))) : 10;
+    let estadoDatos = 'OK';
+    if (b.num === 1 && !tieneListas) estadoDatos = 'FALTA INFORMACIÓN (Listas CJ/FGE/BC)';
+    if (b.num === 2 && !conNac) estadoDatos = 'FALTA INFORMACIÓN (Nacionalidad/GAFI)';
+    if (b.num === 3 && !listasCargadas.includes('PEP') && !pepCount) estadoDatos = 'FALTA INFORMACIÓN (Lista PEPs)';
+    if (b.num === 4 && !efectivo) estadoDatos = 'FALTA INFORMACIÓN (Medio de pago / BF)';
+    if (b.num === 7 && !conProvincia) estadoDatos = 'FALTA INFORMACIÓN (Provincia / Avalúo)';
+    if (b.num === 8 && !empleadosCount) estadoDatos = 'FALTA INFORMACIÓN (DDA Empleados)';
 
-  const efectCliente = totalPersonas ? Math.min(95, Math.max(55, Math.round(88 - ratio(matchesCount, totalPersonas) * 25))) : 80;
-  const armarFila = (factor, score, efect, desc, ctrl) => {
-    const prob = Math.max(1, Math.min(5, Math.round(score / 20) || 1));
-    const imp = factor === 'Cliente' && alertasReales > 0 ? 5 : (score >= 65 ? 4 : score >= 35 ? 3 : 2);
-    const inherente = prob * imp;
-    return { factor, riesgo: desc, control: ctrl, probabilidad: prob, impacto: imp, inherente, efectividad: efect, residual: Number((inherente * (1 - efect / 100)).toFixed(2)), score };
+    return { ...b, imp, inherente, nivelInh, califCtrl, probRes, impRes, residual, nivelRes, estadoDatos };
+  });
+
+  const pendientes = filas.filter((f) => f.estadoDatos !== 'OK').length;
+  const res = {
+    anio: y, totalActos: actos.length, totalPersonas: personas.length, sumaCuantia: Number(sumaCuantia.toFixed(2)),
+    actosUmbral, compraventas, resciliaciones, efectivo, pepCount, empleadosCount, listasCargadas, pendientes, filas, calculadoEn: ahora()
   };
-
-  const filas = [
-    armarFila('Cliente', scoreCliente, efectCliente, `${totalPersonas} intervinientes · ${pepCount} PEP · ${bfPendiente} BF pend. · ${matchesCount} listas`, 'Cruce automático de listas + DD'),
-    armarFila('Producto o servicio', scoreProducto, 82, `${totalActos} trámites · ${actosUmbral} ≥ umbral · ${actosSensibles} sensibles`, 'Control de umbral y actos sensibles'),
-    armarFila('Canal de distribución', scoreCanal, 84, `${canalSensibles} poderes/mandatos estimados desde índices`, 'Validación de comparecencia y facultades'),
-    armarFila('Zona geográfica', scoreGeo, 80, `${geoSensibles} referencias internacionales/apostilla en índices`, 'Revisión de jurisdicción y sustento')
-  ];
-
-  const puntajeGlobal = Math.round((scoreCliente * (pesos.cliente ?? 35) + scoreProducto * (pesos.acto ?? 30) + scoreCanal * (pesos.canal ?? 15) + scoreGeo * (pesos.geografia ?? 20)) / 100);
-  let nivelGlobal = puntajeGlobal <= umbrales.verdeMax ? 'VERDE' : puntajeGlobal <= umbrales.naranjaMax ? 'NARANJA' : 'ROJO';
-  if (DB.config?.matriz?.overrideListaRealRojo && alertasReales > 0) nivelGlobal = 'ROJO';
-
-  const resultado = { anio: y, totalActos, totalPersonas, sumaCuantia: Number(sumaCuantia.toFixed(2)), actosUmbral, pepCount, bfPendiente, matchesCount, alertasReales, puntajeGlobal, nivelGlobal, filas, calculadoEn: ahora() };
-  DB.matricesAnuales[y] = resultado;
+  DB.matricesAnuales[y] = res;
   marcarCambio();
-  return resultado;
+  return res;
 }
 
 function confirmarImportacion(an) {
   an.registros.forEach((r) => {
     const id = `${an.libro}-${norm(r.numero).replace(/\s+/g,'')}`;
     const ivs = (r.intervinientes || []).map((iv) => { const p = upsertPersona(iv, id); return { personaId: p.id, nombre: p.nombre, identificacion: p.identificacion }; });
-    DB.actos[id] = { id, libro: an.libro, numero: String(r.numero), anio: String(an.anio), mes: an.mes, fecha: r.fecha || '', tipo: r.tipo, cuantia: Number(r.cuantia) || 0, intervinientes: ivs, origen: an.archivo };
+    DB.actos[id] = { id, libro: an.libro, numero: String(r.numero), anio: String(an.anio), mes: an.mes, fecha: r.fecha || '', tipo: r.tipo, cuantia: Number(r.cuantia) || 0, medioPago: r.medioPago || '', provincia: r.provincia || '', intervinientes: ivs, origen: an.archivo };
   });
   const carga = { id: nuevoId('C'), fecha: ahora(), archivo: an.archivo, libro: an.libro, anio: String(an.anio), mes: an.mes, tramites: an.registros.length };
   DB.cargas.unshift(carga);
   const umbral = Number(DB.config?.umbral ?? 10000);
   an.registros.forEach((r) => {
     const id = `${an.libro}-${norm(r.numero).replace(/\s+/g,'')}`;
-    if ((Number(r.cuantia) || 0) >= umbral) crearAlertaSiNoExiste({ tipo: 'MONTO', severidad: 'NARANJA', actoId: id, detalle: `Trámite ${r.numero} ≥ $${umbral}.` });
+    if ((Number(r.cuantia) || 0) >= umbral) crearAlertaSiNoExiste({ tipo: 'MONTO', severidad: 'ALTO', actoId: id, detalle: `Trámite ${r.numero} ≥ $${umbral}.` });
+    if (/RESCILIACION/i.test(r.tipo)) crearAlertaSiNoExiste({ tipo: 'RESCILIACION', severidad: 'CRITICO', actoId: id, detalle: `Trámite ${r.numero} identificado como RESCILIACIÓN (Riesgo 6).` });
   });
-  const matriz = calcularMatrizAutomaticaPorAnio(an.anio);
+  const matriz = calcularMatrizUAFE(an.anio);
   return { carga, matriz };
 }
 
 function ejecutarDD(personaId) {
   const p = DB.personas[personaId]; if (!p) error('Persona no encontrada');
   const ms = evaluarListasPersona(p);
-  const nivel = ms.some((m) => m.tipo === 'EXACTA_ID') ? 'ROJO' : (p.esPep || ms.length ? 'NARANJA' : 'VERDE');
-  p.riesgo = { nivel, puntaje: nivel === 'ROJO' ? 90 : nivel === 'NARANJA' ? 52 : 18 };
+  const nivel = ms.some((m) => m.tipo === 'EXACTA_ID') ? 'CRITICO' : (p.esPep || ms.length ? 'ALTO' : 'BAJO');
+  p.riesgo = { nivel, puntaje: nivel === 'CRITICO' ? 90 : nivel === 'ALTO' ? 52 : 18 };
   p.dd = { fecha: new Date().toLocaleString('es-EC'), coincidencias: ms.length };
-  const actoRef = Object.values(DB.actos).find((a) => (p.actos || []).includes(a.id));
-  if (actoRef) calcularMatrizAutomaticaPorAnio(actoRef.anio);
   marcarCambio();
   return p;
 }
 
 function exportarMatrizExcel(anio) {
   if (!window.XLSX) error('No se cargó XLSX.');
-  const m = calcularMatrizAutomaticaPorAnio(anio);
-  const filas = m.filas.map((f) => ({ Año: m.anio, Factor: f.factor, Detalle: f.riesgo, Control: f.control, Probabilidad: f.probabilidad, Impacto: f.impacto, Inherente: f.inherente, 'Efectividad %': f.efectividad, Residual: f.residual, Score: f.score }));
+  const m = calcularMatrizUAFE(anio);
+  const filas = m.filas.map((f) => ({
+    'No.': f.num, Factor: f.factor, Origen: f.origen, 'Descripción del Riesgo': f.desc,
+    'Prob. Inherente': f.prob, 'Imp. Reputacional (25%)': f.rep, 'Imp. Legal (25%)': f.leg, 'Imp. Operacional (25%)': f.ope, 'Imp. Contagio (25%)': f.con,
+    'Impacto Prom.': f.imp, 'Riesgo Inherente': f.inherente, 'Nivel Inherente': etiquetaNivel(f.nivelInh),
+    'Efectividad Ctrl %': f.efecProm, 'Calif. Control': f.califCtrl, 'Red. Prob': f.redProb, 'Red. Imp': f.redImp,
+    'Prob. Residual': f.probRes, 'Imp. Residual': f.impRes, 'Riesgo Residual': f.residual, 'Nivel Residual': etiquetaNivel(f.nivelRes),
+    'Estado / Pendiente': f.estadoDatos
+  }));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), `MATRIZ_${m.anio}`);
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas), `MATRIZ_UAFE_${m.anio}`);
   XLSX.writeFile(wb, `Matriz_Riesgos_UAFE_${m.anio}.xlsx`);
 }
 
@@ -436,14 +482,14 @@ function consolidadoAnual(anio) {
   if (!window.XLSX) error('No se cargó XLSX.');
   const u = DB.config.umbral;
   const actos = Object.values(DB.actos).filter((a) => a.anio === String(anio));
-  const filas = actos.map((a) => ({ Año: +a.anio, Mes: a.mes, Libro: LIBROS[a.libro]?.nombre || a.libro, Fecha: a.fecha, 'N° Trámite': a.numero, 'Acto / Contrato': a.tipo, Cuantía: a.cuantia, '≥ $10.000': a.cuantia >= u ? 'SÍ' : 'NO', Intervinientes: (a.intervinientes || []).map((i) => i.nombre).join(' ; ') }));
+  const filas = actos.map((a) => ({ Año: +a.anio, Mes: a.mes, Libro: LIBROS[a.libro]?.nombre || a.libro, Fecha: a.fecha, 'N° Trámite': a.numero, 'Acto / Contrato': a.tipo, 'Medio Pago': a.medioPago, Provincia: a.provincia, Cuantía: a.cuantia, '≥ $10.000': a.cuantia >= u ? 'SÍ' : 'NO', Intervinientes: (a.intervinientes || []).map((i) => i.nombre).join(' ; ') }));
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(filas.length ? filas : [{ Mensaje: 'Sin registros' }]), 'CONSOLIDADO');
   XLSX.writeFile(wb, `Consolidado_Indices_${anio}.xlsx`);
 }
 
 function exportarBovedaCifrada() {
-  const blob = new Blob([JSON.stringify({ app: 'NOTARIA81_PLA', version: 1, exportado: ahora(), db: DB })], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ app: 'NOTARIA81_PLA', version: 2, exportado: ahora(), db: DB })], { type: 'application/json' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `RESPALDO_N81_${new Date().toISOString().slice(0, 10)}.json`; a.click();
 }
 async function importarBoveda(jsonText) {
@@ -465,14 +511,26 @@ const R = [
   }],
   ['GET', /^\/api\/actos$/, (b, u) => { const sp = new URL(u, 'http://x').searchParams; return { actos: Object.values(DB.actos).filter((a) => (!sp.get('anio') || a.anio === sp.get('anio')) && (!sp.get('libro') || a.libro === sp.get('libro'))) }; }],
   ['GET', /^\/api\/actos\/([^/]+)$/, (b, u, [id]) => { const acto = DB.actos[id]; if (!acto) error('Trámite no encontrado'); return { acto, personas: (acto.intervinientes || []).map((i) => DB.personas[i.personaId]).filter(Boolean) }; }],
+  ['POST', /^\/api\/personas\/([^/]+)\/actualizar$/, (b, u, [id]) => {
+    const p = DB.personas[id]; if (!p) error('Persona no encontrada');
+    if (typeof b.esPep === 'boolean') p.esPep = b.esPep;
+    if (typeof b.beneficiarioFinal === 'string') p.beneficiarioFinal = b.beneficiarioFinal.trim();
+    if (typeof b.nacionalidad === 'string') p.nacionalidad = b.nacionalidad.trim().toUpperCase();
+    marcarCambio();
+    return { persona: p };
+  }],
   ['POST', /^\/api\/personas\/([^/]+)\/investigar$/, (b, u, [id]) => ({ persona: ejecutarDD(id) })],
   ['POST', /^\/api\/indices\/analizar$/, (b) => { const an = analizarIndice(b.base64, b.nombre, b), id = nuevoId('A'); trabajos.set(id, an); return { id, analisis: an }; }],
   ['POST', /^\/api\/indices\/confirmar$/, (b) => { const an = trabajos.get(b.id); if (!an) error('Análisis expirado'); return confirmarImportacion(an); }],
+  ['GET', /^\/api\/listas$/, () => ({ listas: Object.entries(DB.listas || {}).map(([tipo, v]) => ({ tipo, archivo: v.archivo, total: v.total, actualizado: v.actualizado })) })],
+  ['POST', /^\/api\/listas\/cargar$/, (b) => { const l = analizarLista(b.base64, b.nombre, b.tipo); DB.listas[b.tipo] = l; marcarCambio(); return { lista: { tipo: l.tipo, archivo: l.archivo, total: l.total, actualizado: l.actualizado } }; }],
+  ['GET', /^\/api\/empleados$/, () => ({ empleados: Object.values(DB.empleados || {}) })],
+  ['POST', /^\/api\/empleados$/, (b) => { const id = limpiarId(b.identificacion) || nuevoId('EMP'); DB.empleados[id] = { id, identificacion: b.identificacion, nombre: String(b.nombre||'').toUpperCase(), cargo: b.cargo||'', ddaOk: !!b.ddaOk, fecha: ahora().slice(0,10) }; marcarCambio(); return { empleado: DB.empleados[id] }; }],
   ['GET', /^\/api\/matriz\/auto$/, (b, u) => {
     const anio = new URL(u, 'http://x').searchParams.get('anio') || '2025';
     const todos = Object.values(DB.actos || {}).filter(Boolean);
     const aniosDisponibles = [...new Set(todos.map((a) => String(a.anio)).filter(Boolean))].sort().reverse();
-    return { matriz: calcularMatrizAutomaticaPorAnio(anio), aniosDisponibles };
+    return { matriz: calcularMatrizUAFE(anio), aniosDisponibles };
   }],
   ['GET', /^\/api\/alertas$/, () => ({ alertas: DB.alertas || [] })]
 ];
@@ -485,7 +543,7 @@ async function manejar(metodo, url, body) {
   }
   error('Ruta no encontrada: ' + metodo + ' ' + camino);
 }
-return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarMatrizExcel, exportarBovedaCifrada, importarBoveda };
+return { estadoClave, crearClave, abrirConClave, bloquear, manejar, consolidadoAnual, exportarMatrizExcel, exportarBovedaCifrada, importarBoveda, etiquetaNivel, nivelPorPuntaje };
 })();
 </script>
 <script>
@@ -498,9 +556,8 @@ const MESES = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO'
 const mesC = (m) => m ? m[0] + m.slice(1).toLowerCase() : '';
 const LIB = { PRO: 'Protocolos', DIL: 'Diligencias', ARR: 'Arrendamientos', CER: 'Certificaciones', OTR: 'Otros' };
 const LIBS = ['PRO', 'DIL', 'ARR', 'CER', 'OTR'];
-const NIV = { ROJO: 'Alto', NARANJA: 'Medio', VERDE: 'Bajo' };
 const S = { usuario: null, config: null, idxPaso: 'anios', idxAnio: '2025', idxLibro: 'PRO', ddPaso: 'anios', ddAnio: null, ddLibro: null, matrizAnio: '2025', renderSeq: 0 };
-const semHtml = (nivel, pts) => `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${NIV[nivel] || nivel} · ${pts}/100</span>`;
+const semHtml = (nivel, txt) => `<span class="sem s-${nivel}"><i class="dot d-${nivel}"></i>${esc(txt || LOCAL.etiquetaNivel(nivel))}</span>`;
 function toast(msg, tipo = '', ms = 3800) { const el = document.createElement('div'); el.className = 'toast ' + tipo; el.textContent = msg; $('#toasts').appendChild(el); if (ms) setTimeout(() => el.remove(), ms); }
 async function api(ruta, opt = {}) { return LOCAL.manejar(opt.method || (opt.body ? 'POST' : 'GET'), ruta, opt.body); }
 function modal({ titulo, cuerpo, onOpen }) {
@@ -513,7 +570,7 @@ const leerB64 = (blob) => new Promise((ok, mal) => { const r = new FileReader();
 function pedirArchivo({ accept = '*/*' } = {}) { return new Promise((ok) => { const inp = $('#fileTmp'); inp.value = ''; inp.accept = accept; inp.onchange = () => ok([...inp.files]); inp.click(); }); }
 
 function pintarNav(ruta) {
-  const items = [['indices', 'Índices'], ['matriz', 'Matriz riesgo'], ['dd', 'Debida diligencia'], ['alertas', 'Alertas']];
+  const items = [['matriz', 'Matriz UAFE'], ['indices', 'Índices'], ['dd', 'Debida diligencia'], ['listas', 'Listas / DDA'], ['alertas', 'Alertas']];
   $('#nav').innerHTML = `<div class="navg">Cumplimiento PLA/FT</div>` + items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
   $('#bnav').innerHTML = items.map(([k, t]) => `<a href="#/${k}" class="${ruta === k ? 'on' : ''}">${t}</a>`).join('');
 }
@@ -522,13 +579,14 @@ async function render() {
   const seq = ++S.renderSeq;
   const [, ruta = 'matriz'] = location.hash.split('/');
   pintarNav(ruta);
-  const titulos = { indices: 'Índices', matriz: 'Matriz de riesgo', dd: 'Debida diligencia', alertas: 'Alertas' };
-  $('#titulo').textContent = titulos[ruta] || 'Matriz de riesgo';
+  const titulos = { indices: 'Índices', matriz: 'Matriz de riesgo UAFE', dd: 'Debida diligencia', listas: 'Listas restrictivas y DDA Empleados', alertas: 'Alertas' };
+  $('#titulo').textContent = titulos[ruta] || 'Matriz de riesgo UAFE';
   const v = $('#vista');
   v.innerHTML = '<div class="card cp"><div class="sub">Cargando…</div></div>';
   try {
     if (ruta === 'indices') await vistaIndices(v);
     else if (ruta === 'dd') await vistaDD(v);
+    else if (ruta === 'listas') await vistaListas(v);
     else if (ruta === 'alertas') await vistaAlertas(v);
     else await vistaMatriz(v);
   } catch (err) {
@@ -544,49 +602,131 @@ async function vistaMatriz(v) {
   const { matriz: m, aniosDisponibles } = await api(`/api/matriz/auto?anio=${encodeURIComponent(anioSel)}`);
   const años = [...new Set([anioSel, ...(aniosDisponibles || []), '2025', '2026'])].sort().reverse();
 
+  const hmRows = [5,4,3,2,1].map(p => `<tr><th class="num">${p}</th>${[1,2,3,4,5].map(i => {
+    const val = p*i; const niv = LOCAL.nivelPorPuntaje(val);
+    const bg = { CRITICO:'#FEE2E2;color:#7F1D1D', ALTO:'#FFEDD5;color:#9A3412', MEDIO:'#FEF9C3;color:#854D0E', BAJO:'#DCFCE7;color:#166534' }[niv];
+    return `<td style="background:${bg}">${val}</td>`;
+  }).join('')}</tr>`).join('');
+
   v.innerHTML = `
     <div class="card cp col">
       <div class="row" style="justify-content:space-between">
         <div>
-          <h3 style="margin:0">Matriz de Riesgo Automática · ${esc(m.anio)}</h3>
-          <div class="sub">Calculada directo desde tus Índices cargados (sin ingresar porcentajes ni datos manuales).</div>
+          <h3 style="margin:0">Matriz de Riesgos Institucional PLA/FT · UAFE ${esc(m.anio)}</h3>
+          <div class="sub">8 riesgos · 5 factores · 4 dimensiones de impacto (25% c/u) · Controles sobre 100 pts · Oficial: PAULA MATA CANEPA</div>
         </div>
         <div class="row">
-          ${semHtml(m.nivelGlobal, m.puntajeGlobal)}
           <select id="selAnioMat" style="width:auto">${años.map(y => `<option value="${y}" ${y===m.anio?'selected':''}>${y}</option>`).join('')}</select>
           <button class="btn sm" id="btnRecalc">Recalcular</button>
-          <button class="btn g sm" id="btnExpMat">Exportar Excel</button>
+          <button class="btn g sm" id="btnExpMat">Exportar Excel UAFE</button>
         </div>
       </div>
 
+      ${m.pendientes > 0 ? `<div class="alerta al-a"><b>Atención — Falta información (${m.pendientes}/8 riesgos):</b> Para completar el cruce automático carga las listas (PEPs, CJ, FGE, Banco Central), el módulo DDA de Empleados y verifica que los índices incluyan Medio de Pago, Nacionalidad y Provincia.</div>` : ''}
+
       <div class="grid g4">
-        <div class="kpi"><span class="sub">Trámites</span><b>${m.totalActos}</b></div>
-        <div class="kpi"><span class="sub">Intervinientes</span><b>${m.totalPersonas}</b></div>
+        <div class="kpi"><span class="sub">Trámites (${m.anio})</span><b>${m.totalActos}</b></div>
+        <div class="kpi"><span class="sub">Compraventas / Resciliaciones</span><b>${m.compraventas} / ${m.resciliaciones}</b></div>
         <div class="kpi"><span class="sub">Cuantía total</span><b>${usd(m.sumaCuantia)}</b></div>
-        <div class="kpi"><span class="sub">≥ Umbral</span><b>${m.actosUmbral}</b></div>
+        <div class="kpi"><span class="sub">≥ Umbral ($10k)</span><b>${m.actosUmbral}</b></div>
       </div>
 
-      <table class="tbl">
-        <thead><tr><th>Factor</th><th>Resumen desde Índices</th><th>Control</th><th>Prob.</th><th>Imp.</th><th>Inherente</th><th>Efect.</th><th>Residual</th></tr></thead>
-        <tbody>
-          ${m.filas.map(f => `
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
             <tr>
-              <td><b>${esc(f.factor)}</b></td>
-              <td>${esc(f.riesgo)}</td>
-              <td>${esc(f.control)}</td>
-              <td class="num">${f.probabilidad}</td>
-              <td class="num">${f.impacto}</td>
-              <td class="num">${f.inherente}</td>
-              <td class="num">${f.efectividad}%</td>
-              <td class="num"><b>${f.residual}</b></td>
-            </tr>`).join('')}
-        </tbody>
-      </table>
+              <th rowspan="2">N°</th><th colspan="3">IDENTIFICAR</th><th colspan="4">MEDIR (INHERENTE)</th><th colspan="5">CONTROLAR (RESIDUAL)</th><th rowspan="2">Estado / Pendiente</th>
+            </tr>
+            <tr class="subth">
+              <th>Factor</th><th>Origen</th><th>Descripción del evento</th>
+              <th>Prob.</th><th>Imp. (R/L/O/C)</th><th>Inh.</th><th>Nivel Inh.</th>
+              <th>Efec. %</th><th>Calif.</th><th>Prob. R</th><th>Imp. R</th><th>Residual</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${m.filas.map(f => `
+              <tr>
+                <td class="num"><b>${f.num}</b></td>
+                <td><b>${esc(f.factor)}</b></td>
+                <td>${esc(f.origen)}</td>
+                <td style="min-width:220px">${esc(f.desc)}</td>
+                <td class="num">${f.prob}</td>
+                <td class="num">${f.imp} (${f.rep}/${f.leg}/${f.ope}/${f.con})</td>
+                <td class="num"><b>${f.inherente}</b></td>
+                <td>${semHtml(f.nivelInh)}</td>
+                <td class="num">${f.efecProm}%</td>
+                <td>${esc(f.califCtrl)}</td>
+                <td class="num">${f.probRes}</td>
+                <td class="num">${f.impRes}</td>
+                <td class="num">${semHtml(f.nivelRes, `${f.residual} · ${LOCAL.etiquetaNivel(f.nivelRes)}`)}</td>
+                <td>${f.estadoDatos === 'OK' ? '<span class="badge" style="background:#DCFCE7;color:#166534">OK</span>' : `<span class="badge warn">${esc(f.estadoDatos)}</span>`}</td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card cp col">
+      <h3 style="margin:0">Mapa de Calor 5×5 (Escala UAFE)</h3>
+      <div class="tbl-wrap">
+        <table class="tbl hm">
+          <thead><tr><th>Prob \\ Imp</th><th>1 · Insignif.</th><th>2 · Bajo</th><th>3 · Moderado</th><th>4 · Alto</th><th>5 · Catastrófico</th></tr></thead>
+          <tbody>${hmRows}</tbody>
+        </table>
+      </div>
     </div>`;
 
   $('#selAnioMat', v).addEventListener('change', (e) => { S.matrizAnio = e.target.value; render(); });
-  $('#btnRecalc', v).addEventListener('click', () => { toast('Matriz recalculada.', 'ok'); render(); });
+  $('#btnRecalc', v).addEventListener('click', () => { toast('Matriz UAFE recalculada.', 'ok'); render(); });
   $('#btnExpMat', v).addEventListener('click', () => { try { LOCAL.exportarMatrizExcel(m.anio); } catch (e) { toast(e.message, 'err'); } });
+}
+
+async function vistaListas(v) {
+  const [{ listas }, { empleados }] = await Promise.all([api('/api/listas'), api('/api/empleados')]);
+  const tipos = [['PEP','Lista oficial de PEPs'], ['BC','Banco Central (OFAC/ONU/INTERPOL/Fantasmas)'], ['CJ','Consejo de la Judicatura (CJ)'], ['FGE','Fiscalía General del Estado (FGE)']];
+  v.innerHTML = `
+    <div class="grid g2">
+      <div class="card cp col">
+        <h3 style="margin:0">Listas Restrictivas y PEPs</h3>
+        <div class="sub">Carga archivos Excel/CSV para cruce automático en Debida Diligencia y Matriz UAFE.</div>
+        ${tipos.map(([k, nom]) => {
+          const ex = listas.find(x => x.tipo === k);
+          return `<div class="row" style="justify-content:space-between;border:1px solid var(--line);padding:10px;border-radius:10px">
+            <div><b>${nom}</b><div class="sub">${ex ? `${ex.total} registros · ${esc(ex.archivo)}` : 'FALTA INFORMACIÓN'}</div></div>
+            <button class="btn sm" data-list="${k}">${ex ? 'Actualizar' : 'Subir Excel'}</button>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="card cp col">
+        <h3 style="margin:0">DDA de Empleados (Riesgo 8)</h3>
+        <form id="fEmp" class="col">
+          <div class="grid g2">
+            <label class="f">Cédula<input name="identificacion" required></label>
+            <label class="f">Cargo<input name="cargo" required></label>
+          </div>
+          <label class="f">Nombre completo<input name="nombre" required></label>
+          <label class="row" style="font-size:12.5px"><input type="checkbox" name="ddaOk" style="width:auto;min-height:auto"> Verificación de antecedentes completada (DDA OK)</label>
+          <button class="btn sm" type="submit">Agregar empleado</button>
+        </form>
+        <div class="list">${empleados.map(e => `<div class="it" style="padding:8px 0"><b>${esc(e.nombre)}</b> · ${esc(e.cargo)} <span class="sp"></span><span class="badge">${e.ddaOk?'DDA OK':'Pendiente'}</span></div>`).join('') || '<div class="sub">Sin empleados registrados.</div>'}</div>
+      </div>
+    </div>`;
+
+  $$('[data-list]', v).forEach(b => b.addEventListener('click', async () => {
+    const [f] = await pedirArchivo({ accept: '.xlsx,.xls,.csv' }); if (!f) return;
+    try {
+      const base64 = await leerB64(f);
+      const r = await api('/api/listas/cargar', { body: { tipo: b.dataset.list, nombre: f.name, base64 } });
+      toast(`Lista ${b.dataset.list} cargada (${r.lista.total} registros).`, 'ok');
+      render();
+    } catch (e) { toast(e.message, 'err'); }
+  }));
+  $('#fEmp', v).addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    await api('/api/empleados', { body: { identificacion: fd.get('identificacion'), nombre: fd.get('nombre'), cargo: fd.get('cargo'), ddaOk: !!fd.get('ddaOk') } });
+    toast('Empleado guardado.', 'ok'); render();
+  });
 }
 
 async function vistaIndices(v) {
@@ -617,7 +757,7 @@ async function vistaIndices(v) {
       const r = await api('/api/indices/analizar', { body: { nombre: f.name, base64, anio: S.idxAnio, mes: b.dataset.subir, libro: S.idxLibro, estricto: true } });
       const conf = await api('/api/indices/confirmar', { body: { id: r.id } });
       S.matrizAnio = S.idxAnio;
-      toast(`Cargado (${conf.carga.tramites} trámites) · Matriz ${conf.matriz.nivelGlobal} (${conf.matriz.puntajeGlobal}/100)`, 'ok');
+      toast(`Cargado (${conf.carga.tramites} trámites) · Matriz UAFE actualizada`, 'ok');
       render();
     } catch (e) { toast(e.message, 'err'); }
   }));
@@ -628,11 +768,33 @@ async function vistaDD(v) {
   if (S.ddPaso === 'anios') { v.innerHTML = `<div class="card cp col"><h3>Debida diligencia · Año</h3><div class="grid g3">${anios.map(y=>`<button class="bkc" data-a="${y}"><b>${y}</b></button>`).join('')}</div></div>`; $$('[data-a]',v).forEach(b=>b.addEventListener('click',()=>{S.ddAnio=b.dataset.a;S.ddPaso='libros';render();})); return; }
   if (S.ddPaso === 'libros') { v.innerHTML = `<div class="row"><button class="back" id="ba">← Años</button></div><div class="card cp col"><h3>Libros · ${S.ddAnio}</h3><div class="grid g3">${LIBS.map(l=>`<button class="bkc" data-l="${l}"><b>${LIB[l]}</b></button>`).join('')}</div></div>`; $('#ba',v).addEventListener('click',()=>{S.ddPaso='anios';render();}); $$('[data-l]',v).forEach(b=>b.addEventListener('click',()=>{S.ddLibro=b.dataset.l;S.ddPaso='lista';render();})); return; }
   const res = await api(`/api/actos?anio=${encodeURIComponent(S.ddAnio)}&libro=${encodeURIComponent(S.ddLibro)}`);
-  v.innerHTML = `<div class="row"><button class="back" id="bl">← Libros</button></div><div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${S.ddAnio}</h3></div><div class="list">${(res.actos||[]).map(a=>`<div class="it" data-tr="${esc(a.id)}"><div class="sp"><b>${esc(a.numero)}</b> · ${usd(a.cuantia)}</div><span class="badge">${esc(a.mes)}</span></div>`).join('')||'<div class="empty">Sin trámites</div>'}</div></div>`;
+  v.innerHTML = `<div class="row"><button class="back" id="bl">← Libros</button></div><div class="card"><div class="ch"><h3>${LIB[S.ddLibro]} · ${S.ddAnio}</h3></div><div class="list">${(res.actos||[]).map(a=>`<div class="it" data-tr="${esc(a.id)}"><div class="sp"><b>${esc(a.numero)}</b> · ${esc(a.tipo)} · ${usd(a.cuantia)}</div><span class="badge">${esc(a.mes)}</span></div>`).join('')||'<div class="empty">Sin trámites</div>'}</div></div>`;
   $('#bl',v).addEventListener('click',()=>{S.ddPaso='libros';render();});
   $$('[data-tr]',v).forEach(el=>el.addEventListener('click',async()=>{
     const det = await api(`/api/actos/${encodeURIComponent(el.dataset.tr)}`);
-    modal({ titulo: `Trámite ${esc(det.acto.numero)}`, cuerpo: (det.personas||[]).map(p=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${esc(p.nombre)}</b> · ${esc(p.identificacion||'S/ID')}</div><button class="btn sm" data-eval="${esc(p.id)}">Evaluar</button></div>`).join('') || '<div class="empty">Sin intervinientes</div>', onOpen:(ov)=>{ $$('[data-eval]',ov).forEach(b=>b.addEventListener('click',async()=>{ const r=await api(`/api/personas/${encodeURIComponent(b.dataset.eval)}/investigar`,{method:'POST'}); toast(`${r.persona.nombre}: ${r.persona.riesgo?.nivel} (${r.persona.riesgo?.puntaje})`,'ok'); })); } });
+    modal({
+      titulo: `Trámite ${esc(det.acto.numero)} · ${esc(det.acto.tipo)}`,
+      cuerpo: (det.personas||[]).map(p=>`<div class="col" style="padding:10px 0;border-bottom:1px solid var(--line)">
+        <div class="row" style="justify-content:space-between"><b>${esc(p.nombre)} · ${esc(p.identificacion||'S/ID')}</b><button class="btn sm" data-eval="${esc(p.id)}">Cruzar listas</button></div>
+        <div class="grid g3">
+          <label class="row" style="font-size:12px"><input type="checkbox" data-pep="${esc(p.id)}" ${p.esPep?'checked':''} style="width:auto;min-height:auto"> Es PEP</label>
+          <input placeholder="Nacionalidad" data-nac="${esc(p.id)}" value="${esc(p.nacionalidad||'')}">
+          <input placeholder="Beneficiario Final (si aplica)" data-bf="${esc(p.id)}" value="${esc(p.beneficiarioFinal||'')}">
+        </div>
+        <div><button class="btn g sm" data-save="${esc(p.id)}">Guardar datos DD</button></div>
+      </div>`).join('') || '<div class="empty">Sin intervinientes</div>',
+      onOpen:(ov)=>{
+        $$('[data-save]',ov).forEach(b=>b.addEventListener('click',async()=>{
+          const id = b.dataset.save;
+          await api(`/api/personas/${encodeURIComponent(id)}/actualizar`, { body: { esPep: $(`[data-pep="${id}"]`,ov).checked, nacionalidad: $(`[data-nac="${id}"]`,ov).value, beneficiarioFinal: $(`[data-bf="${id}"]`,ov).value } });
+          toast('Datos de debida diligencia guardados.', 'ok');
+        }));
+        $$('[data-eval]',ov).forEach(b=>b.addEventListener('click',async()=>{
+          const r=await api(`/api/personas/${encodeURIComponent(b.dataset.eval)}/investigar`,{method:'POST'});
+          toast(`${r.persona.nombre}: ${LOCAL.etiquetaNivel(r.persona.riesgo?.nivel)} (${r.persona.riesgo?.puntaje})`,'ok');
+        }));
+      }
+    });
   }));
 }
 
@@ -645,7 +807,6 @@ document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-a="salir"]')) LOCAL.bloquear().then(() => location.reload());
   if (e.target.closest('[data-a="respaldo"]')) { LOCAL.exportarBovedaCifrada(); toast('Respaldo descargado.', 'ok'); }
   if (e.target.closest('[data-a="restaurar"]')) { const [f] = await pedirArchivo({ accept: '.json' }); if (!f) return; try { await LOCAL.importarBoveda(await f.text()); toast('Respaldo restaurado.', 'ok'); render(); } catch (err) { toast(err.message, 'err'); } }
-  if (e.target.closest('[data-a="bitacora"]')) toast('Bitácora activa dentro de la bóveda cifrada.', 'ok');
 });
 function pantallaClave(modo, msg = '') {
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); S.modoClave = modo;
